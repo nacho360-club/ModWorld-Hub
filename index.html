@@ -227,7 +227,7 @@ es:{
  errLogin:'Correo o contraseña incorrectos.', errEmail:'Escribí un correo válido.', errShort:'La contraseña necesita al menos 6 caracteres.',
  errMatch:'Las contraseñas no coinciden.', errExists:'La cuenta nacho_XD ya existe. Iniciá sesión.', errSave:'No se pudo guardar. Probá de nuevo.', enter:'Entrar', toSignup:'Crear una cuenta', toLogin:'Ya tengo cuenta', back:'Volver', errEmailUsed:'Ese correo ya tiene una cuenta. Iniciá sesión.', errNet:'No hay conexión. Probá de nuevo.',
  showPass:'Mostrar contraseña', hidePass:'Ocultar contraseña',
- dl:'DESCARGAR', updTxt:'🎉 Hay una actualización nueva', updBtn:'Actualizar', appTitle:'Descargar la app', apkBtn:'📱 Descargar APK para Android', apkNote:'Se baja el archivo ModWorld-Hub.apk. Abrilo y tocá Instalar. Si el celu te avisa, permití instalar desde este navegador.', instBtn:'⬇️ Instalar desde el navegador', instNote:'Otra forma: se instala como app sin bajar nada.', iosNote:'En iPhone: tocá Compartir y después Agregar a inicio.', topTitle:'Descargas populares', search:'Buscar mods y mundos',
+ dl:'DESCARGAR', pubImgOr:'O subí tu propia imagen', pubImgUp:'📷 Subir mi imagen', pubImgOk:'Imagen elegida', pubFile:'📁 Elegir el archivo del celu', pubFileHint:'El mod o el mundo guardado en tu teléfono. Hasta 8 MB. Si pesa más, pegá el enlace de arriba.', pubFileBig:'El archivo pesa más de 8 MB. Usá el enlace de descarga.', pubUp:'Subiendo', fileRm:'Quitar', fileDl:'Bajando el archivo…', fileDlErr:'No se pudo bajar el archivo. Probá de nuevo.', updTxt:'🎉 Hay una actualización nueva', updBtn:'Actualizar', appTitle:'Descargar la app', apkBtn:'📱 Descargar APK para Android', apkNote:'Se baja el archivo ModWorld-Hub.apk. Abrilo y tocá Instalar. Si el celu te avisa, permití instalar desde este navegador.', instBtn:'⬇️ Instalar desde el navegador', instNote:'Otra forma: se instala como app sin bajar nada.', iosNote:'En iPhone: tocá Compartir y después Agregar a inicio.', topTitle:'Descargas populares', search:'Buscar mods y mundos',
  type:'TIPO', edition:'EDICIÓN', cats:'CATEGORÍAS', all:'Todos', mod:'Mod', world:'Mundo', mods:'Mods', worlds:'Mundos',
  publish:'+ Publicar mi creación', creations:'Creaciones', none:'No hay resultados. Probá con otro filtro o con otra palabra.',
  example:'EJEMPLO', home:'Inicio', me:'Mi cuenta', close:'Cerrar', dlAria:'Descargar', likeAria:'Me gusta',
@@ -257,7 +257,7 @@ en:{
  errLogin:'Wrong email or password.', errEmail:'Enter a valid email.', errShort:'The password needs at least 6 characters.',
  errMatch:"The passwords don't match.", errExists:'The account nacho_XD already exists. Log in.', errSave:"Couldn't save. Try again.", enter:'Log in', toSignup:'Create an account', toLogin:'I already have an account', back:'Back', errEmailUsed:'That email already has an account. Log in.', errNet:'No connection. Try again.',
  showPass:'Show password', hidePass:'Hide password',
- dl:'DOWNLOAD', updTxt:'🎉 There is a new update', updBtn:'Update', appTitle:'Download the app', apkBtn:'📱 Download Android APK', apkNote:'This saves the file ModWorld-Hub.apk. Open it and tap Install. If your phone warns you, allow installing from this browser.', instBtn:'⬇️ Install from the browser', instNote:'Another way: installs as an app with no download.', iosNote:'On iPhone: tap Share, then Add to Home Screen.', topTitle:'Top downloads', search:'Search mods and worlds',
+ dl:'DOWNLOAD', pubImgOr:'Or upload your own image', pubImgUp:'📷 Upload my image', pubImgOk:'Image chosen', pubFile:'📁 Choose the file from your phone', pubFileHint:'The mod or world saved on your phone. Up to 8 MB. If it is bigger, paste the link above.', pubFileBig:'The file is over 8 MB. Use the download link.', pubUp:'Uploading', fileRm:'Remove', fileDl:'Downloading the file…', fileDlErr:'Could not download the file. Try again.', updTxt:'🎉 There is a new update', updBtn:'Update', appTitle:'Download the app', apkBtn:'📱 Download Android APK', apkNote:'This saves the file ModWorld-Hub.apk. Open it and tap Install. If your phone warns you, allow installing from this browser.', instBtn:'⬇️ Install from the browser', instNote:'Another way: installs as an app with no download.', iosNote:'On iPhone: tap Share, then Add to Home Screen.', topTitle:'Top downloads', search:'Search mods and worlds',
  type:'TYPE', edition:'EDITION', cats:'CATEGORIES', all:'All', mod:'Mod', world:'World', mods:'Mods', worlds:'Worlds',
  publish:'+ Publish my creation', creations:'Creations', none:'No results. Try another filter or another word.',
  example:'EXAMPLE', home:'Home', me:'My account', close:'Close', dlAria:'Download', likeAria:'Like',
@@ -590,7 +590,26 @@ function fillHome(){
   if(S.key==='app') lh.append(h('button',{class:'btn btn-accent',type:'button',onclick:openPublish},t('publish')));
   $('#list').replaceChildren.apply($('#list'),list.length?list.map(modCard):[h('p',{class:'empty'},t('none'))]);
 }
+var MAX_FILE=8*1024*1024, CHUNK=600*1024, fileBusy={};
+function blobB64(blob){ return new Promise(function(res,rej){ var fr=new FileReader(); fr.onload=function(){ var r=String(fr.result); res(r.slice(r.indexOf(',')+1)); }; fr.onerror=function(){ rej(fr.error||new Error('read')); }; fr.readAsDataURL(blob); }); }
+function hasFile(m){ return !!(m&&m.fileReady&&Number(m.fileChunks)>0); }
+async function downloadFile(m){
+  if(fileBusy[m.id]) return; fileBusy[m.id]=1; toast(t('fileDl'));
+  try{
+    var parts=[], n=Number(m.fileChunks);
+    for(var i=0;i<n;i++){
+      var sn=await S.db.doc('mods/'+m.id+'/files/'+i).get(); if(!sn.exists) throw new Error('missing');
+      var bin=atob(sn.data().data), u8=new Uint8Array(bin.length); for(var j=0;j<bin.length;j++) u8[j]=bin.charCodeAt(j); parts.push(u8);
+    }
+    var url=URL.createObjectURL(new Blob(parts,{type:'application/octet-stream'}));
+    var a=document.createElement('a'); a.href=url; a.download=(typeof m.fileName==='string'&&m.fileName)?m.fileName:((m.name||'mod')+'.zip'); document.body.append(a); a.click(); a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(url); },60000);
+    bump(m);
+  }catch(e){ console.error(e); toast(t('fileDlErr')); }
+  finally{ delete fileBusy[m.id]; }
+}
 function dlControl(m){
+  if(hasFile(m)) return h('button',{class:'stat dl',type:'button','aria-label':t('dlAria')+' '+(m.name||''),onclick:function(){ downloadFile(m); }},icon('dl',{size:16}),fmt(m.downloads));
   var link=(typeof m.link==='string'&&m.link.indexOf('https://')===0)?m.link:null;
   var kids=[icon('dl',{size:16}),fmt(m.downloads)], label=t('dlAria')+' '+(m.name||'');
   if(link) return h('a',{class:'stat dl',href:link,target:'_blank',rel:'noopener noreferrer','aria-label':label,onclick:function(){ bump(m); }},kids);
@@ -600,7 +619,7 @@ function modCard(m){
   var liked=isLiked(m);
   var meta=[m.type==='world'?t('world'):t('mod'),m.edition==='bedrock'?'Bedrock':'Java',(CATS[m.category]?CATS[m.category][L()]:(m.category||''))].filter(Boolean).join(' · ');
   return h('article',{class:'card'},
-    h('div',{class:'thumb'},art(m.thumb,'art')),
+    h('div',{class:'thumb'},okImg(m.coverImg)?h('img',{src:m.coverImg,alt:'',style:'width:100%;height:100%;object-fit:cover;display:block'}):art(m.thumb,'art')),
     h('div',{class:'cbody'},
       h('h3',{class:'cname'},m.name||'—',m.example?h('span',{class:'tag'},t('example')):null),
       h('div',{class:'cmeta'},meta),
@@ -668,9 +687,19 @@ function openPublish(){
   var cat=selectEl('p-cat',CAT_KEYS.map(function(k){return [k,CATS[k][L()]];}));
   var desc=h('textarea',{id:'p-desc',rows:'3',maxlength:'400'});
   var link=h('input',{id:'p-link',type:'url',inputmode:'url',placeholder:'https://',autocomplete:'off'});
-  var thumbKey='green';
+  var thumbKey='green', coverImg='', fileObj=null;
+  var coverNote=h('span',{class:'hint'},''), coverInp=h('input',{type:'file',accept:'image/*',style:'display:none'});
+  coverInp.addEventListener('change',function(){ var f=coverInp.files&&coverInp.files[0]; coverInp.value=''; if(!f) return;
+    resizeImg(f,[640,360]).then(function(u){ coverImg=u; coverNote.textContent='✅ '+t('pubImgOk'); draw(); }).catch(function(e){ console.error(e); toast(t('errImg')); }); });
+  var coverBtn=h('button',{class:'btn btn-ghost',type:'button',style:'width:100%',onclick:function(){ coverInp.click(); }},t('pubImgUp'));
+  var fileNote=h('span',{class:'hint'},''), fileInp=h('input',{type:'file',style:'display:none'});
+  var fileRm=h('button',{class:'linkbtn',type:'button',hidden:true,onclick:function(){ fileObj=null; fileNote.textContent=''; fileRm.hidden=true; }},t('fileRm'));
+  fileInp.addEventListener('change',function(){ var f=fileInp.files&&fileInp.files[0]; fileInp.value=''; if(!f) return;
+    if(f.size>MAX_FILE){ fileObj=null; fileRm.hidden=true; fileNote.textContent=''; toast(t('pubFileBig')); return; }
+    fileObj=f; fileNote.textContent='✅ '+f.name+' ('+(f.size/1048576).toFixed(1)+' MB)'; fileRm.hidden=false; });
+  var fileBtn=h('button',{class:'btn btn-ghost',type:'button',style:'width:100%',onclick:function(){ fileInp.click(); }},t('pubFile'));
   var grid=h('div',{class:'grid',role:'radiogroup','aria-label':t('fThumb')});
-  var draw=function(){ grid.replaceChildren.apply(grid,BKEYS.map(function(k){ return h('button',{type:'button',role:'radio','aria-checked':k===thumbKey?'true':'false',class:'pick'+(k===thumbKey?' sel':''),onclick:function(){ thumbKey=k; draw(); }},art(k,'art pick-art'),h('span',{class:'lbl'},BANNERS[k][L()])); })); };
+  var draw=function(){ grid.replaceChildren.apply(grid,BKEYS.map(function(k){ return h('button',{type:'button',role:'radio','aria-checked':(k===thumbKey&&!coverImg)?'true':'false',class:'pick'+(k===thumbKey&&!coverImg?' sel':''),onclick:function(){ thumbKey=k; coverImg=''; coverNote.textContent=''; draw(); }},art(k,'art pick-art'),h('span',{class:'lbl'},BANNERS[k][L()])); })); };
   draw();
   var err=h('p',{class:'err',role:'alert'}), go=h('button',{class:'btn btn-green',type:'submit',style:'width:100%'},t('pubBtn'));
   var sh;
@@ -681,12 +710,31 @@ function openPublish(){
     if(lk&&lk.indexOf('https://')!==0){ err.textContent=t('errLink'); return; }
     go.disabled=true;
     try{
-      await S.db.collection('mods').add({name:n,type:type.value,edition:ed.value,category:cat.value,desc:desc.value.trim(),link:lk,thumb:thumbKey,author:me(),authorId:S.uid||'',downloads:0,likes:0,createdAt:Date.now()});
+      var nChunks=fileObj?Math.ceil(fileObj.size/CHUNK):0;
+      var doc={name:n,type:type.value,edition:ed.value,category:cat.value,desc:desc.value.trim(),link:lk,thumb:thumbKey,author:me(),authorId:S.uid||'',downloads:0,likes:0,createdAt:Date.now()};
+      if(coverImg) doc.coverImg=coverImg;
+      if(fileObj){ doc.fileName=fileObj.name.slice(0,120); doc.fileSize=fileObj.size; doc.fileChunks=nChunks; doc.fileReady=false; }
+      var mref=await S.db.collection('mods').add(doc);
+      if(fileObj){
+        try{
+          for(var i=0;i<nChunks;i++){
+            go.textContent=t('pubUp')+' '+(i+1)+'/'+nChunks;
+            var b64=await blobB64(fileObj.slice(i*CHUNK,(i+1)*CHUNK));
+            await S.db.doc('mods/'+mref.id+'/files/'+i).set({i:i,data:b64});
+          }
+          await mref.update({fileReady:true});
+        }catch(fx){
+          console.error(fx);
+          try{ await mref.delete(); }catch(dx){ console.error(dx); }
+          throw fx;
+        }
+      }
       sh.close(); toast(t('pubDone'));
-    }catch(ex){ console.error(ex); err.textContent=t('errSave'); go.disabled=false; }
+    }catch(ex){ console.error(ex); err.textContent=t('errSave')+(ex&&ex.code?' ('+ex.code+')':''); go.disabled=false; go.textContent=t('pubBtn'); }
   }},
     field(t('fName'),name),field(t('fType'),type),field(t('fEdition'),ed),field(t('fCat'),cat),field(t('fDesc'),desc),field(t('fLink'),link,t('fLinkHint')),
-    h('div',{class:'field'},h('label',{},t('fThumb')),grid),err,go);
+    h('div',{class:'field'},fileBtn,fileInp,h('div',{style:'display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:6px'},fileNote,fileRm),h('div',{class:'hint'},t('pubFileHint'))),
+    h('div',{class:'field'},h('label',{},t('fThumb')),grid,h('div',{class:'hint',style:'margin-top:10px'},t('pubImgOr')),coverBtn,coverInp,coverNote),err,go);
   sh=openSheet(t('pubTitle'),form);
 }
 function openMore(){
@@ -839,7 +887,7 @@ function makeDb(){
 })();
 
 /* ---------- aviso de actualización ---------- */
-var APP_VERSION='2026-12-20-4';
+var APP_VERSION='2026-12-20-5';
 function checkUpdate(){
   if(document.querySelector('.upd')) return;
   fetch('index.html?v='+Date.now(),{cache:'no-store'}).then(function(r){ return r.ok?r.text():''; }).then(function(txt){

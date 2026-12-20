@@ -408,6 +408,7 @@ function subscribe(){
   var onErr=function(e){ S.dbError=(e&&e.code)||'unavailable'; if(S.key==='loading') renderShell(); };
   setTimeout(function(){ if(writer()&&!S.accountLoaded){ S.slow=true; if(S.key==='loading') renderShell(); } },10000);
   if(writer()) accRef().onSnapshot(function(s){
+    if(!s.exists&&s.metadata&&s.metadata.fromCache) return;
     S.account=s.exists?s.data():null; S.accountLoaded=true; S.slow=false;
     if(!S.lang&&S.account&&S.account.lang) S.lang=S.account.lang;
     applyStyle(); onData();
@@ -488,6 +489,7 @@ async function createProfile(uname,em){
     await uref.set({uid:S.uid,username:uname});
   }
   var doc={username:uname,display:S.isOwner?'Ignacio':uname,email:em,avatar:S.isOwner?'hero':'axolotl',banner:S.isOwner?'castle':'green',style:'noche',lang:L(),following:[],bonus:{downloads:0,likes:0,followers:0},createdAt:Date.now()};
+  var ex=await accRef().get(); if(ex.exists){ S.account=ex.data(); return; }
   await accRef().set(doc); S.account=doc;
   await addMail('signup',em);
 }
@@ -828,7 +830,7 @@ function makeDb(){
   try{
     if(!window.firebase||!CONFIG.apiKey||CONFIG.apiKey.indexOf('PEGA')===0) throw new Error('sin configuración');
     firebase.initializeApp(CONFIG);
-    auth=firebase.auth(); fs=firebase.firestore();
+    auth=firebase.auth(); fs=firebase.firestore(); try{ fs.settings({experimentalForceLongPolling:true,merge:true}); }catch(e){ console.error(e); }
     var u=await new Promise(function(res){ var off=auth.onAuthStateChanged(function(x){ off(); res(x); }); });
     if(u){ S.uid=u.uid; S.isOwner=isOwnerEmail(u.email); S.canWrite=true; }
     S.db=makeDb();

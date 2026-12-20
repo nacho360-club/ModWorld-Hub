@@ -226,7 +226,7 @@ es:{
  errLogin:'Correo o contraseña incorrectos.', errEmail:'Escribí un correo válido.', errShort:'La contraseña necesita al menos 6 caracteres.',
  errMatch:'Las contraseñas no coinciden.', errExists:'La cuenta nacho_XD ya existe. Iniciá sesión.', errSave:'No se pudo guardar. Probá de nuevo.', enter:'Entrar', toSignup:'Crear una cuenta', toLogin:'Ya tengo cuenta', back:'Volver', errEmailUsed:'Ese correo ya tiene una cuenta. Iniciá sesión.', errNet:'No hay conexión. Probá de nuevo.',
  showPass:'Mostrar contraseña', hidePass:'Ocultar contraseña',
- dl:'DESCARGAR', topTitle:'Descargas populares', search:'Buscar mods y mundos',
+ dl:'DESCARGAR', appTitle:'Descargar la app', apkBtn:'📱 Descargar APK para Android', apkNote:'Se baja el archivo ModWorld-Hub.apk. Abrilo y tocá Instalar. Si el celu te avisa, permití instalar desde este navegador.', instBtn:'⬇️ Instalar desde el navegador', instNote:'Otra forma: se instala como app sin bajar nada.', iosNote:'En iPhone: tocá Compartir y después Agregar a inicio.', topTitle:'Descargas populares', search:'Buscar mods y mundos',
  type:'TIPO', edition:'EDICIÓN', cats:'CATEGORÍAS', all:'Todos', mod:'Mod', world:'Mundo', mods:'Mods', worlds:'Mundos',
  publish:'+ Publicar mi creación', creations:'Creaciones', none:'No hay resultados. Probá con otro filtro o con otra palabra.',
  example:'EJEMPLO', home:'Inicio', me:'Mi cuenta', close:'Cerrar', dlAria:'Descargar', likeAria:'Me gusta',
@@ -256,7 +256,7 @@ en:{
  errLogin:'Wrong email or password.', errEmail:'Enter a valid email.', errShort:'The password needs at least 6 characters.',
  errMatch:"The passwords don't match.", errExists:'The account nacho_XD already exists. Log in.', errSave:"Couldn't save. Try again.", enter:'Log in', toSignup:'Create an account', toLogin:'I already have an account', back:'Back', errEmailUsed:'That email already has an account. Log in.', errNet:'No connection. Try again.',
  showPass:'Show password', hidePass:'Hide password',
- dl:'DOWNLOAD', topTitle:'Top downloads', search:'Search mods and worlds',
+ dl:'DOWNLOAD', appTitle:'Download the app', apkBtn:'📱 Download Android APK', apkNote:'This saves the file ModWorld-Hub.apk. Open it and tap Install. If your phone warns you, allow installing from this browser.', instBtn:'⬇️ Install from the browser', instNote:'Another way: installs as an app with no download.', iosNote:'On iPhone: tap Share, then Add to Home Screen.', topTitle:'Top downloads', search:'Search mods and worlds',
  type:'TYPE', edition:'EDITION', cats:'CATEGORIES', all:'All', mod:'Mod', world:'World', mods:'Mods', worlds:'Worlds',
  publish:'+ Publish my creation', creations:'Creations', none:'No results. Try another filter or another word.',
  example:'EXAMPLE', home:'Home', me:'My account', close:'Close', dlAria:'Download', likeAria:'Like',
@@ -646,7 +646,16 @@ function verifyRow(c){
 }
 
 /* ---------- sheets: top downloads, publish, more, mails ---------- */
+var APK_FILE='ModWorld-Hub.apk', deferredInstall=null;
+window.addEventListener('beforeinstallprompt',function(e){ e.preventDefault(); deferredInstall=e; });
 function openTop(){
+  var kids=[h('a',{class:'btn btn-green',href:APK_FILE,download:APK_FILE,style:'display:block;text-align:center;text-decoration:none;font-size:1.05rem;padding:14px'},t('apkBtn')),h('p',{class:'hint'},t('apkNote'))];
+  if(deferredInstall){
+    kids.push(h('button',{class:'btn btn-accent',type:'button',style:'width:100%;margin-top:8px',onclick:function(){ var d=deferredInstall; deferredInstall=null; d.prompt(); }},t('instBtn')),h('p',{class:'hint'},t('instNote')));
+  } else if(/iphone|ipad/i.test(navigator.userAgent)){ kids.push(h('p',{class:'hint'},t('iosNote'))); }
+  openSheet(t('appTitle'),h('div',{},kids));
+}
+function openTopList(){
   var top=S.mods.slice().sort(function(a,b){return (Number(b.downloads)||0)-(Number(a.downloads)||0);}).slice(0,8);
   openSheet(t('topTitle'),h('div',{},top.length?top.map(function(m){
     return h('div',{class:'toprow'},h('div',{class:'thumb'},art(m.thumb,'art')),h('div',{style:'min-width:0'},h('div',{class:'cname'},m.name),h('div',{class:'cmeta'},'@'+m.author)),dlControl(m));

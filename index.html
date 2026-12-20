@@ -85,7 +85,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 /* account */
 .acct{padding-top:16px}
 .banner{height:clamp(96px,30vw,150px);border-radius:10px}
-.prof-row{display:flex;align-items:flex-end;gap:14px;margin:-40px 0 0 14px;min-width:0}
+.prof-row{position:relative;z-index:2;display:flex;align-items:flex-end;gap:14px;margin:-40px 0 0 14px;min-width:0}
 .avatar{display:inline-flex;align-items:center;justify-content:center;border-radius:50%;overflow:hidden;flex:0 0 auto;border:4px solid var(--bg);background:var(--card2)}
 .avatar svg{width:100%;height:100%;display:block}
 .avatar .em{line-height:1}
@@ -379,7 +379,7 @@ async function hashPw(pw,salt){
 
 /* ---------- write queue: one write at a time per document ---------- */
 var Q=new Map();
-function enqueue(key,fn){ var prev=Q.get(key)||Promise.resolve(); var next=prev.then(fn).catch(function(e){ console.error(e); toast(t('errSave')); }); Q.set(key,next); return next; }
+function enqueue(key,fn){ var prev=Q.get(key)||Promise.resolve(); var run=prev.then(fn); var next=run.catch(function(e){ console.error(e); toast(t('errSave')+' ('+((e&&e.code)||'error')+')'); }); run.catch(function(){}); Q.set(key,next); return run; }
 function bump(m){ if(!S.canWrite) return; return enqueue('mods/'+m.id,async function(){ var ref=S.db.doc('mods/'+m.id); var s=await ref.get(); if(!s.exists) return; await ref.update({downloads:(Number(s.data().downloads)||0)+1}); }); }
 function isLiked(m){ return !!S.liked[m.id]; }
 function likeCount(m){ return (Number(m.likes)||0)+((S.liked[m.id]&&!S.canWrite)?1:0); }
@@ -700,7 +700,7 @@ function openMore(){
         keys.forEach(function(k){ b[k]=Math.min((Number(b[k])||0)+n,1e12); }); await ref.update({bonus:b});
       });
       sh.close(); toast(t('moreDone')+fmt(n));
-    }catch(ex){ console.error(ex); err.textContent=t('errSave'); go.disabled=false; }
+    }catch(ex){ console.error(ex); err.textContent=t('errSave')+' ('+((ex&&ex.code)||'error')+')'; go.disabled=false; }
   }},
     field(t('qty'),qty,t('qtyHint')),h('div',{class:'field'},h('label',{},' '),chips),err,go);
   sh=openSheet(t('moreTitle'),form);

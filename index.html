@@ -227,7 +227,7 @@ es:{
  errLogin:'Correo o contraseña incorrectos.', errEmail:'Escribí un correo válido.', errShort:'La contraseña necesita al menos 6 caracteres.',
  errMatch:'Las contraseñas no coinciden.', errExists:'La cuenta nacho_XD ya existe. Iniciá sesión.', errSave:'No se pudo guardar. Probá de nuevo.', enter:'Entrar', toSignup:'Crear una cuenta', toLogin:'Ya tengo cuenta', back:'Volver', errEmailUsed:'Ese correo ya tiene una cuenta. Iniciá sesión.', errNet:'No hay conexión. Probá de nuevo.',
  showPass:'Mostrar contraseña', hidePass:'Ocultar contraseña',
- dl:'DESCARGAR', pubImgOr:'O subí tu propia imagen', pubImgUp:'📷 Subir mi imagen', pubImgOk:'Imagen elegida', pubFile:'📁 Elegir el archivo del celu', pubFileHint:'El mod o el mundo guardado en tu teléfono. Hasta 8 MB. Si pesa más, pegá el enlace de arriba.', pubFileBig:'El archivo pesa más de 8 MB. Usá el enlace de descarga.', pubUp:'Subiendo', fileRm:'Quitar', fileDl:'Bajando el archivo…', fileDlErr:'No se pudo bajar el archivo. Probá de nuevo.', updTxt:'🎉 Hay una actualización nueva', updBtn:'Actualizar', appTitle:'Descargar la app', apkBtn:'📱 Descargar APK para Android', apkNote:'Se baja el archivo ModWorld-Hub.apk. Abrilo y tocá Instalar. Si el celu te avisa, permití instalar desde este navegador.', instBtn:'⬇️ Instalar desde el navegador', instNote:'Otra forma: se instala como app sin bajar nada.', iosNote:'En iPhone: tocá Compartir y después Agregar a inicio.', topTitle:'Descargas populares', search:'Buscar mods y mundos',
+ dl:'DESCARGAR', admTitle:'Administradores', admNote:'Pueden dar el tick azul y administrar mods. Tienen que crear su cuenta en la app ANTES de que los agregues.', admPh:'correo@ejemplo.com', admAdd:'Agregar', admDel:'Quitar', admBad:'Escribí un correo válido.', admNone:'Todavía no agregaste a nadie.', pubImgOr:'O subí tu propia imagen', pubImgUp:'📷 Subir mi imagen', pubImgOk:'Imagen elegida', pubFile:'📁 Elegir el archivo del celu', pubFileHint:'El mod o el mundo guardado en tu teléfono. Hasta 8 MB. Si pesa más, pegá el enlace de arriba.', pubFileBig:'El archivo pesa más de 8 MB. Usá el enlace de descarga.', pubUp:'Subiendo', fileRm:'Quitar', fileDl:'Bajando el archivo…', fileDlErr:'No se pudo bajar el archivo. Probá de nuevo.', updTxt:'🎉 Hay una actualización nueva', updBtn:'Actualizar', appTitle:'Descargar la app', apkBtn:'📱 Descargar APK para Android', apkNote:'Se baja el archivo ModWorld-Hub.apk. Abrilo y tocá Instalar. Si el celu te avisa, permití instalar desde este navegador.', instBtn:'⬇️ Instalar desde el navegador', instNote:'Otra forma: se instala como app sin bajar nada.', iosNote:'En iPhone: tocá Compartir y después Agregar a inicio.', topTitle:'Descargas populares', search:'Buscar mods y mundos',
  type:'TIPO', edition:'EDICIÓN', cats:'CATEGORÍAS', all:'Todos', mod:'Mod', world:'Mundo', mods:'Mods', worlds:'Mundos',
  publish:'+ Publicar mi creación', creations:'Creaciones', none:'No hay resultados. Probá con otro filtro o con otra palabra.',
  example:'EJEMPLO', home:'Inicio', me:'Mi cuenta', close:'Cerrar', dlAria:'Descargar', likeAria:'Me gusta',
@@ -257,7 +257,7 @@ en:{
  errLogin:'Wrong email or password.', errEmail:'Enter a valid email.', errShort:'The password needs at least 6 characters.',
  errMatch:"The passwords don't match.", errExists:'The account nacho_XD already exists. Log in.', errSave:"Couldn't save. Try again.", enter:'Log in', toSignup:'Create an account', toLogin:'I already have an account', back:'Back', errEmailUsed:'That email already has an account. Log in.', errNet:'No connection. Try again.',
  showPass:'Show password', hidePass:'Hide password',
- dl:'DOWNLOAD', pubImgOr:'Or upload your own image', pubImgUp:'📷 Upload my image', pubImgOk:'Image chosen', pubFile:'📁 Choose the file from your phone', pubFileHint:'The mod or world saved on your phone. Up to 8 MB. If it is bigger, paste the link above.', pubFileBig:'The file is over 8 MB. Use the download link.', pubUp:'Uploading', fileRm:'Remove', fileDl:'Downloading the file…', fileDlErr:'Could not download the file. Try again.', updTxt:'🎉 There is a new update', updBtn:'Update', appTitle:'Download the app', apkBtn:'📱 Download Android APK', apkNote:'This saves the file ModWorld-Hub.apk. Open it and tap Install. If your phone warns you, allow installing from this browser.', instBtn:'⬇️ Install from the browser', instNote:'Another way: installs as an app with no download.', iosNote:'On iPhone: tap Share, then Add to Home Screen.', topTitle:'Top downloads', search:'Search mods and worlds',
+ dl:'DOWNLOAD', admTitle:'Admins', admNote:'They can give the blue tick and manage mods. They must create their account in the app BEFORE you add them.', admPh:'email@example.com', admAdd:'Add', admDel:'Remove', admBad:'Enter a valid email.', admNone:'You have not added anyone yet.', pubImgOr:'Or upload your own image', pubImgUp:'📷 Upload my image', pubImgOk:'Image chosen', pubFile:'📁 Choose the file from your phone', pubFileHint:'The mod or world saved on your phone. Up to 8 MB. If it is bigger, paste the link above.', pubFileBig:'The file is over 8 MB. Use the download link.', pubUp:'Uploading', fileRm:'Remove', fileDl:'Downloading the file…', fileDlErr:'Could not download the file. Try again.', updTxt:'🎉 There is a new update', updBtn:'Update', appTitle:'Download the app', apkBtn:'📱 Download Android APK', apkNote:'This saves the file ModWorld-Hub.apk. Open it and tap Install. If your phone warns you, allow installing from this browser.', instBtn:'⬇️ Install from the browser', instNote:'Another way: installs as an app with no download.', iosNote:'On iPhone: tap Share, then Add to Home Screen.', topTitle:'Top downloads', search:'Search mods and worlds',
  type:'TYPE', edition:'EDITION', cats:'CATEGORIES', all:'All', mod:'Mod', world:'World', mods:'Mods', worlds:'Worlds',
  publish:'+ Publish my creation', creations:'Creations', none:'No results. Try another filter or another word.',
  example:'EXAMPLE', home:'Home', me:'My account', close:'Close', dlAria:'Download', likeAria:'Like',
@@ -637,7 +637,7 @@ function fillAccount(){
   var ver=isVerified(me());
   if(S.tab==='verify') content=h('div',{},
     ver?h('div',{class:'verify'},tick(36),h('div',{},h('h3',{},t('verOk')),h('p',{},S.isOwner?t('verTxt'):t('verYes')))):h('div',{class:'verify'},h('div',{},h('h3',{},t('verNo')),h('p',{},t('verNoTxt')))),
-    S.isOwner?[h('h2',{class:'sect'},t('verPeople')),h('p',{class:'note'},t('verNote')),h('div',{class:'list'},cands().map(verifyRow))]:null);
+    S.isAdmin?[h('h2',{class:'sect'},t('verPeople')),h('p',{class:'note'},t('verNote')),h('div',{class:'list'},cands().map(verifyRow))]:null,S.isOwner?adminBox():null);
   else{
     var rows=own.filter(function(m){return m.type===S.tab;});
     content=h('div',{class:'list'},rows.length?rows.map(modCard):[h('p',{class:'empty'},S.tab==='mod'?t('emptyMods'):t('emptyWorlds'))]);
@@ -662,6 +662,28 @@ function personRow(c){
     }},on?t('following'):t('followBtn')));
 }
 
+function loadAdmin(email){
+  if(S.isOwner){ S.isAdmin=true; return; }
+  if(!email||!S.db) return;
+  S.db.doc('admins/'+String(email).toLowerCase()).get().then(function(x){ if(x.exists){ S.isAdmin=true; if(S.key==='app'&&$('#acct')) fillAccount(); } }).catch(function(){});
+}
+function loadAdminList(){
+  S.db.collection('admins').get().then(function(q){ S.adminList=q.docs.map(function(d){ return d.id; }).sort(); fillAccount(); }).catch(function(e){ console.error(e); S.adminList=[]; });
+}
+function adminBox(){
+  if(S.adminList===undefined){ S.adminList=null; loadAdminList(); }
+  var inp=h('input',{id:'adm-email',type:'email',inputmode:'email',autocomplete:'off',placeholder:t('admPh')}), msg=h('p',{class:'err',role:'alert'});
+  var add=h('button',{class:'btn btn-accent',type:'button',onclick:async function(){
+    msg.textContent=''; var e=inp.value.trim().toLowerCase();
+    if(!/^[^\s@\/]+@[^\s@\/]+\.[^\s@\/]+$/.test(e)){ msg.textContent=t('admBad'); return; }
+    try{ await S.db.doc('admins/'+e).set({at:Date.now()}); inp.value=''; loadAdminList(); toast(t('saved')); }catch(x){ console.error(x); msg.textContent=t('errSave')+(x&&x.code?' ('+x.code+')':''); }
+  }},t('admAdd'));
+  var rows=(S.adminList||[]).map(function(e){ return h('div',{class:'person'},h('div',{class:'pi'},h('div',{class:'pn'},e)),
+    h('button',{class:'btn btn-ghost',type:'button',onclick:async function(){ try{ await S.db.doc('admins/'+e).delete(); loadAdminList(); }catch(x){ console.error(x); toast(t('errSave')+(x&&x.code?' ('+x.code+')':'')); } }},t('admDel'))); });
+  return h('div',{},h('h2',{class:'sect'},t('admTitle')),h('p',{class:'note'},t('admNote')),
+    h('div',{class:'list'},S.adminList&&S.adminList.length?rows:[h('p',{class:'empty'},t('admNone'))]),
+    h('div',{class:'field'},inp),msg,add);
+}
 function verifyRow(c){
   var on=!!S.verified[c.key];
   return h('div',{class:'person'},avatarEl('hero',44),h('div',{class:'pi'},h('div',{class:'pn'},c.name||'',on?h('span',{style:'margin-left:6px'},tick(16)):null),h('div',{class:'ph'},'@'+(c.handle||''))),
@@ -880,6 +902,7 @@ function makeDb(){
     var u=await new Promise(function(res){ var off=auth.onAuthStateChanged(function(x){ off(); res(x); }); });
     if(u){ S.uid=u.uid; S.isOwner=isOwnerEmail(u.email); S.canWrite=true; }
     S.db=makeDb();
+    if(u){ if(S.isOwner) S.isAdmin=true; else loadAdmin(u.email); }
   }catch(e){ console.error(e); S.db=null; }
   S.dbDone=true;
   if(!S.db){ renderShell(); return; }
@@ -887,7 +910,7 @@ function makeDb(){
 })();
 
 /* ---------- aviso de actualización ---------- */
-var APP_VERSION='2026-12-20-5';
+var APP_VERSION='2026-12-20-6';
 function checkUpdate(){
   if(document.querySelector('.upd')) return;
   fetch('index.html?v='+Date.now(),{cache:'no-store'}).then(function(r){ return r.ok?r.text():''; }).then(function(txt){

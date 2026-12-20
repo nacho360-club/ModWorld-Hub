@@ -399,7 +399,10 @@ function onData(){ if(screenKey()!==S.key) renderShell(); else refresh(); }
 function subscribe(){
   var db=S.db;
   var onErr=function(e){ S.dbError=(e&&e.code)||'unavailable'; if(S.key==='loading') renderShell(); };
-  setTimeout(function(){ if(writer()&&!S.accountLoaded){ S.slow=true; if(S.key==='loading') renderShell(); } },10000);
+  setTimeout(function(){ if(writer()&&!S.accountLoaded){ S.slow=true; S.diag='probando…'; if(S.key==='loading') renderShell();
+    var u='https://firestore.googleapis.com/v1/projects/'+CONFIG.projectId+'/databases/(default)/documents/mods?pageSize=1';
+    fetch(u).then(function(r){ S.diag='servidor respondió '+r.status; }).catch(function(e){ S.diag='sin llegada al servidor'; }).then(function(){ if(S.key==='loading') renderShell(); });
+  } },10000);
   if(writer()) accRef().onSnapshot(function(s){
     if(!s.exists&&s.metadata&&s.metadata.fromCache) return;
     S.account=s.exists?s.data():null; S.accountLoaded=true; S.slow=false;
@@ -445,7 +448,7 @@ function selectEl(id,opts){ var s=h('select',{id:id}); opts.forEach(function(o){
 function renderShell(){
   S.key=screenKey();
   var app=$('#app'); app.replaceChildren();
-  if(S.key==='loading'){ app.append(h('div',{class:'center-msg'},(S.lang?t('loading'):'Cargando… / Loading…'),S.slow?h('p',{style:'margin-top:10px'},t('slow')+(S.dbError?' ('+S.dbError+')':'')):null)); return; }
+  if(S.key==='loading'){ app.append(h('div',{class:'center-msg'},(S.lang?t('loading'):'Cargando… / Loading…'),S.slow?h('p',{style:'margin-top:10px'},t('slow')+(S.dbError?' ('+S.dbError+')':'')):null,S.slow?h('p',{style:'margin-top:10px;font-size:.8rem;opacity:.8'},'v'+APP_VERSION+' · '+(S.diag||'')+' · '+(S.uid?'sesión sí':'sesión no')):null)); return; }
   if(S.key==='nodb'){ app.append(h('div',{class:'center-msg'},I.es.nodb,h('p',{style:'margin-top:8px'},I.en.nodb))); return; }
   if(S.key==='lang'){ app.append(langScreen()); return; }
   if(S.key==='login'||S.key==='signup'||S.key==='profile'){ app.append(authScreen(S.key)); return; }
@@ -836,7 +839,7 @@ function makeDb(){
 })();
 
 /* ---------- aviso de actualización ---------- */
-var APP_VERSION='2026-12-20-3';
+var APP_VERSION='2026-12-20-4';
 function checkUpdate(){
   if(document.querySelector('.upd')) return;
   fetch('index.html?v='+Date.now(),{cache:'no-store'}).then(function(r){ return r.ok?r.text():''; }).then(function(txt){

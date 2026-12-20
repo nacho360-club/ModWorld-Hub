@@ -369,14 +369,6 @@ function fmt(n){
 function when(ts){ try{ return new Date(ts).toLocaleString(L()==='en'?'en-US':'es-AR',{dateStyle:'medium',timeStyle:'short'}); }catch(e){ return ''; } }
 function toast(msg){ var old=$('.toast'); if(old) old.remove(); var el=h('div',{class:'toast',role:'status'},msg); document.body.append(el); setTimeout(function(){ el.remove(); },2800); }
 
-/* ---------- password hashing (prototype-level) ---------- */
-function rnd(n){ var a=new Uint8Array(n); if(window.crypto&&crypto.getRandomValues) crypto.getRandomValues(a); else for(var i=0;i<n;i++) a[i]=Math.floor(Math.random()*256); return Array.from(a,function(b){return b.toString(16).padStart(2,'0');}).join(''); }
-async function hashPw(pw,salt){
-  var data=new TextEncoder().encode(salt+':'+pw);
-  if(window.crypto&&crypto.subtle){ var d=await crypto.subtle.digest('SHA-256',data); return Array.from(new Uint8Array(d),function(b){return b.toString(16).padStart(2,'0');}).join(''); }
-  var x=5381; for(var i=0;i<data.length;i++) x=((x*33)^data[i])>>>0; return 'f'+x.toString(16);
-}
-
 /* ---------- write queue: one write at a time per document ---------- */
 var Q=new Map();
 function enqueue(key,fn){ var prev=Q.get(key)||Promise.resolve(); var run=prev.then(fn); var next=run.catch(function(e){ console.error(e); toast(t('errSave')+' ('+((e&&e.code)||'error')+')'); }); run.catch(function(){}); Q.set(key,next); return run; }
@@ -475,21 +467,21 @@ function langScreen(){
 function isOwnerEmail(e){ return !!e&&String(e).toLowerCase()===String(OWNER_EMAIL).toLowerCase(); }
 function authErr(ex){
   var c=(ex&&ex.code)||'';
-  if(c==='taken'||c==='permission-denied') return t('errTaken');
+  if(c==='taken') return t('errTaken');
   if(c==='auth/email-already-in-use') return t('errEmailUsed');
   if(/invalid-credential|wrong-password|user-not-found|invalid-email|user-disabled/.test(c)) return t('errLogin');
   if(c==='auth/weak-password') return t('errShort');
   if(c==='auth/network-request-failed') return t('errNet');
-  return t('errSave');
+  return t('errSave')+(c?' ('+c+')':'');
 }
 async function createProfile(uname,em){
+  var had=await accRef().get(); if(had.exists){ S.account=had.data(); return; }
   if(!S.isOwner){
     var uref=S.db.doc('usernames/'+uname.toLowerCase()), cur=await uref.get();
     if(cur.exists&&cur.data().uid!==S.uid){ var te=new Error('taken'); te.code='taken'; throw te; }
     await uref.set({uid:S.uid,username:uname});
   }
   var doc={username:uname,display:S.isOwner?'Ignacio':uname,email:em,avatar:S.isOwner?'hero':'axolotl',banner:S.isOwner?'castle':'green',style:'noche',lang:L(),following:[],bonus:{downloads:0,likes:0,followers:0},createdAt:Date.now()};
-  var ex=await accRef().get(); if(ex.exists){ S.account=ex.data(); return; }
   await accRef().set(doc); S.account=doc;
   await addMail('signup',em);
 }
@@ -519,7 +511,15 @@ function authScreen(mode){
         if(!/^[A-Za-z0-9_]{3,20}$/.test(uname)){ err.textContent=t('errUser'); return; }
         if(uname.toLowerCase()===USER.toLowerCase()){ err.textContent=t('errReserved'); return; }
       }
-      if(mode==='signup'){ var c2=await auth.createUserWithEmailAndPassword(em,p1.input.value); S.uid=c2.user.uid; } else S.uid=auth.currentUser.uid;
+      if(mode==='signup'){
+        var c2;
+        try{ c2=await auth.createUserWithEmailAndPassword(em,p1.input.value); }
+        catch(x1){
+          if(x1&&x1.code==='auth/email-already-in-use'){ try{ c2=await auth.signInWithEmailAndPassword(em,p1.input.value); }catch(x2){ throw x1; } }
+          else throw x1;
+        }
+        S.uid=c2.user.uid;
+      } else S.uid=auth.currentUser.uid;
       S.isOwner=owner; S.canWrite=true;
       await createProfile(uname,em); location.reload();
     }catch(ex){ console.error(ex); err.textContent=authErr(ex); }
@@ -656,12 +656,6 @@ function openTop(){
     kids.push(h('button',{class:'btn btn-accent',type:'button',style:'width:100%;margin-top:8px',onclick:function(){ var d=deferredInstall; deferredInstall=null; d.prompt(); }},t('instBtn')),h('p',{class:'hint'},t('instNote')));
   } else if(/iphone|ipad/i.test(navigator.userAgent)){ kids.push(h('p',{class:'hint'},t('iosNote'))); }
   openSheet(t('appTitle'),h('div',{},kids));
-}
-function openTopList(){
-  var top=S.mods.slice().sort(function(a,b){return (Number(b.downloads)||0)-(Number(a.downloads)||0);}).slice(0,8);
-  openSheet(t('topTitle'),h('div',{},top.length?top.map(function(m){
-    return h('div',{class:'toprow'},h('div',{class:'thumb'},art(m.thumb,'art')),h('div',{style:'min-width:0'},h('div',{class:'cname'},m.name),h('div',{class:'cmeta'},'@'+m.author)),dlControl(m));
-  }):h('p',{class:'empty'},t('none'))));
 }
 function openPublish(){
   var name=h('input',{id:'p-name',type:'text',maxlength:'60',autocomplete:'off'});

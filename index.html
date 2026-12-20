@@ -771,8 +771,10 @@ function uploadBtn(kind){
   var inp=h('input',{type:'file',accept:'image/*',style:'display:none',onchange:async function(){
     var f=inp.files&&inp.files[0]; inp.value=''; if(!f) return;
     if(!/^image\//.test(f.type)){ toast(t('errImg')); return; }
-    try{ var url=await resizeImg(f,kind==='avatar'?[256,256]:[900,300]); await patchAccount(kind==='avatar'?{avatarImg:url}:{bannerImg:url}); toast(t('saved')); }
-    catch(e){ console.error(e); toast(t('errImg')); }
+    try{ var url=await resizeImg(f,kind==='avatar'?[256,256]:[900,300]); var fld=kind==='avatar'?'avatarImg':'bannerImg', pt={}; pt[fld]=url; await patchAccount(pt);
+      var chk=await accRef().get(); var cd=chk.data()||{}; if(cd[fld]!==url){ toast(t('errSave')+' (no-server)'); return; }
+      toast(t('saved')); }
+    catch(e){ console.error(e); toast(e&&e.code?t('errSave')+' ('+e.code+')':t('errImg')); }
   }});
   return h('div',{class:'field'},inp,h('button',{class:'btn btn-accent',type:'button',style:'width:100%',onclick:function(){ inp.click(); }},t(kind==='avatar'?'upPhoto':'upBanner')),h('div',{class:'hint'},t('upHint')));
 }

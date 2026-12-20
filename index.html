@@ -452,7 +452,7 @@ function selectEl(id,opts){ var s=h('select',{id:id}); opts.forEach(function(o){
 function renderShell(){
   S.key=screenKey();
   var app=$('#app'); app.replaceChildren();
-  if(S.key==='loading'){ app.append(h('div',{class:'center-msg'},(S.lang?t('loading'):'Cargando… / Loading…'),S.slow?h('p',{style:'margin-top:10px'},t('slow')):null)); return; }
+  if(S.key==='loading'){ app.append(h('div',{class:'center-msg'},(S.lang?t('loading'):'Cargando… / Loading…'),S.slow?h('p',{style:'margin-top:10px'},t('slow')+(S.dbError?' ('+S.dbError+')':'')):null)); return; }
   if(S.key==='nodb'){ app.append(h('div',{class:'center-msg'},I.es.nodb,h('p',{style:'margin-top:8px'},I.en.nodb))); return; }
   if(S.key==='lang'){ app.append(langScreen()); return; }
   if(S.key==='login'||S.key==='signup'||S.key==='profile'){ app.append(authScreen(S.key)); return; }
@@ -830,7 +830,7 @@ function makeDb(){
   try{
     if(!window.firebase||!CONFIG.apiKey||CONFIG.apiKey.indexOf('PEGA')===0) throw new Error('sin configuración');
     firebase.initializeApp(CONFIG);
-    auth=firebase.auth(); fs=firebase.firestore(); try{ fs.settings({experimentalForceLongPolling:true,merge:true}); }catch(e){ console.error(e); }
+    auth=firebase.auth(); fs=firebase.firestore(); try{ fs.settings({experimentalAutoDetectLongPolling:true,merge:true}); }catch(e){ console.error(e); }
     var u=await new Promise(function(res){ var off=auth.onAuthStateChanged(function(x){ off(); res(x); }); });
     if(u){ S.uid=u.uid; S.isOwner=isOwnerEmail(u.email); S.canWrite=true; }
     S.db=makeDb();

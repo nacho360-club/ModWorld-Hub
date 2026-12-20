@@ -543,7 +543,7 @@ function authScreen(mode){
 
 function topbar(){
   var gear=h('button',{class:'icon-btn',type:'button',id:'gear','aria-label':t('mSettings'),'aria-haspopup':'menu','aria-expanded':'false',onclick:toggleMenu},'⚙️');
-  return h('header',{class:'top'},h('button',{class:'btn btn-green',type:'button',onclick:openTop},'⬇️ '+t('dl')),h('div',{class:'brand'},t('appName')),S.key==='app'?h('div',{class:'gearwrap',id:'gearwrap'},gear):null,S.key==='public'?h('button',{class:'btn btn-accent',type:'button',onclick:function(){ S.wantAuth=true; S.authMode='login'; renderShell(); }},t('enter')):null);
+  return h('header',{class:'top'},(isInstalledApp()?null:h('button',{class:'btn btn-green',type:'button',onclick:openTop},'⬇️ '+t('dl'))),h('div',{class:'brand'},t('appName')),S.key==='app'?h('div',{class:'gearwrap',id:'gearwrap'},gear):null,S.key==='public'?h('button',{class:'btn btn-accent',type:'button',onclick:function(){ S.wantAuth=true; S.authMode='login'; renderShell(); }},t('enter')):null);
 }
 function closeMenu(){ var m=$('#gearwrap .menu'); if(m) m.remove(); var g=$('#gear'); if(g) g.setAttribute('aria-expanded','false'); document.removeEventListener('click',outside); }
 function outside(e){ var w=$('#gearwrap'); if(w&&!w.contains(e.target)) closeMenu(); }
@@ -693,6 +693,7 @@ function verifyRow(c){
 }
 
 /* ---------- sheets: top downloads, publish, more, mails ---------- */
+function isInstalledApp(){ try{ return (window.matchMedia&&(matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches))||(document.referrer||'').indexOf('android-app://')===0||navigator.standalone===true; }catch(e){ return false; } }
 var APK_FILE='ModWorld-Hub.apk', deferredInstall=null;
 window.addEventListener('beforeinstallprompt',function(e){ e.preventDefault(); deferredInstall=e; });
 function openTop(){
@@ -910,7 +911,7 @@ function makeDb(){
 })();
 
 /* ---------- aviso de actualización ---------- */
-var APP_VERSION='2026-12-20-6';
+var APP_VERSION='2026-12-20-7';
 function checkUpdate(){
   if(document.querySelector('.upd')) return;
   fetch('index.html?v='+Date.now(),{cache:'no-store'}).then(function(r){ return r.ok?r.text():''; }).then(function(txt){

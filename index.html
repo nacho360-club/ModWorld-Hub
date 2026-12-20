@@ -168,6 +168,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .ucard{display:inline-flex;align-items:center;gap:8px;background:var(--card2);border-radius:8px;padding:6px 10px;font-weight:600;margin-bottom:14px}
 
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.upd{position:fixed;left:12px;right:12px;bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:60;display:flex;align-items:center;justify-content:space-between;gap:10px;background:#1c8a45;color:#fff;padding:12px 14px;border-radius:14px;box-shadow:0 6px 20px rgba(0,0,0,.4);font-weight:700}.upd button{background:#fff;color:#14532d;border:0;border-radius:10px;padding:8px 14px;font-weight:800}
 </style>
 </head><body>
 <div id="app" class="wrap"></div>
@@ -226,7 +227,7 @@ es:{
  errLogin:'Correo o contraseña incorrectos.', errEmail:'Escribí un correo válido.', errShort:'La contraseña necesita al menos 6 caracteres.',
  errMatch:'Las contraseñas no coinciden.', errExists:'La cuenta nacho_XD ya existe. Iniciá sesión.', errSave:'No se pudo guardar. Probá de nuevo.', enter:'Entrar', toSignup:'Crear una cuenta', toLogin:'Ya tengo cuenta', back:'Volver', errEmailUsed:'Ese correo ya tiene una cuenta. Iniciá sesión.', errNet:'No hay conexión. Probá de nuevo.',
  showPass:'Mostrar contraseña', hidePass:'Ocultar contraseña',
- dl:'DESCARGAR', appTitle:'Descargar la app', apkBtn:'📱 Descargar APK para Android', apkNote:'Se baja el archivo ModWorld-Hub.apk. Abrilo y tocá Instalar. Si el celu te avisa, permití instalar desde este navegador.', instBtn:'⬇️ Instalar desde el navegador', instNote:'Otra forma: se instala como app sin bajar nada.', iosNote:'En iPhone: tocá Compartir y después Agregar a inicio.', topTitle:'Descargas populares', search:'Buscar mods y mundos',
+ dl:'DESCARGAR', updTxt:'🎉 Hay una actualización nueva', updBtn:'Actualizar', appTitle:'Descargar la app', apkBtn:'📱 Descargar APK para Android', apkNote:'Se baja el archivo ModWorld-Hub.apk. Abrilo y tocá Instalar. Si el celu te avisa, permití instalar desde este navegador.', instBtn:'⬇️ Instalar desde el navegador', instNote:'Otra forma: se instala como app sin bajar nada.', iosNote:'En iPhone: tocá Compartir y después Agregar a inicio.', topTitle:'Descargas populares', search:'Buscar mods y mundos',
  type:'TIPO', edition:'EDICIÓN', cats:'CATEGORÍAS', all:'Todos', mod:'Mod', world:'Mundo', mods:'Mods', worlds:'Mundos',
  publish:'+ Publicar mi creación', creations:'Creaciones', none:'No hay resultados. Probá con otro filtro o con otra palabra.',
  example:'EJEMPLO', home:'Inicio', me:'Mi cuenta', close:'Cerrar', dlAria:'Descargar', likeAria:'Me gusta',
@@ -256,7 +257,7 @@ en:{
  errLogin:'Wrong email or password.', errEmail:'Enter a valid email.', errShort:'The password needs at least 6 characters.',
  errMatch:"The passwords don't match.", errExists:'The account nacho_XD already exists. Log in.', errSave:"Couldn't save. Try again.", enter:'Log in', toSignup:'Create an account', toLogin:'I already have an account', back:'Back', errEmailUsed:'That email already has an account. Log in.', errNet:'No connection. Try again.',
  showPass:'Show password', hidePass:'Hide password',
- dl:'DOWNLOAD', appTitle:'Download the app', apkBtn:'📱 Download Android APK', apkNote:'This saves the file ModWorld-Hub.apk. Open it and tap Install. If your phone warns you, allow installing from this browser.', instBtn:'⬇️ Install from the browser', instNote:'Another way: installs as an app with no download.', iosNote:'On iPhone: tap Share, then Add to Home Screen.', topTitle:'Top downloads', search:'Search mods and worlds',
+ dl:'DOWNLOAD', updTxt:'🎉 There is a new update', updBtn:'Update', appTitle:'Download the app', apkBtn:'📱 Download Android APK', apkNote:'This saves the file ModWorld-Hub.apk. Open it and tap Install. If your phone warns you, allow installing from this browser.', instBtn:'⬇️ Install from the browser', instNote:'Another way: installs as an app with no download.', iosNote:'On iPhone: tap Share, then Add to Home Screen.', topTitle:'Top downloads', search:'Search mods and worlds',
  type:'TYPE', edition:'EDITION', cats:'CATEGORIES', all:'All', mod:'Mod', world:'World', mods:'Mods', worlds:'Worlds',
  publish:'+ Publish my creation', creations:'Creations', none:'No results. Try another filter or another word.',
  example:'EXAMPLE', home:'Home', me:'My account', close:'Close', dlAria:'Download', likeAria:'Like',
@@ -833,6 +834,21 @@ function makeDb(){
   if(!S.db){ renderShell(); return; }
   subscribe();
 })();
+
+/* ---------- aviso de actualización ---------- */
+var APP_VERSION='2026-12-20-3';
+function checkUpdate(){
+  if(document.querySelector('.upd')) return;
+  fetch('index.html?v='+Date.now(),{cache:'no-store'}).then(function(r){ return r.ok?r.text():''; }).then(function(txt){
+    var m=/var APP_VERSION='([^']+)'/.exec(txt); if(!m||m[1]===APP_VERSION||document.querySelector('.upd')) return;
+    document.body.append(h('div',{class:'upd',role:'status'},h('span',{},t('updTxt')),h('button',{type:'button',onclick:async function(){
+      try{ if(window.caches){ var ks=await caches.keys(); await Promise.all(ks.map(function(k){ return caches.delete(k); })); } var rg=await navigator.serviceWorker.getRegistrations(); await Promise.all(rg.map(function(x){ return x.unregister(); })); }catch(e){}
+      location.reload();
+    }},t('updBtn'))));
+  }).catch(function(){});
+}
+setTimeout(checkUpdate,8000); setInterval(checkUpdate,180000);
+document.addEventListener('visibilitychange',function(){ if(!document.hidden) checkUpdate(); });
 if('serviceWorker' in navigator){ window.addEventListener('load',function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); }); }
 })();
 </script>

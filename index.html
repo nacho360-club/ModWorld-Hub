@@ -169,6 +169,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .upd{position:fixed;left:12px;right:12px;bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:60;display:flex;align-items:center;justify-content:space-between;gap:10px;background:#1c8a45;color:#fff;padding:12px 14px;border-radius:14px;box-shadow:0 6px 20px rgba(0,0,0,.4);font-weight:700}.upd button{background:#fff;color:#14532d;border:0;border-radius:10px;padding:8px 14px;font-weight:800}
+.ann{display:flex;gap:10px;align-items:flex-start;margin:12px 0 0;padding:12px 14px;border-radius:14px;background:color-mix(in srgb,var(--accent,#4ade80) 14%,var(--bg));border:1px solid color-mix(in srgb,var(--accent,#4ade80) 45%,transparent)}.ann .at{flex:1;min-width:0}.ann b{display:block;margin-bottom:2px}.ann p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}.ann button{background:transparent;border:0;color:inherit;font-size:1.2rem;line-height:1;padding:4px 6px;cursor:pointer}
 </style>
 </head><body>
 <div id="app" class="wrap"></div>
@@ -227,7 +228,7 @@ es:{
  errLogin:'Correo o contraseña incorrectos.', errEmail:'Escribí un correo válido.', errShort:'La contraseña necesita al menos 6 caracteres.',
  errMatch:'Las contraseñas no coinciden.', errExists:'La cuenta nacho_XD ya existe. Iniciá sesión.', errSave:'No se pudo guardar. Probá de nuevo.', enter:'Entrar', toSignup:'Crear una cuenta', toLogin:'Ya tengo cuenta', back:'Volver', errEmailUsed:'Ese correo ya tiene una cuenta. Iniciá sesión.', errNet:'No hay conexión. Probá de nuevo.',
  showPass:'Mostrar contraseña', hidePass:'Ocultar contraseña',
- dl:'DESCARGAR', dirTitle:'Cuentas de la app', dirNote:'Tocá una cuenta para elegir su correo.', dirNone:'Todavía no hay cuentas. Aparecen cuando la persona abre la app actualizada.', dirIsAdm:'Admin', reqTitle:'Pedidos de administrador', reqBy:'propone a', reqOk:'Aprobar', reqNo:'Rechazar', reqNone:'No hay pedidos pendientes.', propTitle:'Proponer un administrador', propNote:'Tiene que aprobarlo el dueño. Le llega un aviso en Mis correos.', propSend:'Enviar al dueño', propSent:'Pedido enviado al dueño.', propDup:'Ese correo ya fue propuesto.', admTitle:'Administradores', admNote:'Pueden dar el tick azul y administrar mods. Tienen que crear su cuenta en la app ANTES de que los agregues.', admPh:'correo@ejemplo.com', admAdd:'Agregar', admDel:'Quitar', admBad:'Escribí un correo válido.', admNone:'Todavía no agregaste a nadie.', pubImgOr:'O subí tu propia imagen', pubImgUp:'📷 Subir mi imagen', pubImgOk:'Imagen elegida', pubFile:'📁 Elegir el archivo del celu', pubFileHint:'El mod o el mundo guardado en tu teléfono. Hasta 8 MB. Si pesa más, pegá el enlace de arriba.', pubFileBig:'El archivo pesa más de 8 MB. Usá el enlace de descarga.', pubUp:'Subiendo', fileRm:'Quitar', fileDl:'Bajando el archivo…', fileDlErr:'No se pudo bajar el archivo. Probá de nuevo.', updTxt:'🎉 Hay una actualización nueva', updBtn:'Actualizar', appTitle:'Descargar la app', apkBtn:'📱 Descargar APK para Android', apkNote:'Se baja el archivo ModWorld-Hub.apk. Abrilo y tocá Instalar. Si el celu te avisa, permití instalar desde este navegador.', instBtn:'⬇️ Instalar desde el navegador', instNote:'Otra forma: se instala como app sin bajar nada.', iosNote:'En iPhone: tocá Compartir y después Agregar a inicio.', topTitle:'Descargas populares', search:'Buscar mods y mundos',
+ dl:'DESCARGAR', plAnd:'🤖 Android', plIos:'🍎 iPhone', plWin:'🪟 Windows', iosT:'Instalarla en iPhone o iPad', iosS1:'1. Abrí esta página en Safari.', iosS2:'2. Tocá el botón Compartir (el cuadrado con una flecha hacia arriba).', iosS3:'3. Elegí Agregar a inicio.', iosS4:'4. Tocá Agregar. Ya queda como una app más.', iosN:'En iPhone no se puede bajar un archivo como en Android. Se instala desde Safari y funciona igual.', winT:'Instalarla en Windows', winBtn:'💻 Instalar en esta computadora', winS1:'1. Abrí esta página en Chrome o Edge.', winS2:'2. Tocá el ícono de instalar que aparece a la derecha de la barra de direcciones.', winS3:'3. Si no lo ves: menú ⋮ → Guardar y compartir → Instalar página como aplicación (en Edge: Aplicaciones → Instalar este sitio como aplicación).', winN:'Se instala como app, con su propio ícono y ventana. No es un archivo .exe.', andS:'Si el celu te avisa, permití instalar desde este navegador.', annBtn:'📣 Anuncio', annTitle:'Anuncio para todos', annFTitle:'Título', annFText:'Mensaje', annPub:'Publicar anuncio', annDel:'Quitar anuncio', annDone:'Anuncio publicado.', annGone:'Anuncio quitado.', annEmpty:'Escribí el mensaje.', annClose:'Cerrar', dirTitle:'Cuentas de la app', dirNote:'Tocá una cuenta para elegir su correo.', dirNone:'Todavía no hay cuentas. Aparecen cuando la persona abre la app actualizada.', dirIsAdm:'Admin', reqTitle:'Pedidos de administrador', reqBy:'propone a', reqOk:'Aprobar', reqNo:'Rechazar', reqNone:'No hay pedidos pendientes.', propTitle:'Proponer un administrador', propNote:'Tiene que aprobarlo el dueño. Le llega un aviso en Mis correos.', propSend:'Enviar al dueño', propSent:'Pedido enviado al dueño.', propDup:'Ese correo ya fue propuesto.', admTitle:'Administradores', admNote:'Pueden dar el tick azul y administrar mods. Tienen que crear su cuenta en la app ANTES de que los agregues.', admPh:'correo@ejemplo.com', admAdd:'Agregar', admDel:'Quitar', admBad:'Escribí un correo válido.', admNone:'Todavía no agregaste a nadie.', pubImgOr:'O subí tu propia imagen', pubImgUp:'📷 Subir mi imagen', pubImgOk:'Imagen elegida', pubFile:'📁 Elegir el archivo del celu', pubFileHint:'El mod o el mundo guardado en tu teléfono. Hasta 8 MB. Si pesa más, pegá el enlace de arriba.', pubFileBig:'El archivo pesa más de 8 MB. Usá el enlace de descarga.', pubUp:'Subiendo', fileRm:'Quitar', fileDl:'Bajando el archivo…', fileDlErr:'No se pudo bajar el archivo. Probá de nuevo.', updTxt:'🎉 Hay una actualización nueva', updBtn:'Actualizar', appTitle:'Descargar la app', apkBtn:'📱 Descargar APK para Android', apkNote:'Se baja el archivo ModWorld-Hub.apk. Abrilo y tocá Instalar. Si el celu te avisa, permití instalar desde este navegador.', instBtn:'⬇️ Instalar desde el navegador', instNote:'Otra forma: se instala como app sin bajar nada.', iosNote:'En iPhone: tocá Compartir y después Agregar a inicio.', topTitle:'Descargas populares', search:'Buscar mods y mundos',
  type:'TIPO', edition:'EDICIÓN', cats:'CATEGORÍAS', all:'Todos', mod:'Mod', world:'Mundo', mods:'Mods', worlds:'Mundos',
  publish:'+ Publicar mi creación', creations:'Creaciones', none:'No hay resultados. Probá con otro filtro o con otra palabra.',
  example:'EJEMPLO', home:'Inicio', me:'Mi cuenta', close:'Cerrar', dlAria:'Descargar', likeAria:'Me gusta',
@@ -257,7 +258,7 @@ en:{
  errLogin:'Wrong email or password.', errEmail:'Enter a valid email.', errShort:'The password needs at least 6 characters.',
  errMatch:"The passwords don't match.", errExists:'The account nacho_XD already exists. Log in.', errSave:"Couldn't save. Try again.", enter:'Log in', toSignup:'Create an account', toLogin:'I already have an account', back:'Back', errEmailUsed:'That email already has an account. Log in.', errNet:'No connection. Try again.',
  showPass:'Show password', hidePass:'Hide password',
- dl:'DOWNLOAD', dirTitle:'Accounts in the app', dirNote:'Tap an account to pick its email.', dirNone:'No accounts yet. They show up when the person opens the updated app.', dirIsAdm:'Admin', reqTitle:'Admin requests', reqBy:'suggests', reqOk:'Approve', reqNo:'Reject', reqNone:'No pending requests.', propTitle:'Suggest an admin', propNote:'The owner has to approve it. They get a notice in My emails.', propSend:'Send to the owner', propSent:'Request sent to the owner.', propDup:'That email was already suggested.', admTitle:'Admins', admNote:'They can give the blue tick and manage mods. They must create their account in the app BEFORE you add them.', admPh:'email@example.com', admAdd:'Add', admDel:'Remove', admBad:'Enter a valid email.', admNone:'You have not added anyone yet.', pubImgOr:'Or upload your own image', pubImgUp:'📷 Upload my image', pubImgOk:'Image chosen', pubFile:'📁 Choose the file from your phone', pubFileHint:'The mod or world saved on your phone. Up to 8 MB. If it is bigger, paste the link above.', pubFileBig:'The file is over 8 MB. Use the download link.', pubUp:'Uploading', fileRm:'Remove', fileDl:'Downloading the file…', fileDlErr:'Could not download the file. Try again.', updTxt:'🎉 There is a new update', updBtn:'Update', appTitle:'Download the app', apkBtn:'📱 Download Android APK', apkNote:'This saves the file ModWorld-Hub.apk. Open it and tap Install. If your phone warns you, allow installing from this browser.', instBtn:'⬇️ Install from the browser', instNote:'Another way: installs as an app with no download.', iosNote:'On iPhone: tap Share, then Add to Home Screen.', topTitle:'Top downloads', search:'Search mods and worlds',
+ dl:'DOWNLOAD', plAnd:'🤖 Android', plIos:'🍎 iPhone', plWin:'🪟 Windows', iosT:'Install on iPhone or iPad', iosS1:'1. Open this page in Safari.', iosS2:'2. Tap the Share button (the square with an arrow pointing up).', iosS3:'3. Choose Add to Home Screen.', iosS4:'4. Tap Add. It becomes a regular app.', iosN:'On iPhone you cannot download a file like on Android. It installs from Safari and works the same.', winT:'Install on Windows', winBtn:'💻 Install on this computer', winS1:'1. Open this page in Chrome or Edge.', winS2:'2. Tap the install icon on the right side of the address bar.', winS3:'3. If you do not see it: menu ⋮ → Save and share → Install page as app (in Edge: Apps → Install this site as an app).', winN:'It installs as an app with its own icon and window. It is not an .exe file.', andS:'If your phone warns you, allow installing from this browser.', annBtn:'📣 Announcement', annTitle:'Announcement for everyone', annFTitle:'Title', annFText:'Message', annPub:'Publish announcement', annDel:'Remove announcement', annDone:'Announcement published.', annGone:'Announcement removed.', annEmpty:'Write the message.', annClose:'Close', dirTitle:'Accounts in the app', dirNote:'Tap an account to pick its email.', dirNone:'No accounts yet. They show up when the person opens the updated app.', dirIsAdm:'Admin', reqTitle:'Admin requests', reqBy:'suggests', reqOk:'Approve', reqNo:'Reject', reqNone:'No pending requests.', propTitle:'Suggest an admin', propNote:'The owner has to approve it. They get a notice in My emails.', propSend:'Send to the owner', propSent:'Request sent to the owner.', propDup:'That email was already suggested.', admTitle:'Admins', admNote:'They can give the blue tick and manage mods. They must create their account in the app BEFORE you add them.', admPh:'email@example.com', admAdd:'Add', admDel:'Remove', admBad:'Enter a valid email.', admNone:'You have not added anyone yet.', pubImgOr:'Or upload your own image', pubImgUp:'📷 Upload my image', pubImgOk:'Image chosen', pubFile:'📁 Choose the file from your phone', pubFileHint:'The mod or world saved on your phone. Up to 8 MB. If it is bigger, paste the link above.', pubFileBig:'The file is over 8 MB. Use the download link.', pubUp:'Uploading', fileRm:'Remove', fileDl:'Downloading the file…', fileDlErr:'Could not download the file. Try again.', updTxt:'🎉 There is a new update', updBtn:'Update', appTitle:'Download the app', apkBtn:'📱 Download Android APK', apkNote:'This saves the file ModWorld-Hub.apk. Open it and tap Install. If your phone warns you, allow installing from this browser.', instBtn:'⬇️ Install from the browser', instNote:'Another way: installs as an app with no download.', iosNote:'On iPhone: tap Share, then Add to Home Screen.', topTitle:'Top downloads', search:'Search mods and worlds',
  type:'TYPE', edition:'EDITION', cats:'CATEGORIES', all:'All', mod:'Mod', world:'World', mods:'Mods', worlds:'Worlds',
  publish:'+ Publish my creation', creations:'Creations', none:'No results. Try another filter or another word.',
  example:'EXAMPLE', home:'Home', me:'My account', close:'Close', dlAria:'Download', likeAria:'Like',
@@ -456,7 +457,7 @@ function renderShell(){
   var main=h('main',{class:'main',id:'main'});
   if(S.key==='public') S.view='home';
   app.append(topbar(),main); if(S.key==='app') app.append(bottomNav());
-  showView(S.view,true);
+  showView(S.view,true); showAnn();
 }
 function refresh(){ if(S.key!=='app'&&S.key!=='public') return; if(S.view==='home') fillHome(); else fillAccount(); fillMails(); }
 
@@ -648,7 +649,7 @@ function fillAccount(){
     h('section',{},myBanner(a),
       h('div',{class:'prof-row'},myAvatar(a,92),h('div',{class:'ident'},h('div',{class:'nameline'},h('h1',{},a.display||me()),ver?tick(22):null),h('div',{class:'handle'},'@'+me())))),
     h('section',{class:'counts'},[['downloads','cDown'],['likes','cLikes'],['followers','cFol'],['following','cFing']].map(function(p){ return h('div',{class:'count'},h('b',{},fmt(T[p[0]])),h('span',{},t(p[1]))); })),
-    h('div',{class:'stack'},S.isOwner?h('button',{class:'btn btn-green mega',type:'button',onclick:openMore},t('more')):null,h('button',{class:'btn btn-ghost',type:'button',onclick:openMails},t('mailsBtn')+((S.isOwner&&S.requests&&S.requests.length)?' 🔔 '+S.requests.length:''))),
+    h('div',{class:'stack'},S.isOwner?h('button',{class:'btn btn-green mega',type:'button',onclick:openMore},t('more')):null,S.isOwner?h('button',{class:'btn btn-ghost',type:'button',onclick:openAnnounce},t('annBtn')):null,h('button',{class:'btn btn-ghost',type:'button',onclick:openMails},t('mailsBtn')+((S.isOwner&&S.requests&&S.requests.length)?' 🔔 '+S.requests.length:''))),
     h('div',{class:'tabs'},tabBtn('mod',t('tabMod')),tabBtn('world',t('tabWorld')),tabBtn('verify',t('tabVer'))),
     content,
     h('h2',{class:'sect'},t('people')),
@@ -747,11 +748,25 @@ function isInstalledApp(){ try{ return (window.matchMedia&&(matchMedia('(display
 var APK_FILE='ModWorld-Hub.apk', deferredInstall=null;
 window.addEventListener('beforeinstallprompt',function(e){ e.preventDefault(); deferredInstall=e; });
 function openTop(){
-  var kids=[h('a',{class:'btn btn-green',href:APK_FILE,download:APK_FILE,style:'display:block;text-align:center;text-decoration:none;font-size:1.05rem;padding:14px'},t('apkBtn')),h('p',{class:'hint'},t('apkNote'))];
-  if(deferredInstall){
-    kids.push(h('button',{class:'btn btn-accent',type:'button',style:'width:100%;margin-top:8px',onclick:function(){ var d=deferredInstall; deferredInstall=null; d.prompt(); }},t('instBtn')),h('p',{class:'hint'},t('instNote')));
-  } else if(/iphone|ipad/i.test(navigator.userAgent)){ kids.push(h('p',{class:'hint'},t('iosNote'))); }
-  openSheet(t('appTitle'),h('div',{},kids));
+  var ua=navigator.userAgent||'';
+  var cur=/iphone|ipad|ipod/i.test(ua)?'ios':(/windows|macintosh|linux x86|cros/i.test(ua)&&!/android/i.test(ua)?'win':'and');
+  var body=h('div',{style:'margin-top:12px'}), tabs=h('div',{class:'pills',style:'display:flex;gap:8px;flex-wrap:wrap'});
+  function steps(lines){ return h('div',{},lines.map(function(k){ return h('p',{style:'margin:8px 0;font-size:1rem;line-height:1.4'},t(k)); })); }
+  function installBtn(label){
+    return deferredInstall?h('button',{class:'btn btn-accent',type:'button',style:'width:100%;margin:6px 0',onclick:function(){ var d=deferredInstall; deferredInstall=null; d.prompt(); }},label):null;
+  }
+  function draw(){
+    tabs.replaceChildren.apply(tabs,[['and','plAnd'],['ios','plIos'],['win','plWin']].map(function(p){
+      return h('button',{type:'button',class:'pill'+(cur===p[0]?' on':''),'aria-pressed':cur===p[0]?'true':'false',onclick:function(){ cur=p[0]; draw(); }},t(p[1]));
+    }));
+    var kids;
+    if(cur==='and') kids=[h('a',{class:'btn btn-green',href:APK_FILE,download:APK_FILE,style:'display:block;text-align:center;text-decoration:none;font-size:1.05rem;padding:14px'},t('apkBtn')),h('p',{class:'hint'},t('apkNote')),installBtn(t('instBtn')),deferredInstall?h('p',{class:'hint'},t('instNote')):null];
+    else if(cur==='ios') kids=[h('h3',{style:'margin:4px 0'},t('iosT')),steps(['iosS1','iosS2','iosS3','iosS4']),h('p',{class:'hint'},t('iosN'))];
+    else kids=[h('h3',{style:'margin:4px 0'},t('winT')),installBtn(t('winBtn')),steps(['winS1','winS2','winS3']),h('p',{class:'hint'},t('winN'))];
+    body.replaceChildren.apply(body,kids.filter(Boolean));
+  }
+  draw();
+  openSheet(t('appTitle'),h('div',{},tabs,body));
 }
 function openPublish(){
   var name=h('input',{id:'p-name',type:'text',maxlength:'60',autocomplete:'off'});
@@ -809,6 +824,40 @@ function openPublish(){
     h('div',{class:'field'},fileBtn,fileInp,h('div',{style:'display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:6px'},fileNote,fileRm),h('div',{class:'hint'},t('pubFileHint'))),
     h('div',{class:'field'},h('label',{},t('fThumb')),grid,h('div',{class:'hint',style:'margin-top:10px'},t('pubImgOr')),coverBtn,coverInp,coverNote),err,go);
   sh=openSheet(t('pubTitle'),form);
+}
+/* ---------- anuncio para todos ---------- */
+function annSeen(id){ try{ return localStorage.getItem('mwh-ann')===String(id); }catch(e){ return false; } }
+function showAnn(){
+  var old=$('.ann'); if(old) old.remove();
+  var a=S.ann; if(!a||!a.text||annSeen(a.id)) return;
+  var main=$('#main'); if(!main||!main.parentNode) return;
+  var box=h('div',{class:'ann',role:'status'},h('span',{'aria-hidden':'true'},'📣'),
+    h('div',{class:'at'},a.title?h('b',{},a.title):null,h('p',{},a.text)),
+    h('button',{type:'button','aria-label':t('annClose'),onclick:function(){ try{ localStorage.setItem('mwh-ann',String(a.id)); }catch(e){} box.remove(); }},'✕'));
+  main.parentNode.insertBefore(box,main);
+}
+function loadAnn(){
+  if(!S.db) return;
+  S.db.doc('config/announcement').get().then(function(x){
+    var d=x.exists?x.data():null; S.ann=(d&&d.text)?{id:d.id||'0',title:d.title||'',text:d.text}:null; showAnn();
+  }).catch(function(){});
+}
+function openAnnounce(){
+  var ti=h('input',{id:'ann-t',type:'text',maxlength:'60',autocomplete:'off'}), tx=h('textarea',{id:'ann-x',rows:'4',maxlength:'400'});
+  if(S.ann){ ti.value=S.ann.title; tx.value=S.ann.text; }
+  var err=h('p',{class:'err',role:'alert'}), sh;
+  var pub=h('button',{class:'btn btn-green',type:'submit',style:'width:100%'},t('annPub'));
+  var del=h('button',{class:'btn btn-ghost',type:'button',style:'width:100%;margin-top:8px',onclick:async function(){
+    try{ await S.db.doc('config/announcement').delete(); S.ann=null; showAnn(); sh.close(); toast(t('annGone')); }catch(x){ console.error(x); err.textContent=t('errSave')+(x&&x.code?' ('+x.code+')':''); }
+  }},t('annDel'));
+  var form=h('form',{novalidate:true,onsubmit:async function(e){
+    e.preventDefault(); err.textContent=''; var text=tx.value.trim(), title=ti.value.trim();
+    if(!text){ err.textContent=t('annEmpty'); return; }
+    pub.disabled=true;
+    try{ var id=String(Date.now()); await S.db.doc('config/announcement').set({id:id,title:title,text:text,at:Date.now()}); try{ localStorage.removeItem('mwh-ann'); }catch(z){} S.ann={id:id,title:title,text:text}; showAnn(); sh.close(); toast(t('annDone')); }
+    catch(x){ console.error(x); err.textContent=t('errSave')+(x&&x.code?' ('+x.code+')':''); pub.disabled=false; }
+  }},field(t('annFTitle'),ti),field(t('annFText'),tx),err,pub,S.ann?del:null);
+  sh=openSheet(t('annTitle'),form);
 }
 function openMore(){
   var qty=h('input',{id:'m-qty',type:'number',inputmode:'numeric',min:'1',max:'1000000000',step:'1',placeholder:'1000'});
@@ -952,7 +1001,7 @@ function makeDb(){
     auth=firebase.auth(); fs=firebase.firestore(); try{ fs.settings({experimentalAutoDetectLongPolling:true,merge:true}); }catch(e){ console.error(e); }
     var u=await new Promise(function(res){ var off=auth.onAuthStateChanged(function(x){ off(); res(x); }); });
     if(u){ S.uid=u.uid; S.isOwner=isOwnerEmail(u.email); S.canWrite=true; }
-    S.db=makeDb();
+    S.db=makeDb(); loadAnn();
     if(u){ if(S.isOwner){ S.isAdmin=true; loadRequests(); } else loadAdmin(u.email); }
   }catch(e){ console.error(e); S.db=null; }
   S.dbDone=true;
@@ -961,7 +1010,7 @@ function makeDb(){
 })();
 
 /* ---------- aviso de actualización ---------- */
-var APP_VERSION='2026-12-20-9';
+var APP_VERSION='2026-12-20-11';
 function checkUpdate(){
   if(document.querySelector('.upd')) return;
   fetch('index.html?v='+Date.now(),{cache:'no-store'}).then(function(r){ return r.ok?r.text():''; }).then(function(txt){
@@ -972,7 +1021,7 @@ function checkUpdate(){
     }},t('updBtn'))));
   }).catch(function(){});
 }
-setTimeout(checkUpdate,8000); setInterval(checkUpdate,180000);
+setTimeout(checkUpdate,8000); setInterval(function(){ checkUpdate(); loadAnn(); },180000);
 document.addEventListener('visibilitychange',function(){ if(!document.hidden) checkUpdate(); });
 if('serviceWorker' in navigator){ window.addEventListener('load',function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); }); }
 })();

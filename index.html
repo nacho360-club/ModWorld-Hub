@@ -125,6 +125,10 @@ button,input,select,textarea{font:inherit;color:inherit}
 .nav button.on{color:var(--accent)}
 .btn-danger{background:#c0293c;color:#fff;border:0;border-radius:10px;padding:11px 16px;font-weight:700;font-size:15px;cursor:pointer;display:inline-flex;align-items:center;gap:4px}.btn-danger:disabled{opacity:.6}
 .stat.del{color:#ff8a98;border-color:rgba(255,93,115,.5)}
+.mcyear{margin:18px 0 8px;font-size:14px;color:var(--accent);letter-spacing:.08em}
+.mcrow{display:flex;align-items:center;gap:14px;padding:12px 14px;margin-bottom:8px;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.mcv{min-width:64px;font-size:18px;font-family:var(--font-display)}.mcn{display:flex;flex-direction:column;flex:1;min-width:0}
+.mcname{font-weight:600;overflow-wrap:anywhere}.mcdate{font-size:12px;color:var(--muted)}
 .card.clickable{cursor:pointer}.card.clickable:focus-visible{outline:2px solid var(--accent)}
 button.authorbtn{background:none;border:0;padding:4px 0;font:inherit;font-size:12px;color:var(--muted);text-align:left;cursor:pointer;text-decoration:underline;text-decoration-color:transparent}
 button.authorbtn:hover,button.authorbtn:focus-visible{color:var(--accent);text-decoration-color:currentColor}
@@ -139,7 +143,7 @@ button.authorbtn:hover,button.authorbtn:focus-visible{color:var(--accent);text-d
 .st3{display:flex;flex-direction:column;padding:10px;background:var(--card);border:1px solid var(--line);border-radius:10px}
 .st3 b{font-size:18px}.st3 span{font-size:12px;color:var(--muted)}
 .bdg{display:inline-block;vertical-align:middle;margin-left:5px;object-fit:contain}
-.nav-in{gap:2px}.nav button{font-size:11px;min-width:0;padding:0 2px}
+.nav-in{gap:0}.nav button{font-size:10px;min-width:0;padding:0 1px;flex:1}
 .bellw{position:relative;display:inline-flex}
 .badge{position:absolute;top:-4px;right:-9px;min-width:16px;height:16px;padding:0 4px;border-radius:8px;background:#ff5d73;color:#fff;font-size:10px;font-weight:800;line-height:16px;text-align:center}
 .navav{display:inline-flex;width:22px;height:22px;margin:-2px 0;border-radius:50%;overflow:hidden;border:2px solid transparent;box-sizing:content-box}
@@ -263,7 +267,7 @@ es:{
  dl:'DESCARGAR', plAnd:'🤖 Android', plIos:'🍎 iPhone', plWin:'🪟 Windows', iosT:'Instalarla en iPhone o iPad', iosS1:'1. Abrí esta página en Safari.', iosS2:'2. Tocá el botón Compartir (el cuadrado con una flecha hacia arriba).', iosS3:'3. Elegí Agregar a inicio.', iosS4:'4. Tocá Agregar. Ya queda como una app más.', iosN:'En iPhone no se puede bajar un archivo como en Android. Se instala desde Safari y funciona igual.', winT:'Instalarla en Windows', winBtn:'💻 Instalar en esta computadora', winS1:'1. Abrí esta página en Chrome o Edge.', winS2:'2. Tocá el ícono de instalar que aparece a la derecha de la barra de direcciones.', winS3:'3. Si no lo ves: menú ⋮ → Guardar y compartir → Instalar página como aplicación (en Edge: Aplicaciones → Instalar este sitio como aplicación).', winN:'Se instala como app, con su propio ícono y ventana. No es un archivo .exe.', andS:'Si el celu te avisa, permití instalar desde este navegador.', annBtn:'📣 Anuncio', annTitle:'Anuncio para todos', annFTitle:'Título', annFText:'Mensaje', annPub:'Publicar anuncio', annDel:'Quitar anuncio', annDone:'Anuncio publicado.', annGone:'Anuncio quitado.', annEmpty:'Escribí el mensaje.', annClose:'Cerrar', dirTitle:'Cuentas de la app', dirNote:'Tocá una cuenta para elegir su correo.', dirNone:'Todavía no hay cuentas. Aparecen cuando la persona abre la app actualizada.', dirIsAdm:'Admin', reqTitle:'Pedidos de administrador', reqBy:'propone a', reqOk:'Aprobar', reqNo:'Rechazar', reqNone:'No hay pedidos pendientes.', propTitle:'Proponer un administrador', propNote:'Tiene que aprobarlo el dueño. Le llega un aviso en Mis correos.', propSend:'Enviar al dueño', propSent:'Pedido enviado al dueño.', propDup:'Ese correo ya fue propuesto.', admTitle:'Administradores', admNote:'Pueden dar el tick azul y administrar mods. Tienen que crear su cuenta en la app ANTES de que los agregues.', admPh:'correo@ejemplo.com', admAdd:'Agregar', admDel:'Quitar', admBad:'Escribí un correo válido.', admNone:'Todavía no agregaste a nadie.', pubImgOr:'O subí tu propia imagen', pubImgUp:'📷 Subir mi imagen', pubImgOk:'Imagen elegida', pubFile:'📁 Elegir el archivo del celu', pubFileHint:'El mod o el mundo guardado en tu teléfono. Hasta 8 MB. Si pesa más, pegá el enlace de arriba.', pubFileBig:'El archivo pesa más de 8 MB. Usá el enlace de descarga.', pubUp:'Subiendo', fileRm:'Quitar', fileDl:'Bajando el archivo…', fileDlErr:'No se pudo bajar el archivo. Probá de nuevo.', updTxt:'🎉 Hay una actualización nueva', updBtn:'Actualizar', appTitle:'Descargar la app', apkBtn:'📱 Descargar APK para Android', apkNote:'Se baja el archivo ModWorld-Hub.apk. Abrilo y tocá Instalar. Si el celu te avisa, permití instalar desde este navegador.', instBtn:'⬇️ Instalar desde el navegador', instNote:'Otra forma: se instala como app sin bajar nada.', iosNote:'En iPhone: tocá Compartir y después Agregar a inicio.', topTitle:'Descargas populares', search:'Buscar mods y mundos',
  type:'TIPO', edition:'EDICIÓN', cats:'CATEGORÍAS', all:'Todos', mod:'Mod', world:'Mundo', mods:'Mods', worlds:'Mundos',
  publish:'+ Publicar mi creación', creations:'Creaciones', none:'No hay resultados. Probá con otro filtro o con otra palabra.',
- example:'EJEMPLO', home:'Inicio', me:'Mi cuenta', explore:'Descubrir', mdDel:'Eliminar', mdAsk:'¿Eliminar esta creación? No se puede deshacer.', mdNo:'Cancelar', mdDone:'Eliminado.', by:'Por', descTitle:'Descripción', noDesc:'Esta creación todavía no tiene descripción.', pfMods:'Creaciones', pfCreations:'Sus creaciones', pfNone:'Todavía no publicó nada.', coTitle:'👑 Dar Owner', coNote:'Un Owner puede casi todo lo que podés vos: sumar y quitar administradores, aprobar pedidos, dar el tick azul y publicar anuncios. No puede dar Owner a otros ni quitarte a vos. Dáselo solo a alguien de mucha confianza y que ya tenga cuenta.', coPh:'correo de la persona', coAdd:'Dar Owner', coDel:'Quitar', coSure:'¿Seguro? Tocá otra vez', coBad:'Escribí un correo válido.', coNone:'Todavía no diste Owner a nadie.', coPick:'O tocá una cuenta para elegirla:', favs:'Favoritos', notifs:'Avisos', exTop:'🔥 Más descargados', exLikes:'❤️ Más queridos', exNew:'🆕 Nuevos', exWorlds:'🌍 Mundos populares', favLikes:'Me gusta', favDls:'Mis descargas', favNone:'Todavía no hay nada acá. Dale ❤️ a una creación y aparece en esta lista.', dlNone:'Todavía no descargaste nada. Lo que descargues aparece acá.', ntNone:'No hay avisos nuevos.', ntNew:'Nueva creación de', ntReq:'Pedidos de administrador esperando tu respuesta', ntOpen:'Abrir', ntAnn:'Anuncio', close:'Cerrar', dlAria:'Descargar', likeAria:'Me gusta',
+ example:'EJEMPLO', home:'Inicio', me:'Mi cuenta', explore:'Descubrir', searchNav:'Buscar', mcNav:'Minecraft', mcTitle:'Versiones de Minecraft', mcNote:'Todas las versiones principales de Minecraft Java, de la más nueva a la más vieja. Desde 2026 el juego usa números por año (26.1, 26.2…). Los drops salen el mismo día en Java y Bedrock, y Bedrock usa la misma numeración desde la 26.0.', mcLatest:'Última', mcMore:'Ver historial oficial de Mojang', mdDel:'Eliminar', mdAsk:'¿Eliminar esta creación? No se puede deshacer.', mdNo:'Cancelar', mdDone:'Eliminado.', by:'Por', descTitle:'Descripción', noDesc:'Esta creación todavía no tiene descripción.', pfMods:'Creaciones', pfCreations:'Sus creaciones', pfNone:'Todavía no publicó nada.', coTitle:'👑 Dar Owner', coNote:'Un Owner puede casi todo lo que podés vos: sumar y quitar administradores, aprobar pedidos, dar el tick azul y publicar anuncios. No puede dar Owner a otros ni quitarte a vos. Dáselo solo a alguien de mucha confianza y que ya tenga cuenta.', coPh:'correo de la persona', coAdd:'Dar Owner', coDel:'Quitar', coSure:'¿Seguro? Tocá otra vez', coBad:'Escribí un correo válido.', coNone:'Todavía no diste Owner a nadie.', coPick:'O tocá una cuenta para elegirla:', favs:'Favoritos', notifs:'Avisos', exTop:'🔥 Más descargados', exLikes:'❤️ Más queridos', exNew:'🆕 Nuevos', exWorlds:'🌍 Mundos populares', favLikes:'Me gusta', favDls:'Mis descargas', favNone:'Todavía no hay nada acá. Dale ❤️ a una creación y aparece en esta lista.', dlNone:'Todavía no descargaste nada. Lo que descargues aparece acá.', ntNone:'No hay avisos nuevos.', ntNew:'Nueva creación de', ntReq:'Pedidos de administrador esperando tu respuesta', ntOpen:'Abrir', ntAnn:'Anuncio', close:'Cerrar', dlAria:'Descargar', likeAria:'Me gusta',
  noFile:'Descarga registrada. El creador todavía no puso el archivo.',
  mSettings:'Ajustes', mPass:'🔑 Cambiar contraseña', mStyle:'🎨 Cambiar fondo / Estilo', mPhoto:'📸 Cambiar foto de perfil', mBanner:'🖼️ Cambiar banner',
  cDown:'Descargas', cLikes:'Me gusta', cFol:'Seguidores', cFing:'Siguiendo',
@@ -293,7 +297,7 @@ en:{
  dl:'DOWNLOAD', plAnd:'🤖 Android', plIos:'🍎 iPhone', plWin:'🪟 Windows', iosT:'Install on iPhone or iPad', iosS1:'1. Open this page in Safari.', iosS2:'2. Tap the Share button (the square with an arrow pointing up).', iosS3:'3. Choose Add to Home Screen.', iosS4:'4. Tap Add. It becomes a regular app.', iosN:'On iPhone you cannot download a file like on Android. It installs from Safari and works the same.', winT:'Install on Windows', winBtn:'💻 Install on this computer', winS1:'1. Open this page in Chrome or Edge.', winS2:'2. Tap the install icon on the right side of the address bar.', winS3:'3. If you do not see it: menu ⋮ → Save and share → Install page as app (in Edge: Apps → Install this site as an app).', winN:'It installs as an app with its own icon and window. It is not an .exe file.', andS:'If your phone warns you, allow installing from this browser.', annBtn:'📣 Announcement', annTitle:'Announcement for everyone', annFTitle:'Title', annFText:'Message', annPub:'Publish announcement', annDel:'Remove announcement', annDone:'Announcement published.', annGone:'Announcement removed.', annEmpty:'Write the message.', annClose:'Close', dirTitle:'Accounts in the app', dirNote:'Tap an account to pick its email.', dirNone:'No accounts yet. They show up when the person opens the updated app.', dirIsAdm:'Admin', reqTitle:'Admin requests', reqBy:'suggests', reqOk:'Approve', reqNo:'Reject', reqNone:'No pending requests.', propTitle:'Suggest an admin', propNote:'The owner has to approve it. They get a notice in My emails.', propSend:'Send to the owner', propSent:'Request sent to the owner.', propDup:'That email was already suggested.', admTitle:'Admins', admNote:'They can give the blue tick and manage mods. They must create their account in the app BEFORE you add them.', admPh:'email@example.com', admAdd:'Add', admDel:'Remove', admBad:'Enter a valid email.', admNone:'You have not added anyone yet.', pubImgOr:'Or upload your own image', pubImgUp:'📷 Upload my image', pubImgOk:'Image chosen', pubFile:'📁 Choose the file from your phone', pubFileHint:'The mod or world saved on your phone. Up to 8 MB. If it is bigger, paste the link above.', pubFileBig:'The file is over 8 MB. Use the download link.', pubUp:'Uploading', fileRm:'Remove', fileDl:'Downloading the file…', fileDlErr:'Could not download the file. Try again.', updTxt:'🎉 There is a new update', updBtn:'Update', appTitle:'Download the app', apkBtn:'📱 Download Android APK', apkNote:'This saves the file ModWorld-Hub.apk. Open it and tap Install. If your phone warns you, allow installing from this browser.', instBtn:'⬇️ Install from the browser', instNote:'Another way: installs as an app with no download.', iosNote:'On iPhone: tap Share, then Add to Home Screen.', topTitle:'Top downloads', search:'Search mods and worlds',
  type:'TYPE', edition:'EDITION', cats:'CATEGORIES', all:'All', mod:'Mod', world:'World', mods:'Mods', worlds:'Worlds',
  publish:'+ Publish my creation', creations:'Creations', none:'No results. Try another filter or another word.',
- example:'EXAMPLE', home:'Home', me:'My account', explore:'Discover', mdDel:'Delete', mdAsk:'Delete this creation? This cannot be undone.', mdNo:'Cancel', mdDone:'Deleted.', by:'By', descTitle:'Description', noDesc:'This creation has no description yet.', pfMods:'Creations', pfCreations:'Their creations', pfNone:'Nothing published yet.', coTitle:'👑 Give Owner', coNote:'An Owner can do almost everything you can: add and remove admins, approve requests, give the blue tick and post announcements. They cannot give Owner to others or remove you. Only give it to someone you fully trust who already has an account.', coPh:'person email', coAdd:'Give Owner', coDel:'Remove', coSure:'Sure? Tap again', coBad:'Enter a valid email.', coNone:'You have not given Owner to anyone yet.', coPick:'Or tap an account to pick it:', favs:'Favorites', notifs:'Alerts', exTop:'🔥 Most downloaded', exLikes:'❤️ Most liked', exNew:'🆕 New', exWorlds:'🌍 Popular worlds', favLikes:'Liked', favDls:'My downloads', favNone:'Nothing here yet. Tap ❤️ on a creation and it shows up here.', dlNone:'You have not downloaded anything yet. Your downloads show up here.', ntNone:'No new alerts.', ntNew:'New creation by', ntReq:'Admin requests waiting for your answer', ntOpen:'Open', ntAnn:'Announcement', close:'Close', dlAria:'Download', likeAria:'Like',
+ example:'EXAMPLE', home:'Home', me:'My account', explore:'Discover', searchNav:'Search', mcNav:'Minecraft', mcTitle:'Minecraft versions', mcNote:'Every major Minecraft Java version, newest to oldest. Since 2026 the game uses year-based numbers (26.1, 26.2…). Drops ship the same day on Java and Bedrock, and Bedrock uses the same numbering since 26.0.', mcLatest:'Latest', mcMore:'See official Mojang update history', mdDel:'Delete', mdAsk:'Delete this creation? This cannot be undone.', mdNo:'Cancel', mdDone:'Deleted.', by:'By', descTitle:'Description', noDesc:'This creation has no description yet.', pfMods:'Creations', pfCreations:'Their creations', pfNone:'Nothing published yet.', coTitle:'👑 Give Owner', coNote:'An Owner can do almost everything you can: add and remove admins, approve requests, give the blue tick and post announcements. They cannot give Owner to others or remove you. Only give it to someone you fully trust who already has an account.', coPh:'person email', coAdd:'Give Owner', coDel:'Remove', coSure:'Sure? Tap again', coBad:'Enter a valid email.', coNone:'You have not given Owner to anyone yet.', coPick:'Or tap an account to pick it:', favs:'Favorites', notifs:'Alerts', exTop:'🔥 Most downloaded', exLikes:'❤️ Most liked', exNew:'🆕 New', exWorlds:'🌍 Popular worlds', favLikes:'Liked', favDls:'My downloads', favNone:'Nothing here yet. Tap ❤️ on a creation and it shows up here.', dlNone:'You have not downloaded anything yet. Your downloads show up here.', ntNone:'No new alerts.', ntNew:'New creation by', ntReq:'Admin requests waiting for your answer', ntOpen:'Open', ntAnn:'Announcement', close:'Close', dlAria:'Download', likeAria:'Like',
  noFile:"Download counted. The creator hasn't added the file yet.",
  mSettings:'Settings', mPass:'🔑 Change password', mStyle:'🎨 Change background / Style', mPhoto:'📸 Change profile photo', mBanner:'🖼️ Change banner',
  cDown:'Downloads', cLikes:'Likes', cFol:'Followers', cFing:'Following',
@@ -379,6 +383,7 @@ var STYLES=[
 
 var ICON={
  search:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>',
+ cube:'<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/>',
  compass:'<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',
  bell:'<path d="M6 17V11a6 6 0 0 1 12 0v6l1.5 2h-15z"/><path d="M10 21h4"/>',
  home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
@@ -606,7 +611,7 @@ function bottomNav(){
   var mk=function(v,ic,lbl,extra){ return h('button',{type:'button','data-v':v,class:S.view===v?'on':'',onclick:function(){ showView(v); }},extra||icon(ic,{size:22}),lbl); };
   var bell=h('span',{class:'bellw'},icon('bell',{size:22}),h('span',{class:'badge',id:'nav-badge',hidden:true},'0'));
   var av=h('span',{class:'navav',id:'nav-av'},navAvatar());
-  return h('nav',{class:'nav','aria-label':'Principal'},h('div',{class:'nav-in'},mk('home','home',t('home')),mk('explore','compass',t('explore')),mk('favs','heart',t('favs')),mk('notifs','bell',t('notifs'),bell),mk('account','user',t('me'),av)));
+  return h('nav',{class:'nav','aria-label':'Principal'},h('div',{class:'nav-in'},mk('home','home',t('home')),h('button',{type:'button','data-v':'search',onclick:function(){ openSearch(); }},icon('search',{size:22}),t('searchNav')),mk('explore','compass',t('explore')),mk('favs','heart',t('favs')),mk('notifs','bell',t('notifs'),bell),mk('minecraft','cube',t('mcNav')),mk('account','user',t('me'),av)));
 }
 function showView(v,keep){
   S.view=v; closeMenu();
@@ -626,6 +631,26 @@ function secList(title,arr){
   return h('section',{class:'sec'},h('h2',{class:'sech'},title),h('div',{class:'list two'},arr.slice(0,4).map(modCard)));
 }
 function byNum(f){ return function(a,b){ return (Number(b[f])||0)-(Number(a[f])||0); }; }
+
+var MC_VERS=[['26.3','Wilderness Bound','2026-09-15'],['26.2','Chaos Cubed','2026-06-16'],['26.1','Tiny Takeover','2026-03-24'],['1.21.11','Mounts of Mayhem','2025-12-09'],['1.21.9','The Copper Age','2025-09-30'],['1.21.6','Chase the Skies','2025-06-17'],['1.21.5','Spring to Life','2025-03-25'],['1.21.4','The Garden Awakens','2024-12-03'],['1.21.2','Bundles of Bravery','2024-10-22'],['1.21','Tricky Trials','2024-06-13'],['1.20.5','Armored Paws','2024-04-23'],['1.20.3','Bats and Pots','2023-12-05'],['1.20','Trails & Tales','2023-06-07'],['1.19','The Wild Update','2022-06-07'],['1.18','Caves & Cliffs: Part II','2021-11-30'],['1.17','Caves & Cliffs: Part I','2021-06-08'],['1.16','Nether Update','2020-06-23'],['1.15','Buzzy Bees','2019-12-10'],['1.14','Village & Pillage','2019-04-23'],['1.13','Update Aquatic','2018-07-18'],['1.12','World of Color Update','2017-06-07'],['1.11','Exploration Update','2016-11-14'],['1.10','Frostburn Update','2016-06-08'],['1.9','Combat Update','2016-02-29'],['1.8','Bountiful Update','2014-09-02'],['1.7','The Update that Changed the World','2013-10-25'],['1.6','Horse Update','2013-07'],['1.5','Redstone Update','2013-03'],['1.4','Pretty Scary Update','2012-10'],['1.3','','2012-08'],['1.2','','2012-03'],['1.1','','2012-01'],['1.0','Adventure Update','2011-11']];
+function mcDate(d){
+  var p=d.split('-').map(Number), loc=L()==='en'?'en-US':'es-AR';
+  try{ return p.length===3?new Date(p[0],p[1]-1,p[2]).toLocaleDateString(loc,{day:'numeric',month:'long',year:'numeric'}):new Date(p[0],p[1]-1,1).toLocaleDateString(loc,{month:'long',year:'numeric'}); }catch(e){ return d; }
+}
+function mcView(){
+  var last=null, kids=[h('h2',{class:'sech'},t('mcTitle')),h('p',{class:'note'},t('mcNote'))];
+  MC_VERS.forEach(function(v,i){
+    var y=v[2].slice(0,4);
+    if(y!==last){ last=y; kids.push(h('h3',{class:'mcyear'},y)); }
+    kids.push(h('div',{class:'mcrow'},h('b',{class:'mcv'},v[0]),h('div',{class:'mcn'},h('span',{class:'mcname'},v[1]||'—'),h('span',{class:'mcdate'},mcDate(v[2]))),i===0?h('span',{class:'tag'},t('mcLatest')):null));
+  });
+  kids.push(h('a',{class:'linkbtn',href:'https://www.minecraft.net/updates/minecraft-updates-timeline-and-evolution',target:'_blank',rel:'noopener noreferrer'},t('mcMore')));
+  return kids;
+}
+function openSearch(){
+  var go=function(){ window.scrollTo(0,0); var q=$('#q'); if(q) q.focus(); };
+  if(S.view!=='home'){ showView('home'); setTimeout(go,60); } else go();
+}
 function fillPage(){
   var root=$('#pg'); if(!root) return; var v=S.view, kids=[];
   if(v==='explore'){
@@ -640,6 +665,7 @@ function fillPage(){
       return h('button',{type:'button',class:'pill'+(tab===it[0]?' on':''),'aria-pressed':tab===it[0]?'true':'false',onclick:function(){ S.favTab=it[0]; fillPage(); }},it[1]); }));
     var list=tab==='likes'?S.mods.filter(function(m){return S.liked[m.id];}):S.mods.filter(function(m){return dm[m.id];}).sort(function(a,b){return dm[b.id]-dm[a.id];});
     kids=[pills,list.length?h('div',{class:'list two'},list.map(modCard)):h('p',{class:'empty'},t(tab==='likes'?'favNone':'dlNone'))];
+  } else if(v==='minecraft'){ kids=mcView();
   } else if(v==='notifs'){
     var items=[];
     if(S.ann&&S.ann.text) items.push(h('div',{class:'nt'},h('span',{'aria-hidden':'true'},'📣'),h('div',{class:'at'},h('b',{},S.ann.title||t('ntAnn')),h('p',{},S.ann.text))));
@@ -653,7 +679,7 @@ function fillPage(){
 /* ---------- home ---------- */
 function buildHome(main){
   var inp=h('input',{id:'q',type:'search',autocomplete:'off',placeholder:t('search'),'aria-label':t('search'),value:S.q,oninput:function(e){ S.q=e.target.value; fillHome(); }});
-  main.append(h('label',{class:'search dock'},icon('search'),inp),h('div',{id:'filters'}),h('div',{class:'listhead',id:'listhead'}),h('div',{class:'list two',id:'list'}));
+  main.append(h('label',{class:'search'},icon('search'),inp),h('div',{id:'filters'}),h('div',{class:'listhead',id:'listhead'}),h('div',{class:'list two',id:'list'}));
 }
 function pillRow(label,items,cur,set){
   return h('div',{class:'frow'},h('span',{class:'flabel'},label),h('div',{class:'pills'},items.map(function(it){
@@ -1178,7 +1204,7 @@ function makeDb(){
 })();
 
 /* ---------- aviso de actualización ---------- */
-var APP_VERSION='2026-12-21-3';
+var APP_VERSION='2026-12-21-4';
 function checkUpdate(){
   if(document.querySelector('.upd')) return;
   fetch('index.html?v='+Date.now(),{cache:'no-store'}).then(function(r){ return r.ok?r.text():''; }).then(function(txt){

@@ -121,6 +121,15 @@ button,input,select,textarea{font:inherit;color:inherit}
 .nav-in{max-width:760px;margin:0 auto;display:flex;gap:8px}
 .nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:52px;border:0;background:none;color:var(--muted);cursor:pointer;font-size:12px;font-weight:600;border-radius:8px}
 .nav button.on{color:var(--accent)}
+.nav-in{gap:2px}.nav button{font-size:11px;min-width:0;padding:0 2px}
+.bellw{position:relative;display:inline-flex}
+.badge{position:absolute;top:-4px;right:-9px;min-width:16px;height:16px;padding:0 4px;border-radius:8px;background:#ff5d73;color:#fff;font-size:10px;font-weight:800;line-height:16px;text-align:center}
+.navav{display:inline-flex;width:22px;height:22px;margin:-2px 0;border-radius:50%;overflow:hidden;border:2px solid transparent;box-sizing:content-box}
+.nav button.on .navav{border-color:var(--accent)}
+.navav .avatar,.navav img{width:22px!important;height:22px!important;border-radius:50%}
+.sec{margin-bottom:22px}.sech{font-size:17px;margin:0 0 10px}
+.nt{display:flex;gap:12px;align-items:flex-start;padding:14px;margin-bottom:10px;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.nt .at{flex:1;min-width:0}.nt p{margin:4px 0 0;color:var(--muted);font-size:13px;overflow-wrap:anywhere}
 
 /* sheets, toast */
 .overlay{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center}
@@ -235,7 +244,7 @@ es:{
  dl:'DESCARGAR', plAnd:'🤖 Android', plIos:'🍎 iPhone', plWin:'🪟 Windows', iosT:'Instalarla en iPhone o iPad', iosS1:'1. Abrí esta página en Safari.', iosS2:'2. Tocá el botón Compartir (el cuadrado con una flecha hacia arriba).', iosS3:'3. Elegí Agregar a inicio.', iosS4:'4. Tocá Agregar. Ya queda como una app más.', iosN:'En iPhone no se puede bajar un archivo como en Android. Se instala desde Safari y funciona igual.', winT:'Instalarla en Windows', winBtn:'💻 Instalar en esta computadora', winS1:'1. Abrí esta página en Chrome o Edge.', winS2:'2. Tocá el ícono de instalar que aparece a la derecha de la barra de direcciones.', winS3:'3. Si no lo ves: menú ⋮ → Guardar y compartir → Instalar página como aplicación (en Edge: Aplicaciones → Instalar este sitio como aplicación).', winN:'Se instala como app, con su propio ícono y ventana. No es un archivo .exe.', andS:'Si el celu te avisa, permití instalar desde este navegador.', annBtn:'📣 Anuncio', annTitle:'Anuncio para todos', annFTitle:'Título', annFText:'Mensaje', annPub:'Publicar anuncio', annDel:'Quitar anuncio', annDone:'Anuncio publicado.', annGone:'Anuncio quitado.', annEmpty:'Escribí el mensaje.', annClose:'Cerrar', dirTitle:'Cuentas de la app', dirNote:'Tocá una cuenta para elegir su correo.', dirNone:'Todavía no hay cuentas. Aparecen cuando la persona abre la app actualizada.', dirIsAdm:'Admin', reqTitle:'Pedidos de administrador', reqBy:'propone a', reqOk:'Aprobar', reqNo:'Rechazar', reqNone:'No hay pedidos pendientes.', propTitle:'Proponer un administrador', propNote:'Tiene que aprobarlo el dueño. Le llega un aviso en Mis correos.', propSend:'Enviar al dueño', propSent:'Pedido enviado al dueño.', propDup:'Ese correo ya fue propuesto.', admTitle:'Administradores', admNote:'Pueden dar el tick azul y administrar mods. Tienen que crear su cuenta en la app ANTES de que los agregues.', admPh:'correo@ejemplo.com', admAdd:'Agregar', admDel:'Quitar', admBad:'Escribí un correo válido.', admNone:'Todavía no agregaste a nadie.', pubImgOr:'O subí tu propia imagen', pubImgUp:'📷 Subir mi imagen', pubImgOk:'Imagen elegida', pubFile:'📁 Elegir el archivo del celu', pubFileHint:'El mod o el mundo guardado en tu teléfono. Hasta 8 MB. Si pesa más, pegá el enlace de arriba.', pubFileBig:'El archivo pesa más de 8 MB. Usá el enlace de descarga.', pubUp:'Subiendo', fileRm:'Quitar', fileDl:'Bajando el archivo…', fileDlErr:'No se pudo bajar el archivo. Probá de nuevo.', updTxt:'🎉 Hay una actualización nueva', updBtn:'Actualizar', appTitle:'Descargar la app', apkBtn:'📱 Descargar APK para Android', apkNote:'Se baja el archivo ModWorld-Hub.apk. Abrilo y tocá Instalar. Si el celu te avisa, permití instalar desde este navegador.', instBtn:'⬇️ Instalar desde el navegador', instNote:'Otra forma: se instala como app sin bajar nada.', iosNote:'En iPhone: tocá Compartir y después Agregar a inicio.', topTitle:'Descargas populares', search:'Buscar mods y mundos',
  type:'TIPO', edition:'EDICIÓN', cats:'CATEGORÍAS', all:'Todos', mod:'Mod', world:'Mundo', mods:'Mods', worlds:'Mundos',
  publish:'+ Publicar mi creación', creations:'Creaciones', none:'No hay resultados. Probá con otro filtro o con otra palabra.',
- example:'EJEMPLO', home:'Inicio', me:'Mi cuenta', close:'Cerrar', dlAria:'Descargar', likeAria:'Me gusta',
+ example:'EJEMPLO', home:'Inicio', me:'Mi cuenta', explore:'Descubrir', favs:'Favoritos', notifs:'Avisos', exTop:'🔥 Más descargados', exLikes:'❤️ Más queridos', exNew:'🆕 Nuevos', exWorlds:'🌍 Mundos populares', favLikes:'Me gusta', favDls:'Mis descargas', favNone:'Todavía no hay nada acá. Dale ❤️ a una creación y aparece en esta lista.', dlNone:'Todavía no descargaste nada. Lo que descargues aparece acá.', ntNone:'No hay avisos nuevos.', ntNew:'Nueva creación de', ntReq:'Pedidos de administrador esperando tu respuesta', ntOpen:'Abrir', ntAnn:'Anuncio', close:'Cerrar', dlAria:'Descargar', likeAria:'Me gusta',
  noFile:'Descarga registrada. El creador todavía no puso el archivo.',
  mSettings:'Ajustes', mPass:'🔑 Cambiar contraseña', mStyle:'🎨 Cambiar fondo / Estilo', mPhoto:'📸 Cambiar foto de perfil', mBanner:'🖼️ Cambiar banner',
  cDown:'Descargas', cLikes:'Me gusta', cFol:'Seguidores', cFing:'Siguiendo',
@@ -265,7 +274,7 @@ en:{
  dl:'DOWNLOAD', plAnd:'🤖 Android', plIos:'🍎 iPhone', plWin:'🪟 Windows', iosT:'Install on iPhone or iPad', iosS1:'1. Open this page in Safari.', iosS2:'2. Tap the Share button (the square with an arrow pointing up).', iosS3:'3. Choose Add to Home Screen.', iosS4:'4. Tap Add. It becomes a regular app.', iosN:'On iPhone you cannot download a file like on Android. It installs from Safari and works the same.', winT:'Install on Windows', winBtn:'💻 Install on this computer', winS1:'1. Open this page in Chrome or Edge.', winS2:'2. Tap the install icon on the right side of the address bar.', winS3:'3. If you do not see it: menu ⋮ → Save and share → Install page as app (in Edge: Apps → Install this site as an app).', winN:'It installs as an app with its own icon and window. It is not an .exe file.', andS:'If your phone warns you, allow installing from this browser.', annBtn:'📣 Announcement', annTitle:'Announcement for everyone', annFTitle:'Title', annFText:'Message', annPub:'Publish announcement', annDel:'Remove announcement', annDone:'Announcement published.', annGone:'Announcement removed.', annEmpty:'Write the message.', annClose:'Close', dirTitle:'Accounts in the app', dirNote:'Tap an account to pick its email.', dirNone:'No accounts yet. They show up when the person opens the updated app.', dirIsAdm:'Admin', reqTitle:'Admin requests', reqBy:'suggests', reqOk:'Approve', reqNo:'Reject', reqNone:'No pending requests.', propTitle:'Suggest an admin', propNote:'The owner has to approve it. They get a notice in My emails.', propSend:'Send to the owner', propSent:'Request sent to the owner.', propDup:'That email was already suggested.', admTitle:'Admins', admNote:'They can give the blue tick and manage mods. They must create their account in the app BEFORE you add them.', admPh:'email@example.com', admAdd:'Add', admDel:'Remove', admBad:'Enter a valid email.', admNone:'You have not added anyone yet.', pubImgOr:'Or upload your own image', pubImgUp:'📷 Upload my image', pubImgOk:'Image chosen', pubFile:'📁 Choose the file from your phone', pubFileHint:'The mod or world saved on your phone. Up to 8 MB. If it is bigger, paste the link above.', pubFileBig:'The file is over 8 MB. Use the download link.', pubUp:'Uploading', fileRm:'Remove', fileDl:'Downloading the file…', fileDlErr:'Could not download the file. Try again.', updTxt:'🎉 There is a new update', updBtn:'Update', appTitle:'Download the app', apkBtn:'📱 Download Android APK', apkNote:'This saves the file ModWorld-Hub.apk. Open it and tap Install. If your phone warns you, allow installing from this browser.', instBtn:'⬇️ Install from the browser', instNote:'Another way: installs as an app with no download.', iosNote:'On iPhone: tap Share, then Add to Home Screen.', topTitle:'Top downloads', search:'Search mods and worlds',
  type:'TYPE', edition:'EDITION', cats:'CATEGORIES', all:'All', mod:'Mod', world:'World', mods:'Mods', worlds:'Worlds',
  publish:'+ Publish my creation', creations:'Creations', none:'No results. Try another filter or another word.',
- example:'EXAMPLE', home:'Home', me:'My account', close:'Close', dlAria:'Download', likeAria:'Like',
+ example:'EXAMPLE', home:'Home', me:'My account', explore:'Discover', favs:'Favorites', notifs:'Alerts', exTop:'🔥 Most downloaded', exLikes:'❤️ Most liked', exNew:'🆕 New', exWorlds:'🌍 Popular worlds', favLikes:'Liked', favDls:'My downloads', favNone:'Nothing here yet. Tap ❤️ on a creation and it shows up here.', dlNone:'You have not downloaded anything yet. Your downloads show up here.', ntNone:'No new alerts.', ntNew:'New creation by', ntReq:'Admin requests waiting for your answer', ntOpen:'Open', ntAnn:'Announcement', close:'Close', dlAria:'Download', likeAria:'Like',
  noFile:"Download counted. The creator hasn't added the file yet.",
  mSettings:'Settings', mPass:'🔑 Change password', mStyle:'🎨 Change background / Style', mPhoto:'📸 Change profile photo', mBanner:'🖼️ Change banner',
  cDown:'Downloads', cLikes:'Likes', cFol:'Followers', cFing:'Following',
@@ -351,6 +360,8 @@ var STYLES=[
 
 var ICON={
  search:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>',
+ compass:'<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',
+ bell:'<path d="M6 17V11a6 6 0 0 1 12 0v6l1.5 2h-15z"/><path d="M10 21h4"/>',
  home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
  user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/>',
  x:'<path d="M5 5l14 14M19 5L5 19"/>',
@@ -363,7 +374,7 @@ function icon(n,o){ o=o||{}; var s=o.size||20; return h('span',{class:'ic',html:
 function tick(size){ size=size||20; return h('span',{class:'ic',role:'img','aria-label':'verificado',html:'<svg viewBox="0 0 24 24" width="'+size+'" height="'+size+'"><circle cx="12" cy="12" r="11" fill="#1d9bf0"/><path d="M7 12.4l3.4 3.4L17 9" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>'}); }
 
 /* ---------- state ---------- */
-var S={ lang:null, db:null, dbDone:false, dbError:null, slow:false, account:null, accountLoaded:false, session:false, isOwner:false, canWrite:false, liked:{}, uid:null, verified:{}, users:[], wantAuth:false, authMode:'login',
+var S={ lang:null, db:null, dbDone:false, dbError:null, slow:false, account:null, accountLoaded:false, session:false, isOwner:false, canWrite:false, liked:{}, notifPrev:[], favTab:'likes', uid:null, verified:{}, users:[], wantAuth:false, authMode:'login',
   mods:[], people:[], mails:[], view:'home', tab:'mod', q:'', fType:'all', fEd:'all', fCat:'all', key:'' };
 function L(){ return S.lang==='en'?'en':'es'; }
 function t(k){ var d=I[L()]; return d[k]!=null?d[k]:(I.es[k]!=null?I.es[k]:k); }
@@ -463,7 +474,7 @@ function renderShell(){
   app.append(topbar(),main); if(S.key==='app') app.append(bottomNav());
   showView(S.view,true); showAnn();
 }
-function refresh(){ if(S.key!=='app'&&S.key!=='public') return; if(S.view==='home') fillHome(); else fillAccount(); fillMails(); }
+function refresh(){ if(S.key!=='app'&&S.key!=='public') return; if(S.view==='home') fillHome(); else if(S.view==='account') fillAccount(); else fillPage(); fillMails(); updNav(); }
 
 function langScreen(){
   var pick=function(l){ S.lang=l; ls.set('mwh-lang',l); renderShell(); };
@@ -559,16 +570,61 @@ function toggleMenu(){
   $('#gearwrap').append(h('div',{class:'menu',role:'menu'},items.map(function(it){ return h('button',{class:'menu-item',type:'button',role:'menuitem',onclick:function(){ closeMenu(); it[1](); }},t(it[0])); })));
   $('#gear').setAttribute('aria-expanded','true'); setTimeout(function(){ document.addEventListener('click',outside); },0);
 }
+function seenTs(){ try{ return Number(localStorage.getItem('mwh-seen'))||0; }catch(e){ return 0; } }
+function newMods(){ var t0=seenTs(); return S.mods.filter(function(m){ return !m.example&&m.author!==me()&&(m.createdAt||0)>t0; }).sort(function(a,b){ return (b.createdAt||0)-(a.createdAt||0); }); }
+function annNew(){ var a=S.ann; if(!a||!a.text) return false; try{ return localStorage.getItem('mwh-annn')!==String(a.id); }catch(e){ return true; } }
+function notifCount(){ return newMods().length+(annNew()?1:0)+((S.isOwner&&S.requests)?S.requests.length:0); }
+function navAvatar(){ return (S.account)?myAvatar(S.account,22):icon('user',{size:22}); }
+function updNav(){
+  var b=$('#nav-av'); if(b) b.replaceChildren(navAvatar());
+  var n=notifCount(), bd=$('#nav-badge'); if(bd){ bd.textContent=n>9?'9+':String(n); bd.hidden=!n; }
+}
 function bottomNav(){
-  var mk=function(v,ic,lbl){ return h('button',{type:'button','data-v':v,class:S.view===v?'on':'',onclick:function(){ showView(v); }},icon(ic,{size:22}),lbl); };
-  return h('nav',{class:'nav','aria-label':'Principal'},h('div',{class:'nav-in'},mk('home','home',t('home')),mk('account','user',t('me'))));
+  var mk=function(v,ic,lbl,extra){ return h('button',{type:'button','data-v':v,class:S.view===v?'on':'',onclick:function(){ showView(v); }},extra||icon(ic,{size:22}),lbl); };
+  var bell=h('span',{class:'bellw'},icon('bell',{size:22}),h('span',{class:'badge',id:'nav-badge',hidden:true},'0'));
+  var av=h('span',{class:'navav',id:'nav-av'},navAvatar());
+  return h('nav',{class:'nav','aria-label':'Principal'},h('div',{class:'nav-in'},mk('home','home',t('home')),mk('explore','compass',t('explore')),mk('favs','heart',t('favs')),mk('notifs','bell',t('notifs'),bell),mk('account','user',t('me'),av)));
 }
 function showView(v,keep){
   S.view=v; closeMenu();
   document.querySelectorAll('.nav button').forEach(function(b){ b.classList.toggle('on',b.getAttribute('data-v')===v); });
   var main=$('#main'); main.replaceChildren();
-  if(v==='home') buildHome(main); else main.append(h('div',{id:'acct',class:'acct'}));
+  if(v==='notifs'){ S.notifPrev=newMods().slice(0,20); try{ localStorage.setItem('mwh-seen',String(Date.now())); if(S.ann) localStorage.setItem('mwh-annn',String(S.ann.id)); }catch(e){} }
+  if(v==='home') buildHome(main); else if(v==='account') main.append(h('div',{id:'acct',class:'acct'})); else main.append(h('div',{id:'pg',class:'pg'}));
   refresh(); if(!keep) window.scrollTo(0,0);
+}
+
+
+/* ---------- explore / favorites / alerts ---------- */
+function dlMap(){ try{ return JSON.parse(localStorage.getItem('mwh-dls')||'{}')||{}; }catch(e){ return {}; } }
+function recordDl(m){ try{ var d=dlMap(); d[m.id]=Date.now(); localStorage.setItem('mwh-dls',JSON.stringify(d)); }catch(e){} }
+function secList(title,arr){
+  if(!arr.length) return null;
+  return h('section',{class:'sec'},h('h2',{class:'sech'},title),h('div',{class:'list two'},arr.slice(0,4).map(modCard)));
+}
+function byNum(f){ return function(a,b){ return (Number(b[f])||0)-(Number(a[f])||0); }; }
+function fillPage(){
+  var root=$('#pg'); if(!root) return; var v=S.view, kids=[];
+  if(v==='explore'){
+    var all=S.mods.slice();
+    kids=[secList(t('exTop'),all.slice().sort(byNum('downloads'))),secList(t('exLikes'),all.slice().sort(byNum('likes'))),
+      secList(t('exNew'),all.slice().sort(function(a,b){ return (b.createdAt||0)-(a.createdAt||0); })),
+      secList(t('exWorlds'),all.filter(function(m){return m.type==='world';}).sort(byNum('downloads')))];
+    if(!all.length) kids=[h('p',{class:'empty'},t('none'))];
+  } else if(v==='favs'){
+    var tab=S.favTab||'likes', dm=dlMap();
+    var pills=h('div',{class:'pills',style:'margin-bottom:14px'},[['likes',t('favLikes')],['dls',t('favDls')]].map(function(it){
+      return h('button',{type:'button',class:'pill'+(tab===it[0]?' on':''),'aria-pressed':tab===it[0]?'true':'false',onclick:function(){ S.favTab=it[0]; fillPage(); }},it[1]); }));
+    var list=tab==='likes'?S.mods.filter(function(m){return S.liked[m.id];}):S.mods.filter(function(m){return dm[m.id];}).sort(function(a,b){return dm[b.id]-dm[a.id];});
+    kids=[pills,list.length?h('div',{class:'list two'},list.map(modCard)):h('p',{class:'empty'},t(tab==='likes'?'favNone':'dlNone'))];
+  } else if(v==='notifs'){
+    var items=[];
+    if(S.ann&&S.ann.text) items.push(h('div',{class:'nt'},h('span',{'aria-hidden':'true'},'📣'),h('div',{class:'at'},h('b',{},S.ann.title||t('ntAnn')),h('p',{},S.ann.text))));
+    if(S.isOwner&&S.requests&&S.requests.length) items.push(h('div',{class:'nt'},h('span',{'aria-hidden':'true'},'🔔'),h('div',{class:'at'},h('b',{},t('ntReq')+' · '+S.requests.length),h('button',{class:'btn btn-ghost',type:'button',style:'margin-top:8px',onclick:function(){ showView('account'); }},t('ntOpen')))));
+    S.notifPrev.forEach(function(m){ items.push(h('div',{class:'nt'},h('span',{'aria-hidden':'true'},'🆕'),h('div',{class:'at'},h('b',{},m.name||'—'),h('p',{},t('ntNew')+' @'+(m.author||''))),h('button',{class:'btn btn-ghost',type:'button',onclick:function(){ S.q=m.name||''; showView('home'); }},t('ntOpen')))); });
+    kids=items.length?items:[h('p',{class:'empty'},t('ntNone'))];
+  }
+  root.replaceChildren.apply(root,kids.filter(Boolean));
 }
 
 /* ---------- home ---------- */
@@ -615,11 +671,11 @@ async function downloadFile(m){
   finally{ delete fileBusy[m.id]; }
 }
 function dlControl(m){
-  if(hasFile(m)) return h('button',{class:'stat dl',type:'button','aria-label':t('dlAria')+' '+(m.name||''),onclick:function(){ downloadFile(m); }},icon('dl',{size:16}),fmt(m.downloads));
+  if(hasFile(m)) return h('button',{class:'stat dl',type:'button','aria-label':t('dlAria')+' '+(m.name||''),onclick:function(){ recordDl(m); downloadFile(m); }},icon('dl',{size:16}),fmt(m.downloads));
   var link=(typeof m.link==='string'&&m.link.indexOf('https://')===0)?m.link:null;
   var kids=[icon('dl',{size:16}),fmt(m.downloads)], label=t('dlAria')+' '+(m.name||'');
-  if(link) return h('a',{class:'stat dl',href:link,target:'_blank',rel:'noopener noreferrer','aria-label':label,onclick:function(){ bump(m); }},kids);
-  return h('button',{class:'stat dl',type:'button','aria-label':label,onclick:function(){ bump(m); toast(t('noFile')); }},kids);
+  if(link) return h('a',{class:'stat dl',href:link,target:'_blank',rel:'noopener noreferrer','aria-label':label,onclick:function(){ recordDl(m); bump(m); }},kids);
+  return h('button',{class:'stat dl',type:'button','aria-label':label,onclick:function(){ recordDl(m); bump(m); toast(t('noFile')); }},kids);
 }
 function modCard(m){
   var liked=isLiked(m);
@@ -1014,7 +1070,7 @@ function makeDb(){
 })();
 
 /* ---------- aviso de actualización ---------- */
-var APP_VERSION='2026-12-20-12';
+var APP_VERSION='2026-12-20-13';
 function checkUpdate(){
   if(document.querySelector('.upd')) return;
   fetch('index.html?v='+Date.now(),{cache:'no-store'}).then(function(r){ return r.ok?r.text():''; }).then(function(txt){

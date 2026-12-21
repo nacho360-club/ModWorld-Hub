@@ -67,9 +67,11 @@ button,input,select,textarea{font:inherit;color:inherit}
 .empty{color:var(--muted);padding:24px 0}
 
 /* cards */
-.card{display:grid;grid-template-columns:84px minmax(0,1fr);gap:12px;padding:12px;background:var(--card);border:1px solid var(--line);border-radius:10px}
-.thumb{width:84px;height:84px;border-radius:8px;overflow:hidden}
+.card{display:flex;flex-direction:column;gap:12px;padding:12px;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.thumb{width:100%;aspect-ratio:16/9;border-radius:8px;overflow:hidden;background:var(--card2)}
+.thumb img{image-rendering:auto}
 .art{position:relative;overflow:hidden}
+.thumb>.art{width:100%;height:100%}
 .art svg{display:block;width:100%;height:100%}
 .cbody{min-width:0;display:flex;flex-direction:column;gap:4px}
 .cname{font-size:16px;font-weight:700;line-height:1.25;overflow-wrap:anywhere}
@@ -80,7 +82,9 @@ button,input,select,textarea{font:inherit;color:inherit}
 .by{font-size:12px;color:var(--muted);margin-right:auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
 .stat{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border-radius:8px;border:1px solid var(--line);background:var(--card2);cursor:pointer;font-size:13px;font-weight:600;text-decoration:none;color:var(--fg);font-variant-numeric:tabular-nums}
 .stat.dl{background:var(--btn);border-color:var(--btn);color:var(--btn-ink)}
-.stat.like.on{color:#ff5d73;border-color:#ff5d73}
+.stat.like .ic svg{fill:none;stroke:currentColor}
+.stat.like.on{color:#ff5d73;border-color:#ff5d73;background:rgba(255,93,115,.16);box-shadow:0 0 0 1px #ff5d73 inset}
+.stat.like.on .ic svg{fill:#ff5d73;stroke:#ff5d73}
 
 /* account */
 .acct{padding-top:16px}
@@ -154,7 +158,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .mail small{color:var(--muted)}
 .mail p{margin-top:4px;font-size:14px;overflow-wrap:anywhere}
 .toprow{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:10px;align-items:center;margin-bottom:10px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px}
-.toprow .thumb{width:48px;height:48px}
+.toprow .thumb{width:48px;height:48px;aspect-ratio:auto}
 
 /* auth */
 .auth{padding:28px 0 40px}
@@ -778,7 +782,7 @@ function openPublish(){
   var thumbKey='green', coverImg='', fileObj=null;
   var coverNote=h('span',{class:'hint'},''), coverInp=h('input',{type:'file',accept:'image/*',style:'display:none'});
   coverInp.addEventListener('change',function(){ var f=coverInp.files&&coverInp.files[0]; coverInp.value=''; if(!f) return;
-    resizeImg(f,[640,360]).then(function(u){ coverImg=u; coverNote.textContent='✅ '+t('pubImgOk'); draw(); }).catch(function(e){ console.error(e); toast(t('errImg')); }); });
+    resizeImg(f,[960,540]).then(function(u){ coverImg=u; coverNote.textContent='✅ '+t('pubImgOk'); draw(); }).catch(function(e){ console.error(e); toast(t('errImg')); }); });
   var coverBtn=h('button',{class:'btn btn-ghost',type:'button',style:'width:100%',onclick:function(){ coverInp.click(); }},t('pubImgUp'));
   var fileNote=h('span',{class:'hint'},''), fileInp=h('input',{type:'file',style:'display:none'});
   var fileRm=h('button',{class:'linkbtn',type:'button',hidden:true,onclick:function(){ fileObj=null; fileNote.textContent=''; fileRm.hidden=true; }},t('fileRm'));
@@ -930,7 +934,7 @@ function resizeImg(file,wh){
         var W=wh[0],H=wh[1],c=document.createElement('canvas'); c.width=W; c.height=H;
         var ctx=c.getContext('2d'), sc=Math.max(W/img.width,H/img.height), w=img.width*sc, hh=img.height*sc;
         ctx.fillStyle='#000'; ctx.fillRect(0,0,W,H); ctx.drawImage(img,(W-w)/2,(H-hh)/2,w,hh);
-        URL.revokeObjectURL(url); res(c.toDataURL('image/jpeg',0.82));
+        URL.revokeObjectURL(url); res(c.toDataURL('image/jpeg',wh[0]>=900&&wh[1]>=500?0.85:0.82));
       }catch(e){ rej(e); }
     };
     img.onerror=function(){ URL.revokeObjectURL(url); rej(new Error('img')); };
@@ -1010,7 +1014,7 @@ function makeDb(){
 })();
 
 /* ---------- aviso de actualización ---------- */
-var APP_VERSION='2026-12-20-11';
+var APP_VERSION='2026-12-20-12';
 function checkUpdate(){
   if(document.querySelector('.upd')) return;
   fetch('index.html?v='+Date.now(),{cache:'no-store'}).then(function(r){ return r.ok?r.text():''; }).then(function(txt){

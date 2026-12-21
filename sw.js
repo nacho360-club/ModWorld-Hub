@@ -1,8 +1,8 @@
-/* Service worker simple: intenta la red y, si no hay conexión, usa lo guardado. */
-var CACHE = 'modworld-hub-v20';
+/* Service worker: intenta la red primero y, si no hay conexión, usa lo guardado. */
+var CACHE = 'modworld-hub-v21';
 var FILES = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
 self.addEventListener('install', function (e) {
-  e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(FILES); }));
+  e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(FILES); }).catch(function () {}));
   self.skipWaiting();
 });
 self.addEventListener('activate', function (e) {
@@ -12,9 +12,13 @@ self.addEventListener('activate', function (e) {
   self.clients.claim();
 });
 self.addEventListener('fetch', function (e) {
-  if (e.request.method !== 'GET' || new URL(e.request.url).origin !== self.location.origin || /\.apk$/i.test(new URL(e.request.url).pathname)) return;
+  var u = new URL(e.request.url);
+  if (e.request.method !== 'GET' || u.origin !== self.location.origin || /\.apk$/i.test(u.pathname)) return;
   e.respondWith(fetch(e.request).then(function (r) {
-    if (r.ok && r.status === 200) { var copy = r.clone(); caches.open(CACHE).then(function (c) { c.put(e.request, copy); }).catch(function () {}); }
+    if (r && r.status === 200) {
+      var copy = r.clone();
+      caches.open(CACHE).then(function (c) { c.put(e.request, copy); });
+    }
     return r;
   }).catch(function () { return caches.match(e.request); }));
 });

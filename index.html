@@ -201,6 +201,7 @@ var OWNER_EMAIL='nachoriccardi@gmail.com';   /* el correo con el que vas a crear
 var auth=null, fs=null;
 var USER='nacho_XD';
 function me(){ return S.isOwner?USER:((S.account&&S.account.username)||''); }
+function boss(){ return !!(S.isOwner||S.isCo); }
 function writer(){ return !!(S.isOwner||S.canWrite); }
 function accRef(){ return S.isOwner?S.db.doc('account/'+USER):S.db.doc('data/users/'+S.uid+'/account'); }
 function mailCol(){ return S.isOwner?S.db.collection('mails'):S.db.doc('data/users/'+S.uid+'/inbox').collection('mails'); }
@@ -245,7 +246,7 @@ es:{
  dl:'DESCARGAR', plAnd:'🤖 Android', plIos:'🍎 iPhone', plWin:'🪟 Windows', iosT:'Instalarla en iPhone o iPad', iosS1:'1. Abrí esta página en Safari.', iosS2:'2. Tocá el botón Compartir (el cuadrado con una flecha hacia arriba).', iosS3:'3. Elegí Agregar a inicio.', iosS4:'4. Tocá Agregar. Ya queda como una app más.', iosN:'En iPhone no se puede bajar un archivo como en Android. Se instala desde Safari y funciona igual.', winT:'Instalarla en Windows', winBtn:'💻 Instalar en esta computadora', winS1:'1. Abrí esta página en Chrome o Edge.', winS2:'2. Tocá el ícono de instalar que aparece a la derecha de la barra de direcciones.', winS3:'3. Si no lo ves: menú ⋮ → Guardar y compartir → Instalar página como aplicación (en Edge: Aplicaciones → Instalar este sitio como aplicación).', winN:'Se instala como app, con su propio ícono y ventana. No es un archivo .exe.', andS:'Si el celu te avisa, permití instalar desde este navegador.', annBtn:'📣 Anuncio', annTitle:'Anuncio para todos', annFTitle:'Título', annFText:'Mensaje', annPub:'Publicar anuncio', annDel:'Quitar anuncio', annDone:'Anuncio publicado.', annGone:'Anuncio quitado.', annEmpty:'Escribí el mensaje.', annClose:'Cerrar', dirTitle:'Cuentas de la app', dirNote:'Tocá una cuenta para elegir su correo.', dirNone:'Todavía no hay cuentas. Aparecen cuando la persona abre la app actualizada.', dirIsAdm:'Admin', reqTitle:'Pedidos de administrador', reqBy:'propone a', reqOk:'Aprobar', reqNo:'Rechazar', reqNone:'No hay pedidos pendientes.', propTitle:'Proponer un administrador', propNote:'Tiene que aprobarlo el dueño. Le llega un aviso en Mis correos.', propSend:'Enviar al dueño', propSent:'Pedido enviado al dueño.', propDup:'Ese correo ya fue propuesto.', admTitle:'Administradores', admNote:'Pueden dar el tick azul y administrar mods. Tienen que crear su cuenta en la app ANTES de que los agregues.', admPh:'correo@ejemplo.com', admAdd:'Agregar', admDel:'Quitar', admBad:'Escribí un correo válido.', admNone:'Todavía no agregaste a nadie.', pubImgOr:'O subí tu propia imagen', pubImgUp:'📷 Subir mi imagen', pubImgOk:'Imagen elegida', pubFile:'📁 Elegir el archivo del celu', pubFileHint:'El mod o el mundo guardado en tu teléfono. Hasta 8 MB. Si pesa más, pegá el enlace de arriba.', pubFileBig:'El archivo pesa más de 8 MB. Usá el enlace de descarga.', pubUp:'Subiendo', fileRm:'Quitar', fileDl:'Bajando el archivo…', fileDlErr:'No se pudo bajar el archivo. Probá de nuevo.', updTxt:'🎉 Hay una actualización nueva', updBtn:'Actualizar', appTitle:'Descargar la app', apkBtn:'📱 Descargar APK para Android', apkNote:'Se baja el archivo ModWorld-Hub.apk. Abrilo y tocá Instalar. Si el celu te avisa, permití instalar desde este navegador.', instBtn:'⬇️ Instalar desde el navegador', instNote:'Otra forma: se instala como app sin bajar nada.', iosNote:'En iPhone: tocá Compartir y después Agregar a inicio.', topTitle:'Descargas populares', search:'Buscar mods y mundos',
  type:'TIPO', edition:'EDICIÓN', cats:'CATEGORÍAS', all:'Todos', mod:'Mod', world:'Mundo', mods:'Mods', worlds:'Mundos',
  publish:'+ Publicar mi creación', creations:'Creaciones', none:'No hay resultados. Probá con otro filtro o con otra palabra.',
- example:'EJEMPLO', home:'Inicio', me:'Mi cuenta', explore:'Descubrir', favs:'Favoritos', notifs:'Avisos', exTop:'🔥 Más descargados', exLikes:'❤️ Más queridos', exNew:'🆕 Nuevos', exWorlds:'🌍 Mundos populares', favLikes:'Me gusta', favDls:'Mis descargas', favNone:'Todavía no hay nada acá. Dale ❤️ a una creación y aparece en esta lista.', dlNone:'Todavía no descargaste nada. Lo que descargues aparece acá.', ntNone:'No hay avisos nuevos.', ntNew:'Nueva creación de', ntReq:'Pedidos de administrador esperando tu respuesta', ntOpen:'Abrir', ntAnn:'Anuncio', close:'Cerrar', dlAria:'Descargar', likeAria:'Me gusta',
+ example:'EJEMPLO', home:'Inicio', me:'Mi cuenta', explore:'Descubrir', coTitle:'👑 Dar Owner', coNote:'Un Owner puede casi todo lo que podés vos: sumar y quitar administradores, aprobar pedidos, dar el tick azul y publicar anuncios. No puede dar Owner a otros ni quitarte a vos. Dáselo solo a alguien de mucha confianza y que ya tenga cuenta.', coPh:'correo de la persona', coAdd:'Dar Owner', coDel:'Quitar', coSure:'¿Seguro? Tocá otra vez', coBad:'Escribí un correo válido.', coNone:'Todavía no diste Owner a nadie.', coPick:'O tocá una cuenta para elegirla:', favs:'Favoritos', notifs:'Avisos', exTop:'🔥 Más descargados', exLikes:'❤️ Más queridos', exNew:'🆕 Nuevos', exWorlds:'🌍 Mundos populares', favLikes:'Me gusta', favDls:'Mis descargas', favNone:'Todavía no hay nada acá. Dale ❤️ a una creación y aparece en esta lista.', dlNone:'Todavía no descargaste nada. Lo que descargues aparece acá.', ntNone:'No hay avisos nuevos.', ntNew:'Nueva creación de', ntReq:'Pedidos de administrador esperando tu respuesta', ntOpen:'Abrir', ntAnn:'Anuncio', close:'Cerrar', dlAria:'Descargar', likeAria:'Me gusta',
  noFile:'Descarga registrada. El creador todavía no puso el archivo.',
  mSettings:'Ajustes', mPass:'🔑 Cambiar contraseña', mStyle:'🎨 Cambiar fondo / Estilo', mPhoto:'📸 Cambiar foto de perfil', mBanner:'🖼️ Cambiar banner',
  cDown:'Descargas', cLikes:'Me gusta', cFol:'Seguidores', cFing:'Siguiendo',
@@ -275,7 +276,7 @@ en:{
  dl:'DOWNLOAD', plAnd:'🤖 Android', plIos:'🍎 iPhone', plWin:'🪟 Windows', iosT:'Install on iPhone or iPad', iosS1:'1. Open this page in Safari.', iosS2:'2. Tap the Share button (the square with an arrow pointing up).', iosS3:'3. Choose Add to Home Screen.', iosS4:'4. Tap Add. It becomes a regular app.', iosN:'On iPhone you cannot download a file like on Android. It installs from Safari and works the same.', winT:'Install on Windows', winBtn:'💻 Install on this computer', winS1:'1. Open this page in Chrome or Edge.', winS2:'2. Tap the install icon on the right side of the address bar.', winS3:'3. If you do not see it: menu ⋮ → Save and share → Install page as app (in Edge: Apps → Install this site as an app).', winN:'It installs as an app with its own icon and window. It is not an .exe file.', andS:'If your phone warns you, allow installing from this browser.', annBtn:'📣 Announcement', annTitle:'Announcement for everyone', annFTitle:'Title', annFText:'Message', annPub:'Publish announcement', annDel:'Remove announcement', annDone:'Announcement published.', annGone:'Announcement removed.', annEmpty:'Write the message.', annClose:'Close', dirTitle:'Accounts in the app', dirNote:'Tap an account to pick its email.', dirNone:'No accounts yet. They show up when the person opens the updated app.', dirIsAdm:'Admin', reqTitle:'Admin requests', reqBy:'suggests', reqOk:'Approve', reqNo:'Reject', reqNone:'No pending requests.', propTitle:'Suggest an admin', propNote:'The owner has to approve it. They get a notice in My emails.', propSend:'Send to the owner', propSent:'Request sent to the owner.', propDup:'That email was already suggested.', admTitle:'Admins', admNote:'They can give the blue tick and manage mods. They must create their account in the app BEFORE you add them.', admPh:'email@example.com', admAdd:'Add', admDel:'Remove', admBad:'Enter a valid email.', admNone:'You have not added anyone yet.', pubImgOr:'Or upload your own image', pubImgUp:'📷 Upload my image', pubImgOk:'Image chosen', pubFile:'📁 Choose the file from your phone', pubFileHint:'The mod or world saved on your phone. Up to 8 MB. If it is bigger, paste the link above.', pubFileBig:'The file is over 8 MB. Use the download link.', pubUp:'Uploading', fileRm:'Remove', fileDl:'Downloading the file…', fileDlErr:'Could not download the file. Try again.', updTxt:'🎉 There is a new update', updBtn:'Update', appTitle:'Download the app', apkBtn:'📱 Download Android APK', apkNote:'This saves the file ModWorld-Hub.apk. Open it and tap Install. If your phone warns you, allow installing from this browser.', instBtn:'⬇️ Install from the browser', instNote:'Another way: installs as an app with no download.', iosNote:'On iPhone: tap Share, then Add to Home Screen.', topTitle:'Top downloads', search:'Search mods and worlds',
  type:'TYPE', edition:'EDITION', cats:'CATEGORIES', all:'All', mod:'Mod', world:'World', mods:'Mods', worlds:'Worlds',
  publish:'+ Publish my creation', creations:'Creations', none:'No results. Try another filter or another word.',
- example:'EXAMPLE', home:'Home', me:'My account', explore:'Discover', favs:'Favorites', notifs:'Alerts', exTop:'🔥 Most downloaded', exLikes:'❤️ Most liked', exNew:'🆕 New', exWorlds:'🌍 Popular worlds', favLikes:'Liked', favDls:'My downloads', favNone:'Nothing here yet. Tap ❤️ on a creation and it shows up here.', dlNone:'You have not downloaded anything yet. Your downloads show up here.', ntNone:'No new alerts.', ntNew:'New creation by', ntReq:'Admin requests waiting for your answer', ntOpen:'Open', ntAnn:'Announcement', close:'Close', dlAria:'Download', likeAria:'Like',
+ example:'EXAMPLE', home:'Home', me:'My account', explore:'Discover', coTitle:'👑 Give Owner', coNote:'An Owner can do almost everything you can: add and remove admins, approve requests, give the blue tick and post announcements. They cannot give Owner to others or remove you. Only give it to someone you fully trust who already has an account.', coPh:'person email', coAdd:'Give Owner', coDel:'Remove', coSure:'Sure? Tap again', coBad:'Enter a valid email.', coNone:'You have not given Owner to anyone yet.', coPick:'Or tap an account to pick it:', favs:'Favorites', notifs:'Alerts', exTop:'🔥 Most downloaded', exLikes:'❤️ Most liked', exNew:'🆕 New', exWorlds:'🌍 Popular worlds', favLikes:'Liked', favDls:'My downloads', favNone:'Nothing here yet. Tap ❤️ on a creation and it shows up here.', dlNone:'You have not downloaded anything yet. Your downloads show up here.', ntNone:'No new alerts.', ntNew:'New creation by', ntReq:'Admin requests waiting for your answer', ntOpen:'Open', ntAnn:'Announcement', close:'Close', dlAria:'Download', likeAria:'Like',
  noFile:"Download counted. The creator hasn't added the file yet.",
  mSettings:'Settings', mPass:'🔑 Change password', mStyle:'🎨 Change background / Style', mPhoto:'📸 Change profile photo', mBanner:'🖼️ Change banner',
  cDown:'Downloads', cLikes:'Likes', cFol:'Followers', cFing:'Following',
@@ -577,7 +578,7 @@ function toggleMenu(){
 function seenTs(){ try{ return Number(localStorage.getItem('mwh-seen'))||0; }catch(e){ return 0; } }
 function newMods(){ var t0=seenTs(); return S.mods.filter(function(m){ return !m.example&&m.author!==me()&&(m.createdAt||0)>t0; }).sort(function(a,b){ return (b.createdAt||0)-(a.createdAt||0); }); }
 function annNew(){ var a=S.ann; if(!a||!a.text) return false; try{ return localStorage.getItem('mwh-annn')!==String(a.id); }catch(e){ return true; } }
-function notifCount(){ return newMods().length+(annNew()?1:0)+((S.isOwner&&S.requests)?S.requests.length:0); }
+function notifCount(){ return newMods().length+(annNew()?1:0)+((boss()&&S.requests)?S.requests.length:0); }
 function navAvatar(){ return (S.account)?myAvatar(S.account,22):icon('user',{size:22}); }
 function updNav(){
   var b=$('#nav-av'); if(b) b.replaceChildren(navAvatar());
@@ -624,7 +625,7 @@ function fillPage(){
   } else if(v==='notifs'){
     var items=[];
     if(S.ann&&S.ann.text) items.push(h('div',{class:'nt'},h('span',{'aria-hidden':'true'},'📣'),h('div',{class:'at'},h('b',{},S.ann.title||t('ntAnn')),h('p',{},S.ann.text))));
-    if(S.isOwner&&S.requests&&S.requests.length) items.push(h('div',{class:'nt'},h('span',{'aria-hidden':'true'},'🔔'),h('div',{class:'at'},h('b',{},t('ntReq')+' · '+S.requests.length),h('button',{class:'btn btn-ghost',type:'button',style:'margin-top:8px',onclick:function(){ showView('account'); }},t('ntOpen')))));
+    if(boss()&&S.requests&&S.requests.length) items.push(h('div',{class:'nt'},h('span',{'aria-hidden':'true'},'🔔'),h('div',{class:'at'},h('b',{},t('ntReq')+' · '+S.requests.length),h('button',{class:'btn btn-ghost',type:'button',style:'margin-top:8px',onclick:function(){ showView('account'); }},t('ntOpen')))));
     S.notifPrev.forEach(function(m){ items.push(h('div',{class:'nt'},h('span',{'aria-hidden':'true'},'🆕'),h('div',{class:'at'},h('b',{},m.name||'—'),h('p',{},t('ntNew')+' @'+(m.author||''))),h('button',{class:'btn btn-ghost',type:'button',onclick:function(){ S.q=m.name||''; showView('home'); }},t('ntOpen')))); });
     kids=items.length?items:[h('p',{class:'empty'},t('ntNone'))];
   }
@@ -703,7 +704,7 @@ function fillAccount(){
   var ver=isVerified(me());
   if(S.tab==='verify') content=h('div',{},
     ver?h('div',{class:'verify'},tick(36),h('div',{},h('h3',{},t('verOk')),h('p',{},S.isOwner?t('verTxt'):t('verYes')))):h('div',{class:'verify'},h('div',{},h('h3',{},t('verNo')),h('p',{},t('verNoTxt')))),
-    S.isAdmin?[h('h2',{class:'sect'},t('verPeople')),h('p',{class:'note'},t('verNote')),h('div',{class:'list'},cands().map(verifyRow))]:null,S.isOwner?adminBox():null,(S.isAdmin&&!S.isOwner)?proposeBox():null);
+    S.isAdmin?[h('h2',{class:'sect'},t('verPeople')),h('p',{class:'note'},t('verNote')),h('div',{class:'list'},cands().map(verifyRow))]:null,boss()?adminBox():null,S.isOwner?ownerBox():null,(S.isAdmin&&!S.isOwner)?proposeBox():null);
   else{
     var rows=own.filter(function(m){return m.type===S.tab;});
     content=h('div',{class:'list'},rows.length?rows.map(modCard):[h('p',{class:'empty'},S.tab==='mod'?t('emptyMods'):t('emptyWorlds'))]);
@@ -711,9 +712,9 @@ function fillAccount(){
   var tabBtn=function(k,l){ return h('button',{type:'button',class:'tab'+(S.tab===k?' on':''),'aria-pressed':S.tab===k?'true':'false',onclick:function(){ S.tab=k; fillAccount(); }},l); };
   root.replaceChildren(
     h('section',{},myBanner(a),
-      h('div',{class:'prof-row'},myAvatar(a,92),h('div',{class:'ident'},h('div',{class:'nameline'},h('h1',{},a.display||me()),S.isOwner?badge('own',26):null,ver?badge('ver',24):null,(S.isAdmin&&!S.isOwner)?badge('adm',24):null),h('div',{class:'handle'},'@'+me())))),
+      h('div',{class:'prof-row'},myAvatar(a,92),h('div',{class:'ident'},h('div',{class:'nameline'},h('h1',{},a.display||me()),boss()?badge('own',26):null,ver?badge('ver',24):null,(S.isAdmin&&!S.isOwner)?badge('adm',24):null),h('div',{class:'handle'},'@'+me())))),
     h('section',{class:'counts'},[['downloads','cDown'],['likes','cLikes'],['followers','cFol'],['following','cFing']].map(function(p){ return h('div',{class:'count'},h('b',{},fmt(T[p[0]])),h('span',{},t(p[1]))); })),
-    h('div',{class:'stack'},S.isOwner?h('button',{class:'btn btn-green mega',type:'button',onclick:openMore},t('more')):null,S.isOwner?h('button',{class:'btn btn-ghost',type:'button',onclick:openAnnounce},t('annBtn')):null,h('button',{class:'btn btn-ghost',type:'button',onclick:openMails},t('mailsBtn')+((S.isOwner&&S.requests&&S.requests.length)?' 🔔 '+S.requests.length:''))),
+    h('div',{class:'stack'},S.isOwner?h('button',{class:'btn btn-green mega',type:'button',onclick:openMore},t('more')):null,boss()?h('button',{class:'btn btn-ghost',type:'button',onclick:openAnnounce},t('annBtn')):null,h('button',{class:'btn btn-ghost',type:'button',onclick:openMails},t('mailsBtn')+((S.isOwner&&S.requests&&S.requests.length)?' 🔔 '+S.requests.length:''))),
     h('div',{class:'tabs'},tabBtn('mod',t('tabMod')),tabBtn('world',t('tabWorld')),tabBtn('verify',t('tabVer'))),
     content,
     h('h2',{class:'sect'},t('people')),
@@ -729,7 +730,7 @@ function personRow(c){
 }
 
 function loadRequests(){
-  if(!S.isOwner||!S.db) return;
+  if(!boss()||!S.db) return;
   S.db.collection('adminRequests').get().then(function(q){
     S.requests=q.docs.map(function(d){ var x=d.data()||{}; return {email:d.id,by:x.by||'',at:x.at||0}; }).sort(function(a,b){ return a.at-b.at; });
     if(S.key==='app'&&$('#acct')) fillAccount(); fillReq();
@@ -763,6 +764,7 @@ function loadAdmin(email){
   if(S.isOwner){ S.isAdmin=true; return; }
   if(!email||!S.db) return;
   S.db.doc('admins/'+String(email).toLowerCase()).get().then(function(x){ if(x.exists){ S.isAdmin=true; if(S.key==='app'&&$('#acct')) fillAccount(); } }).catch(function(){});
+  S.db.doc('owners/'+String(email).toLowerCase()).get().then(function(x){ if(x.exists){ S.isCo=true; S.isAdmin=true; loadRequests(); if(S.key==='app'&&$('#acct')) fillAccount(); updNav(); } }).catch(function(){});
 }
 function loadAdminList(){
   S.db.collection('admins').get().then(function(q){ S.adminList=q.docs.map(function(d){ return d.id; }).sort(); fillAccount(); }).catch(function(e){ console.error(e); S.adminList=[]; });
@@ -777,6 +779,27 @@ function loadDirectory(){
 function ensureDirectory(){
   var a=S.account, u=auth&&auth.currentUser; if(!a||!u||!u.email||S.isOwner||!S.uid) return;
   S.db.doc('directory/'+S.uid).set({username:a.username||'',display:a.display||'',email:u.email,at:Date.now()}).catch(function(e){ console.error(e); });
+}
+function loadOwnerList(){
+  S.db.collection('owners').get().then(function(q){ S.ownerList=q.docs.map(function(d){ return d.id; }).sort(); fillAccount(); }).catch(function(e){ console.error(e); S.ownerList=[]; });
+}
+function ownerBox(){
+  if(S.ownerList===undefined){ S.ownerList=null; loadOwnerList(); }
+  if(S.dirList===undefined){ S.dirList=null; loadDirectory(); }
+  var inp=h('input',{id:'co-email',type:'email',inputmode:'email',autocomplete:'off',placeholder:t('coPh')}), msg=h('p',{class:'err',role:'alert'}), armed=false, tm;
+  var add=h('button',{class:'btn btn-accent',type:'button',onclick:async function(){
+    msg.textContent=''; var e=inp.value.trim().toLowerCase();
+    if(!/^[^\s@\/]+@[^\s@\/]+\.[^\s@\/]+$/.test(e)){ msg.textContent=t('coBad'); return; }
+    if(!armed){ armed=true; add.textContent=t('coSure'); tm=setTimeout(function(){ armed=false; add.textContent=t('coAdd'); },4000); return; }
+    clearTimeout(tm); armed=false; add.textContent=t('coAdd');
+    try{ await S.db.doc('owners/'+e).set({at:Date.now()}); inp.value=''; loadOwnerList(); toast(t('saved')); }catch(x){ console.error(x); msg.textContent=t('errSave')+(x&&x.code?' ('+x.code+')':''); }
+  }},t('coAdd'));
+  var rows=(S.ownerList||[]).map(function(e){ return h('div',{class:'person'},h('div',{class:'pi'},h('div',{class:'pn'},e)),
+    h('button',{class:'btn btn-ghost',type:'button',onclick:async function(){ try{ await S.db.doc('owners/'+e).delete(); loadOwnerList(); }catch(x){ console.error(x); toast(t('errSave')+(x&&x.code?' ('+x.code+')':'')); } }},t('coDel'))); });
+  var picks=(S.dirList||[]).map(function(u){ return h('button',{type:'button',class:'pill',onclick:function(){ inp.value=u.email; toast(u.email); }},'@'+u.username); });
+  return h('div',{},h('h2',{class:'sect'},t('coTitle')),h('p',{class:'note'},t('coNote')),
+    h('div',{class:'list'},S.ownerList&&S.ownerList.length?rows:[h('p',{class:'empty'},t('coNone'))]),
+    h('div',{class:'field'},inp),picks.length?h('p',{class:'note'},t('coPick')):null,picks.length?h('div',{class:'pills',style:'margin-bottom:10px'},picks):null,msg,add);
 }
 function adminBox(){
   if(S.adminList===undefined){ S.adminList=null; loadAdminList(); }
@@ -955,7 +978,7 @@ function mailBox(){
     return h('div',{class:'mail'},h('b',{},t(s)),h('small',{},when(m.at)),h('p',{},t(b).replace('{email}',m.email||'')));
   });
 }
-function openMails(){ if(S.isOwner) loadRequests(); openSheet(t('mailsTitle'),h('div',{},S.isOwner?h('div',{id:'req-list'},reqBox()):null,h('p',{class:'note'},t('mailsNote')),h('div',{id:'mails-list'},mailBox()))); }
+function openMails(){ if(boss()) loadRequests(); openSheet(t('mailsTitle'),h('div',{},boss()?h('div',{id:'req-list'},reqBox()):null,h('p',{class:'note'},t('mailsNote')),h('div',{id:'mails-list'},mailBox()))); }
 function fillMails(){ var b=$('#mails-list'); if(b) b.replaceChildren.apply(b,mailBox()); }
 
 /* ---------- settings sheets ---------- */
@@ -1074,7 +1097,7 @@ function makeDb(){
 })();
 
 /* ---------- aviso de actualización ---------- */
-var APP_VERSION='2026-12-20-14';
+var APP_VERSION='2026-12-20-15';
 function checkUpdate(){
   if(document.querySelector('.upd')) return;
   fetch('index.html?v='+Date.now(),{cache:'no-store'}).then(function(r){ return r.ok?r.text():''; }).then(function(txt){

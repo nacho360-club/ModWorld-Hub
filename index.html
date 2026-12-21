@@ -54,6 +54,8 @@ button,input,select,textarea{font:inherit;color:inherit}
 .search{display:flex;align-items:center;gap:10px;margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:0 12px;color:var(--muted)}
 .search input{flex:1;min-width:0;background:none;border:0;outline:0;padding:13px 0;font-size:16px;color:var(--fg)}
 .search:focus-within{border-color:var(--accent)}
+.search.dock{position:fixed;left:max(12px,env(safe-area-inset-left,0px));right:max(12px,env(safe-area-inset-right,0px));bottom:calc(72px + env(safe-area-inset-bottom,0px));max-width:536px;margin:0 auto;z-index:29;background:var(--card);box-shadow:0 6px 20px rgba(0,0,0,.45)}
+.main:has(.search.dock){padding-bottom:150px}
 .frow{display:flex;align-items:center;gap:10px;margin-top:10px;min-width:0}
 .flabel{flex:0 0 88px;font-size:11px;font-weight:700;letter-spacing:.09em;color:var(--muted)}
 .pills{display:flex;gap:8px;overflow-x:auto;min-width:0;scrollbar-width:none;padding:2px 0}
@@ -648,7 +650,7 @@ function fillPage(){
 /* ---------- home ---------- */
 function buildHome(main){
   var inp=h('input',{id:'q',type:'search',autocomplete:'off',placeholder:t('search'),'aria-label':t('search'),value:S.q,oninput:function(e){ S.q=e.target.value; fillHome(); }});
-  main.append(h('label',{class:'search'},icon('search'),inp),h('div',{id:'filters'}),h('div',{class:'listhead',id:'listhead'}),h('div',{class:'list two',id:'list'}));
+  main.append(h('label',{class:'search dock'},icon('search'),inp),h('div',{id:'filters'}),h('div',{class:'listhead',id:'listhead'}),h('div',{class:'list two',id:'list'}));
 }
 function pillRow(label,items,cur,set){
   return h('div',{class:'frow'},h('span',{class:'flabel'},label),h('div',{class:'pills'},items.map(function(it){
@@ -1157,7 +1159,7 @@ function makeDb(){
 })();
 
 /* ---------- aviso de actualización ---------- */
-var APP_VERSION='2026-12-21-1';
+var APP_VERSION='2026-12-21-2';
 function checkUpdate(){
   if(document.querySelector('.upd')) return;
   fetch('index.html?v='+Date.now(),{cache:'no-store'}).then(function(r){ return r.ok?r.text():''; }).then(function(txt){

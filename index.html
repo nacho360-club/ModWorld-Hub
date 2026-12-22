@@ -325,8 +325,8 @@ es:{
  verOk:'Cuenta verificada', verTxt:'nacho_XD es la cuenta del dueño de ModWorld Hub. Es la única cuenta de la app.', verPeople:'Verificar gente', verNote:'Solo vos podés dar o quitar el tick azul.', verBtn:'Verificar', unverBtn:'Quitar tick', verYes:'Cuenta verificada por el dueño de ModWorld Hub.', verNo:'Cuenta sin verificar', verNoTxt:'El dueño de ModWorld Hub es el único que puede darte el tick azul.', errUser:'El usuario necesita de 3 a 20 letras, números o guion bajo.', errReserved:'Ese usuario está reservado.', errTaken:'Ese usuario ya está en uso. Elegí otro.', userHint:'Se ve como @tuusuario. Solo letras, números y guion bajo.',
  moreTitle:'Darme más', qty:'Cantidad', qtyHint:'Se suma a cada número que elijas.', apply:'Dármelo', moreDone:'Listo: se sumaron ', nothing:'Elegí una cantidad y al menos un número.',
  mailsTitle:'Mis correos', mailsNote:'Estos avisos se guardan solo dentro de la app. No llegan a tu correo real.', mailsEmpty:'Todavía no hay avisos.',
- mailSignupS:'Cuenta creada', mailSignupB:'Se creó la cuenta nacho_XD con el correo {email}.',
- mailLoginS:'Inicio de sesión', mailLoginB:'Se inició sesión en nacho_XD con el correo {email}.',
+ mailSignupS:'Cuenta creada', mailSignupB:'Se creó la cuenta {user} con el correo {email}.',
+ mailLoginS:'Inicio de sesión', mailLoginB:'Se inició sesión en la cuenta {user} con el correo {email}.',
  passTitle:'Cambiar contraseña', passCur:'Contraseña actual', passNew:'Contraseña nueva', passNew2:'Repetir contraseña nueva', passDone:'Contraseña cambiada.', errCur:'La contraseña actual no es correcta.',
  styleTitle:'Fondo y estilo', photoTitle:'Foto de perfil', bannerTitle:'Banner', pickNote:'O elegí una de las que ya vienen en la app.', upPhoto:'📷 Subir mi foto', upBanner:'🖼️ Subir mi banner', errImg:'No se pudo usar esa imagen. Probá con otra foto.', upHint:'La imagen se achica sola para que ocupe poco.', saved:'Guardado.',
  pubTitle:'Publicar mi creación', fName:'Nombre', fType:'Tipo', fEdition:'Edición', fCat:'Categoría', fDesc:'Descripción', fLink:'Enlace de descarga (opcional)', fLinkHint:'Tiene que empezar con https://', fThumb:'Imagen',
@@ -355,8 +355,8 @@ en:{
  verOk:'Verified account', verTxt:'nacho_XD is the owner account of ModWorld Hub. It is the only account in the app.', verPeople:'Verify people', verNote:'Only you can give or remove the blue tick.', verBtn:'Verify', unverBtn:'Remove tick', verYes:'Account verified by the owner of ModWorld Hub.', verNo:'Unverified account', verNoTxt:'Only the owner of ModWorld Hub can give you the blue tick.', errUser:'The username needs 3 to 20 letters, numbers or underscores.', errReserved:'That username is reserved.', errTaken:'That username is taken. Pick another.', userHint:'It shows as @yourname. Letters, numbers and underscore only.',
  moreTitle:'Give me more', qty:'Amount', qtyHint:'It is added to each number you pick.', apply:'Give it to me', moreDone:'Done: added ', nothing:'Enter an amount and pick at least one number.',
  mailsTitle:'My emails', mailsNote:'These notices are kept inside the app only. They are not sent to your real inbox.', mailsEmpty:'No notices yet.',
- mailSignupS:'Account created', mailSignupB:'The account nacho_XD was created with the email {email}.',
- mailLoginS:'New login', mailLoginB:'Someone logged in to nacho_XD with the email {email}.',
+ mailSignupS:'Account created', mailSignupB:'The account {user} was created with the email {email}.',
+ mailLoginS:'New login', mailLoginB:'Someone logged in to the account {user} with the email {email}.',
  passTitle:'Change password', passCur:'Current password', passNew:'New password', passNew2:'Repeat new password', passDone:'Password changed.', errCur:'The current password is not correct.',
  styleTitle:'Background and style', photoTitle:'Profile photo', bannerTitle:'Banner', pickNote:'Or pick one of the ones that come with the app.', upPhoto:'📷 Upload my photo', upBanner:'🖼️ Upload my banner', errImg:"Couldn't use that image. Try another photo.", upHint:'The image is shrunk automatically so it stays small.', saved:'Saved.',
  pubTitle:'Publish my creation', fName:'Name', fType:'Type', fEdition:'Edition', fCat:'Category', fDesc:'Description', fLink:'Download link (optional)', fLinkHint:'It must start with https://', fThumb:'Image',
@@ -475,7 +475,7 @@ function toggleLike(m){
   return enqueue('mods/'+m.id,async function(){ var ref=S.db.doc('mods/'+m.id); var s=await ref.get(); if(!s.exists) return; await ref.update({likes:Math.max(0,(Number(s.data().likes)||0)+(on?1:-1))}); });
 }
 function patchAccount(obj){ return enqueue('account',async function(){ await accRef().update(obj); if(S.account) Object.assign(S.account,obj); publishProfileSoon(); }); }
-function addMail(kind,em){ return mailCol().add({kind:kind,email:em||(S.account?S.account.email:''),at:Date.now()}).catch(function(e){console.error(e);}); }
+function addMail(kind,em){ return mailCol().add({kind:kind,email:em||(S.account?S.account.email:''),user:(S.account&&S.account.username)||'',at:Date.now()}).catch(function(e){console.error(e);}); }
 
 /* ---------- data ---------- */
 function screenKey(){
@@ -1194,7 +1194,7 @@ function openAdmin(){
         h('p',{class:'note'},x('Desde acá podés ocultar publicaciones y suspender cuentas. Nada se elimina: todo se puede revertir.','From here you can hide posts and suspend accounts. Nothing is deleted: everything can be undone.')));
     } else if(tab==='users'){
       if(susp==null){ kids.push(h('p',{class:'empty'},'…')); loadSusp(); }
-      else kids.push(h('div',{class:'list'},S.users.slice().sort(function(a,b){ return String(a.username).localeCompare(String(b.username)); }).map(function(u){
+      else kids.push(h('div',{class:'list'},S.users.slice().sort(function(a,b){ return ((susp[b.uid]?1:0)-(susp[a.uid]?1:0))||String(a.username).localeCompare(String(b.username)); }).map(function(u){
         var off=!!susp[u.uid], n=all().filter(function(m){ return m.authorId===u.uid; }).length;
         return h('div',{class:'person'},h('button',{class:'plink',type:'button',style:'flex:1',onclick:function(){ openProfile(u.username); }},h('div',{class:'pi'},h('div',{class:'pn'},'@'+u.username,off?h('span',{class:'tag',style:'margin-left:6px'},x('SUSPENDIDA','SUSPENDED')):null),h('div',{class:'ph'},n+' '+x('publicaciones','posts')))),
           h('button',{class:'btn '+(off?'btn-accent':'btn-ghost'),type:'button',onclick:async function(){ try{ if(off) await S.db.doc('suspended/'+u.uid).delete(); else await S.db.doc('suspended/'+u.uid).set({handle:u.username,at:Date.now(),by:me()}); susp[u.uid]=off?0:1; if(off) delete susp[u.uid]; paint(); }catch(e){ console.error(e); toast(errMsg(e)); } }},off?x('Reactivar','Reactivate'):x('Suspender','Suspend')));
@@ -1205,6 +1205,7 @@ function openAdmin(){
           h('button',{class:'btn '+(m.hidden?'btn-accent':'btn-ghost'),type:'button',onclick:async function(){ try{ await S.db.doc('mods/'+m.id).update({hidden:!m.hidden}); m.hidden=!m.hidden; reMods(); paint(); }catch(e){ console.error(e); toast(errMsg(e)); } }},m.hidden?x('Mostrar','Show'):x('Ocultar','Hide')));
       })));
     } else if(tab==='reps'){
+      if(susp==null) loadSusp();
       if(reports==null){ kids.push(h('p',{class:'empty'},'…')); loadReports(); }
       else kids.push(reports.length?h('div',{class:'list'},reports.map(function(r){
         var rs=REASONS.filter(function(z){ return z[0]===r.reason; })[0], done=r.status!=='open';
@@ -1215,7 +1216,7 @@ function openAdmin(){
           h('div',{class:'dact',style:'margin-top:8px'},
             mod?h('button',{class:'btn btn-ghost',type:'button',onclick:function(){ openMod(mod); }},x('Ver','View')):(r.targetHandle?h('button',{class:'btn btn-ghost',type:'button',onclick:function(){ openProfile(r.targetHandle); }},x('Ver perfil','Profile')):null),
             (mod&&!mod.hidden)?h('button',{class:'btn btn-ghost',type:'button',onclick:async function(){ try{ await S.db.doc('mods/'+mod.id).update({hidden:true}); mod.hidden=true; reMods(); toast(x('Publicación oculta','Post hidden')); paint(); }catch(e){ toast(errMsg(e)); } }},x('Ocultar','Hide')):null,
-            (u&&u.uid)?h('button',{class:'btn btn-ghost',type:'button',onclick:async function(){ try{ await S.db.doc('suspended/'+u.uid).set({handle:u.username,at:Date.now(),by:me()}); toast(x('Cuenta suspendida','Account suspended')); }catch(e){ toast(errMsg(e)); } }},x('Suspender','Suspend')):null,
+            (u&&u.uid)?h('button',{class:'btn '+((susp&&susp[u.uid])?'btn-accent':'btn-ghost'),type:'button',onclick:async function(){ try{ if(susp&&susp[u.uid]){ await S.db.doc('suspended/'+u.uid).delete(); delete susp[u.uid]; toast(x('Suspensión quitada','Suspension removed')); } else { await S.db.doc('suspended/'+u.uid).set({handle:u.username,at:Date.now(),by:me()}); susp=susp||{}; susp[u.uid]=1; toast(x('Cuenta suspendida','Account suspended')); } paint(); }catch(e){ toast(errMsg(e)); } }},(susp&&susp[u.uid])?x('Quitar suspensión','Remove suspension'):x('Suspender','Suspend')):null,
             done?null:h('button',{class:'btn btn-accent',type:'button',onclick:async function(){ try{ await S.db.doc('reports/'+r.id).update({status:'resolved',by:me(),resolvedAt:Date.now()}); r.status='resolved'; paint(); }catch(e){ toast(errMsg(e)); } }},x('Resolver','Resolve')))));
       })):h('p',{class:'empty'},x('No hay denuncias. Todo tranquilo 🙌','No reports. All quiet 🙌')));
     }
@@ -1523,7 +1524,7 @@ function mailBox(){
   if(!S.mails.length) return [h('p',{class:'empty'},t('mailsEmpty'))];
   return S.mails.map(function(m){
     var s=m.kind==='signup'?'mailSignupS':'mailLoginS', b=m.kind==='signup'?'mailSignupB':'mailLoginB';
-    return h('div',{class:'mail'},h('b',{},t(s)),h('small',{},when(m.at)),h('p',{},t(b).replace('{email}',m.email||'')));
+    return h('div',{class:'mail'},h('b',{},t(s)),h('small',{},when(m.at)),h('p',{},t(b).replace('{user}','@'+(m.user||(S.account&&S.account.username)||'')).replace('{email}',m.email||'')));
   });
 }
 function openMails(){ if(boss()) loadRequests(); openSheet(t('mailsTitle'),h('div',{},boss()?h('div',{id:'req-list'},reqBox()):null,h('p',{class:'note'},t('mailsNote')),h('div',{id:'mails-list'},mailBox()))); }
@@ -1645,7 +1646,7 @@ function makeDb(){
 })();
 
 /* ---------- aviso de actualización ---------- */
-var APP_VERSION='2026-12-22-1';
+var APP_VERSION='2026-12-22-2';
 function checkUpdate(){
   if(document.querySelector('.upd')) return;
   fetch('index.html?v='+Date.now(),{cache:'no-store'}).then(function(r){ return r.ok?r.text():''; }).then(function(txt){

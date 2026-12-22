@@ -472,7 +472,11 @@ function toggleLike(m){
   var on=!S.liked[m.id]; if(on) S.liked[m.id]=1; else delete S.liked[m.id];
   ls.set('mwh-likes',JSON.stringify(S.liked)); refresh();
   if(!S.canWrite) return;
-  return enqueue('mods/'+m.id,async function(){ var ref=S.db.doc('mods/'+m.id); var s=await ref.get(); if(!s.exists) return; await ref.update({likes:Math.max(0,(Number(s.data().likes)||0)+(on?1:-1))}); });
+  return enqueue('mods/'+m.id,async function(){ var ref=S.db.doc('mods/'+m.id); var s=await ref.get(); if(!s.exists) return; await ref.update({likes:Math.max(0,(Number(s.data().likes)||0)+(on?1:-1))}); if(on&&m.author){ likeNotif(m); } });
+}
+function likeNotif(m){
+  var to=String(m.author||'').toLowerCase(); if(!S.canWrite||!to||to===myLo()) return;
+  S.db.doc('notifs/'+to+'/items/like_'+S.uid+'_'+m.id).set({type:'like',from:me(),fromUid:S.uid,text:String(m.name||'').slice(0,120),at:Date.now(),read:false,modId:m.id}).catch(function(){});
 }
 function patchAccount(obj){ return enqueue('account',async function(){ await accRef().update(obj); if(S.account) Object.assign(S.account,obj); publishProfileSoon(); }); }
 function addMail(kind,em){ return mailCol().add({kind:kind,email:em||(S.account?S.account.email:''),user:(S.account&&S.account.username)||'',at:Date.now()}).catch(function(e){console.error(e);}); }
@@ -1110,7 +1114,7 @@ function rankView(){
   return [pills,rows.length?h('div',{class:'rklist'},rows):h('p',{class:'empty'},x('Todavía no hay datos para este ranking.','No data for this ranking yet.'))];
 }
 function notifRow(n){
-  var T={comment:['💬',x('comentó en tu publicación','commented on your post')],reply:['↩️',x('respondió tu comentario','replied to your comment')],follow:['👤',x('empezó a seguirte','started following you')],message:['✉️',x('te envió un mensaje','sent you a message')],newmod:['🆕',x('publicó algo nuevo','posted something new')],update:['🔄',x('Novedad','Update')]}[n.type]||['🔔',''];
+  var T={comment:['💬',x('comentó en tu publicación','commented on your post')],reply:['↩️',x('respondió tu comentario','replied to your comment')],like:['❤️',x('le dio Me gusta a tu publicación','liked your post')],follow:['👤',x('empezó a seguirte','started following you')],message:['✉️',x('te envió un mensaje','sent you a message')],newmod:['🆕',x('publicó algo nuevo','posted something new')],update:['🔄',x('Novedad','Update')]}[n.type]||['🔔',''];
   var mod=n.modId?S.mods.filter(function(m){ return m.id===n.modId; })[0]:null;
   return h('button',{type:'button',class:'nt ntb'+(n.read?'':' unread'),onclick:function(){
     if(!n.read) S.db.doc('notifs/'+myLo()+'/items/'+n.id).update({read:true}).catch(function(){});
@@ -1646,7 +1650,7 @@ function makeDb(){
 })();
 
 /* ---------- aviso de actualización ---------- */
-var APP_VERSION='2026-12-22-2';
+var APP_VERSION='2026-12-22-3';
 function checkUpdate(){
   if(document.querySelector('.upd')) return;
   fetch('index.html?v='+Date.now(),{cache:'no-store'}).then(function(r){ return r.ok?r.text():''; }).then(function(txt){

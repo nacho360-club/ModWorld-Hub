@@ -135,6 +135,45 @@ button,input,select,textarea{font:inherit;color:inherit}
 .pbtn{width:100%;text-align:left;background:var(--card);border:1px solid var(--line);color:var(--fg);cursor:pointer;margin-bottom:6px;font:inherit}
 .plink{display:flex;background:none;border:0;padding:0;color:inherit;font:inherit;text-align:left;cursor:pointer;min-width:0}
 .plink:has(.pi){flex:1}
+
+.starsr{color:#f5c542;letter-spacing:2px}
+.cstats{font-size:12px;color:var(--muted);margin:2px 0 4px}
+.dstats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.dst{display:flex;flex-direction:column;padding:8px 6px;background:var(--card);border:1px solid var(--line);border-radius:10px;text-align:center;min-width:0}
+.dst b{font-size:14px;overflow-wrap:anywhere}.dst span{font-size:11px;color:var(--muted)}
+.rate{display:flex;gap:4px}.star{background:none;border:0;font-size:32px;line-height:1;color:#f5c542;cursor:pointer;padding:2px}
+.star:not(.on){color:var(--muted)}
+.cmwrap{display:flex;flex-direction:column;gap:10px;margin-top:4px}
+.cmlist{display:flex;flex-direction:column;gap:12px}
+.cm{display:flex;gap:10px;align-items:flex-start}.cm.reply{margin-left:36px}
+.cmb{flex:1;min-width:0;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.cmh{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.cmt{font-size:11px;color:var(--muted);margin-left:auto}
+.cmtext{margin:4px 0;white-space:pre-wrap;overflow-wrap:anywhere}.cmact{display:flex;gap:14px;align-items:center}
+.cmact .linkbtn{width:auto;margin:0;font-size:12px}
+.cmform textarea,.cmform input,.field textarea{background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:inherit;resize:vertical}
+.cmform textarea:focus,.cmform input:focus{outline:2px solid var(--accent);outline-offset:0}
+.cmform{display:flex;gap:8px;align-items:flex-end}.cmform textarea,.cmform input{flex:1;min-width:0}
+.replying{font-size:12px;color:var(--accent)}
+.pf-head2{display:flex;gap:14px;align-items:flex-end;margin:-38px 0 0 12px;position:relative;z-index:2}
+.bio{margin:0;line-height:1.5;overflow-wrap:anywhere;white-space:pre-wrap}
+.stats4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.chatwrap{display:flex;flex-direction:column;height:calc(100% - 64px);min-height:0}
+.msgs{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding:6px 2px}
+.msg{display:flex;flex-direction:column;max-width:82%}.msg.me{align-self:flex-end;align-items:flex-end}.msg.they{align-self:flex-start}
+.bub{padding:8px 12px;border-radius:14px;background:var(--card);border:1px solid var(--line);white-space:pre-wrap;overflow-wrap:anywhere}
+.msg.me .bub{background:var(--btn);color:var(--btn-ink);border-color:transparent}
+.mt{font-size:10px;color:var(--muted);margin-top:2px}
+.chatform{padding-top:8px;border-top:1px solid var(--line)}
+.rklist{display:flex;flex-direction:column;gap:8px}
+.rk{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px;color:var(--fg);font:inherit;cursor:pointer}
+.rk.top1{border-color:#f5c542}.rkn{min-width:28px;text-align:center;font-weight:700;font-size:16px}
+.rkt{width:64px;height:36px;border-radius:6px;overflow:hidden;flex:none;display:block;background:var(--card2)}.rkt img,.rkt .art{width:100%;height:100%;object-fit:cover;display:block}
+.rki{flex:1;min-width:0;display:flex;flex-direction:column}.rki b,.rki small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rki small{color:var(--muted);font-size:11px}
+.rkv{font-weight:700;color:var(--accent);font-size:13px;white-space:nowrap}
+.ntb{width:100%;text-align:left;color:var(--fg);font:inherit;cursor:pointer}
+.ntb.unread{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
+.nt.done{opacity:.55}.dot{width:10px;height:10px;border-radius:50%;background:#ff5d73;flex:none}
+#themebtn{margin-right:8px}
 .frows{display:flex;flex-direction:column;gap:12px}
 .card.clickable{cursor:pointer}.card.clickable:focus-visible{outline:2px solid var(--accent)}
 button.authorbtn{background:none;border:0;padding:4px 0;font:inherit;font-size:12px;color:var(--muted);text-align:left;cursor:pointer;text-decoration:underline;text-decoration-color:transparent}
@@ -276,7 +315,7 @@ es:{
  dl:'DESCARGAR', plAnd:'🤖 Android', plIos:'🍎 iPhone', plWin:'🪟 Windows', iosT:'Instalarla en iPhone o iPad', iosS1:'1. Abrí esta página en Safari.', iosS2:'2. Tocá el botón Compartir (el cuadrado con una flecha hacia arriba).', iosS3:'3. Elegí Agregar a inicio.', iosS4:'4. Tocá Agregar. Ya queda como una app más.', iosN:'En iPhone no se puede bajar un archivo como en Android. Se instala desde Safari y funciona igual.', winT:'Instalarla en Windows', winBtn:'💻 Instalar en esta computadora', winS1:'1. Abrí esta página en Chrome o Edge.', winS2:'2. Tocá el ícono de instalar que aparece a la derecha de la barra de direcciones.', winS3:'3. Si no lo ves: menú ⋮ → Guardar y compartir → Instalar página como aplicación (en Edge: Aplicaciones → Instalar este sitio como aplicación).', winN:'Se instala como app, con su propio ícono y ventana. No es un archivo .exe.', andS:'Si el celu te avisa, permití instalar desde este navegador.', annBtn:'📣 Anuncio', annTitle:'Anuncio para todos', annFTitle:'Título', annFText:'Mensaje', annPub:'Publicar anuncio', annDel:'Quitar anuncio', annDone:'Anuncio publicado.', annGone:'Anuncio quitado.', annEmpty:'Escribí el mensaje.', annClose:'Cerrar', dirTitle:'Cuentas de la app', dirNote:'Tocá una cuenta para elegir su correo.', dirNone:'Todavía no hay cuentas. Aparecen cuando la persona abre la app actualizada.', dirIsAdm:'Admin', reqTitle:'Pedidos de administrador', reqBy:'propone a', reqOk:'Aprobar', reqNo:'Rechazar', reqNone:'No hay pedidos pendientes.', propTitle:'Proponer un administrador', propNote:'Tiene que aprobarlo el dueño. Le llega un aviso en Mis correos.', propSend:'Enviar al dueño', propSent:'Pedido enviado al dueño.', propDup:'Ese correo ya fue propuesto.', admTitle:'Administradores', admNote:'Pueden dar el tick azul y administrar mods. Tienen que crear su cuenta en la app ANTES de que los agregues.', admPh:'correo@ejemplo.com', admAdd:'Agregar', admDel:'Quitar', admBad:'Escribí un correo válido.', admNone:'Todavía no agregaste a nadie.', pubImgOr:'O subí tu propia imagen', pubImgUp:'📷 Subir mi imagen', pubImgOk:'Imagen elegida', pubFile:'📁 Elegir el archivo del celu', pubFileHint:'El mod o el mundo guardado en tu teléfono. Hasta 8 MB. Si pesa más, pegá el enlace de arriba.', pubFileBig:'El archivo pesa más de 8 MB. Usá el enlace de descarga.', pubUp:'Subiendo', fileRm:'Quitar', fileDl:'Bajando el archivo…', fileDlErr:'No se pudo bajar el archivo. Probá de nuevo.', updTxt:'🎉 Hay una actualización nueva', updBtn:'Actualizar', appTitle:'Descargar la app', apkBtn:'📱 Descargar APK para Android', apkNote:'Se baja el archivo ModWorld-Hub.apk. Abrilo y tocá Instalar. Si el celu te avisa, permití instalar desde este navegador.', instBtn:'⬇️ Instalar desde el navegador', instNote:'Otra forma: se instala como app sin bajar nada.', iosNote:'En iPhone: tocá Compartir y después Agregar a inicio.', topTitle:'Descargas populares', search:'Buscar mods y mundos',
  type:'TIPO', edition:'EDICIÓN', cats:'CATEGORÍAS', all:'Todos', mod:'Mod', world:'Mundo', mods:'Mods', worlds:'Mundos',
  publish:'+ Publicar mi creación', creations:'Creaciones', none:'No hay resultados. Probá con otro filtro o con otra palabra.',
- example:'EJEMPLO', home:'Inicio', me:'Mi cuenta', explore:'Descubrir', seeProfile:'Ver perfil', schPeople:'Personas', schNoPeople:'No encontré personas con ese nombre. Solo aparecen quienes ya publicaron algo.', schClear:'Limpiar', schShow:'Ver resultados', searchNav:'Buscar', mcNav:'Minecraft', mcTitle:'Versiones de Minecraft', mcNote:'Todas las versiones principales de Minecraft Java, de la más nueva a la más vieja. Desde 2026 el juego usa números por año (26.1, 26.2…). Los drops salen el mismo día en Java y Bedrock, y Bedrock usa la misma numeración desde la 26.0.', mcLatest:'Última', mcMore:'Ver historial oficial de Mojang', mdDel:'Eliminar', mdAsk:'¿Eliminar esta creación? No se puede deshacer.', mdNo:'Cancelar', mdDone:'Eliminado.', by:'Por', descTitle:'Descripción', noDesc:'Esta creación todavía no tiene descripción.', pfMods:'Creaciones', pfCreations:'Sus creaciones', pfNone:'Todavía no publicó nada.', coTitle:'👑 Dar Owner', coNote:'Un Owner puede casi todo lo que podés vos: sumar y quitar administradores, aprobar pedidos, dar el tick azul y publicar anuncios. No puede dar Owner a otros ni quitarte a vos. Dáselo solo a alguien de mucha confianza y que ya tenga cuenta.', coPh:'correo de la persona', coAdd:'Dar Owner', coDel:'Quitar', coSure:'¿Seguro? Tocá otra vez', coBad:'Escribí un correo válido.', coNone:'Todavía no diste Owner a nadie.', coPick:'O tocá una cuenta para elegirla:', favs:'Favoritos', notifs:'Avisos', exTop:'🔥 Más descargados', exLikes:'❤️ Más queridos', exNew:'🆕 Nuevos', exWorlds:'🌍 Mundos populares', favLikes:'Me gusta', favDls:'Mis descargas', favNone:'Todavía no hay nada acá. Dale ❤️ a una creación y aparece en esta lista.', dlNone:'Todavía no descargaste nada. Lo que descargues aparece acá.', ntNone:'No hay avisos nuevos.', ntNew:'Nueva creación de', ntReq:'Pedidos de administrador esperando tu respuesta', ntOpen:'Abrir', ntAnn:'Anuncio', close:'Cerrar', dlAria:'Descargar', likeAria:'Me gusta',
+ example:'EJEMPLO', home:'Inicio', me:'Mi cuenta', explore:'Descubrir', mBio:'📝 Mi biografía', seeProfile:'Ver perfil', schPeople:'Personas', schNoPeople:'No encontré personas con ese nombre. Solo aparecen quienes ya publicaron algo.', schClear:'Limpiar', schShow:'Ver resultados', searchNav:'Buscar', mcNav:'Minecraft', mcTitle:'Versiones de Minecraft', mcNote:'Todas las versiones principales de Minecraft Java, de la más nueva a la más vieja. Desde 2026 el juego usa números por año (26.1, 26.2…). Los drops salen el mismo día en Java y Bedrock, y Bedrock usa la misma numeración desde la 26.0.', mcLatest:'Última', mcMore:'Ver historial oficial de Mojang', mdDel:'Eliminar', mdAsk:'¿Eliminar esta creación? No se puede deshacer.', mdNo:'Cancelar', mdDone:'Eliminado.', by:'Por', descTitle:'Descripción', noDesc:'Esta creación todavía no tiene descripción.', pfMods:'Creaciones', pfCreations:'Sus creaciones', pfNone:'Todavía no publicó nada.', coTitle:'👑 Dar Owner', coNote:'Un Owner puede casi todo lo que podés vos: sumar y quitar administradores, aprobar pedidos, dar el tick azul y publicar anuncios. No puede dar Owner a otros ni quitarte a vos. Dáselo solo a alguien de mucha confianza y que ya tenga cuenta.', coPh:'correo de la persona', coAdd:'Dar Owner', coDel:'Quitar', coSure:'¿Seguro? Tocá otra vez', coBad:'Escribí un correo válido.', coNone:'Todavía no diste Owner a nadie.', coPick:'O tocá una cuenta para elegirla:', favs:'Favoritos', notifs:'Avisos', exTop:'🔥 Más descargados', exLikes:'❤️ Más queridos', exNew:'🆕 Nuevos', exWorlds:'🌍 Mundos populares', favLikes:'Me gusta', favDls:'Mis descargas', favNone:'Todavía no hay nada acá. Dale ❤️ a una creación y aparece en esta lista.', dlNone:'Todavía no descargaste nada. Lo que descargues aparece acá.', ntNone:'No hay avisos nuevos.', ntNew:'Nueva creación de', ntReq:'Pedidos de administrador esperando tu respuesta', ntOpen:'Abrir', ntAnn:'Anuncio', close:'Cerrar', dlAria:'Descargar', likeAria:'Me gusta',
  noFile:'Descarga registrada. El creador todavía no puso el archivo.',
  mSettings:'Ajustes', mPass:'🔑 Cambiar contraseña', mStyle:'🎨 Cambiar fondo / Estilo', mPhoto:'📸 Cambiar foto de perfil', mBanner:'🖼️ Cambiar banner',
  cDown:'Descargas', cLikes:'Me gusta', cFol:'Seguidores', cFing:'Siguiendo',
@@ -306,7 +345,7 @@ en:{
  dl:'DOWNLOAD', plAnd:'🤖 Android', plIos:'🍎 iPhone', plWin:'🪟 Windows', iosT:'Install on iPhone or iPad', iosS1:'1. Open this page in Safari.', iosS2:'2. Tap the Share button (the square with an arrow pointing up).', iosS3:'3. Choose Add to Home Screen.', iosS4:'4. Tap Add. It becomes a regular app.', iosN:'On iPhone you cannot download a file like on Android. It installs from Safari and works the same.', winT:'Install on Windows', winBtn:'💻 Install on this computer', winS1:'1. Open this page in Chrome or Edge.', winS2:'2. Tap the install icon on the right side of the address bar.', winS3:'3. If you do not see it: menu ⋮ → Save and share → Install page as app (in Edge: Apps → Install this site as an app).', winN:'It installs as an app with its own icon and window. It is not an .exe file.', andS:'If your phone warns you, allow installing from this browser.', annBtn:'📣 Announcement', annTitle:'Announcement for everyone', annFTitle:'Title', annFText:'Message', annPub:'Publish announcement', annDel:'Remove announcement', annDone:'Announcement published.', annGone:'Announcement removed.', annEmpty:'Write the message.', annClose:'Close', dirTitle:'Accounts in the app', dirNote:'Tap an account to pick its email.', dirNone:'No accounts yet. They show up when the person opens the updated app.', dirIsAdm:'Admin', reqTitle:'Admin requests', reqBy:'suggests', reqOk:'Approve', reqNo:'Reject', reqNone:'No pending requests.', propTitle:'Suggest an admin', propNote:'The owner has to approve it. They get a notice in My emails.', propSend:'Send to the owner', propSent:'Request sent to the owner.', propDup:'That email was already suggested.', admTitle:'Admins', admNote:'They can give the blue tick and manage mods. They must create their account in the app BEFORE you add them.', admPh:'email@example.com', admAdd:'Add', admDel:'Remove', admBad:'Enter a valid email.', admNone:'You have not added anyone yet.', pubImgOr:'Or upload your own image', pubImgUp:'📷 Upload my image', pubImgOk:'Image chosen', pubFile:'📁 Choose the file from your phone', pubFileHint:'The mod or world saved on your phone. Up to 8 MB. If it is bigger, paste the link above.', pubFileBig:'The file is over 8 MB. Use the download link.', pubUp:'Uploading', fileRm:'Remove', fileDl:'Downloading the file…', fileDlErr:'Could not download the file. Try again.', updTxt:'🎉 There is a new update', updBtn:'Update', appTitle:'Download the app', apkBtn:'📱 Download Android APK', apkNote:'This saves the file ModWorld-Hub.apk. Open it and tap Install. If your phone warns you, allow installing from this browser.', instBtn:'⬇️ Install from the browser', instNote:'Another way: installs as an app with no download.', iosNote:'On iPhone: tap Share, then Add to Home Screen.', topTitle:'Top downloads', search:'Search mods and worlds',
  type:'TYPE', edition:'EDITION', cats:'CATEGORIES', all:'All', mod:'Mod', world:'World', mods:'Mods', worlds:'Worlds',
  publish:'+ Publish my creation', creations:'Creations', none:'No results. Try another filter or another word.',
- example:'EXAMPLE', home:'Home', me:'My account', explore:'Discover', seeProfile:'View profile', schPeople:'People', schNoPeople:'No people found with that name. Only people who have published something show up.', schClear:'Clear', schShow:'Show results', searchNav:'Search', mcNav:'Minecraft', mcTitle:'Minecraft versions', mcNote:'Every major Minecraft Java version, newest to oldest. Since 2026 the game uses year-based numbers (26.1, 26.2…). Drops ship the same day on Java and Bedrock, and Bedrock uses the same numbering since 26.0.', mcLatest:'Latest', mcMore:'See official Mojang update history', mdDel:'Delete', mdAsk:'Delete this creation? This cannot be undone.', mdNo:'Cancel', mdDone:'Deleted.', by:'By', descTitle:'Description', noDesc:'This creation has no description yet.', pfMods:'Creations', pfCreations:'Their creations', pfNone:'Nothing published yet.', coTitle:'👑 Give Owner', coNote:'An Owner can do almost everything you can: add and remove admins, approve requests, give the blue tick and post announcements. They cannot give Owner to others or remove you. Only give it to someone you fully trust who already has an account.', coPh:'person email', coAdd:'Give Owner', coDel:'Remove', coSure:'Sure? Tap again', coBad:'Enter a valid email.', coNone:'You have not given Owner to anyone yet.', coPick:'Or tap an account to pick it:', favs:'Favorites', notifs:'Alerts', exTop:'🔥 Most downloaded', exLikes:'❤️ Most liked', exNew:'🆕 New', exWorlds:'🌍 Popular worlds', favLikes:'Liked', favDls:'My downloads', favNone:'Nothing here yet. Tap ❤️ on a creation and it shows up here.', dlNone:'You have not downloaded anything yet. Your downloads show up here.', ntNone:'No new alerts.', ntNew:'New creation by', ntReq:'Admin requests waiting for your answer', ntOpen:'Open', ntAnn:'Announcement', close:'Close', dlAria:'Download', likeAria:'Like',
+ example:'EXAMPLE', home:'Home', me:'My account', explore:'Discover', mBio:'📝 My bio', seeProfile:'View profile', schPeople:'People', schNoPeople:'No people found with that name. Only people who have published something show up.', schClear:'Clear', schShow:'Show results', searchNav:'Search', mcNav:'Minecraft', mcTitle:'Minecraft versions', mcNote:'Every major Minecraft Java version, newest to oldest. Since 2026 the game uses year-based numbers (26.1, 26.2…). Drops ship the same day on Java and Bedrock, and Bedrock uses the same numbering since 26.0.', mcLatest:'Latest', mcMore:'See official Mojang update history', mdDel:'Delete', mdAsk:'Delete this creation? This cannot be undone.', mdNo:'Cancel', mdDone:'Deleted.', by:'By', descTitle:'Description', noDesc:'This creation has no description yet.', pfMods:'Creations', pfCreations:'Their creations', pfNone:'Nothing published yet.', coTitle:'👑 Give Owner', coNote:'An Owner can do almost everything you can: add and remove admins, approve requests, give the blue tick and post announcements. They cannot give Owner to others or remove you. Only give it to someone you fully trust who already has an account.', coPh:'person email', coAdd:'Give Owner', coDel:'Remove', coSure:'Sure? Tap again', coBad:'Enter a valid email.', coNone:'You have not given Owner to anyone yet.', coPick:'Or tap an account to pick it:', favs:'Favorites', notifs:'Alerts', exTop:'🔥 Most downloaded', exLikes:'❤️ Most liked', exNew:'🆕 New', exWorlds:'🌍 Popular worlds', favLikes:'Liked', favDls:'My downloads', favNone:'Nothing here yet. Tap ❤️ on a creation and it shows up here.', dlNone:'You have not downloaded anything yet. Your downloads show up here.', ntNone:'No new alerts.', ntNew:'New creation by', ntReq:'Admin requests waiting for your answer', ntOpen:'Open', ntAnn:'Announcement', close:'Close', dlAria:'Download', likeAria:'Like',
  noFile:"Download counted. The creator hasn't added the file yet.",
  mSettings:'Settings', mPass:'🔑 Change password', mStyle:'🎨 Change background / Style', mPhoto:'📸 Change profile photo', mBanner:'🖼️ Change banner',
  cDown:'Downloads', cLikes:'Likes', cFol:'Followers', cFing:'Following',
@@ -412,7 +451,7 @@ function roleBadges(handle,size){ var k=String(handle||'').toLowerCase(), o=[]; 
 
 /* ---------- state ---------- */
 var S={ lang:null, db:null, dbDone:false, dbError:null, slow:false, account:null, accountLoaded:false, session:false, isOwner:false, canWrite:false, liked:{}, notifPrev:[], favTab:'likes', uid:null, verified:{}, users:[], wantAuth:false, authMode:'login',
-  mods:[], people:[], mails:[], view:'home', tab:'mod', q:'', fType:'all', fEd:'all', fCat:'all', key:'' };
+  mods:[], people:[], mails:[], view:'home', tab:'mod', q:'', fType:'all', fEd:'all', fCat:'all', fVer:'all', viewed:{}, key:'' };
 function L(){ return S.lang==='en'?'en':'es'; }
 function t(k){ var d=I[L()]; return d[k]!=null?d[k]:(I.es[k]!=null?I.es[k]:k); }
 function fmt(n){
@@ -435,7 +474,7 @@ function toggleLike(m){
   if(!S.canWrite) return;
   return enqueue('mods/'+m.id,async function(){ var ref=S.db.doc('mods/'+m.id); var s=await ref.get(); if(!s.exists) return; await ref.update({likes:Math.max(0,(Number(s.data().likes)||0)+(on?1:-1))}); });
 }
-function patchAccount(obj){ return enqueue('account',async function(){ await accRef().update(obj); }); }
+function patchAccount(obj){ return enqueue('account',async function(){ await accRef().update(obj); if(S.account) Object.assign(S.account,obj); publishProfileSoon(); }); }
 function addMail(kind,em){ return mailCol().add({kind:kind,email:em||(S.account?S.account.email:''),at:Date.now()}).catch(function(e){console.error(e);}); }
 
 /* ---------- data ---------- */
@@ -447,8 +486,8 @@ function screenKey(){
   if(!writer()) return S.wantAuth?S.authMode:'public';
   return S.account?'app':'profile';
 }
-function applyStyle(){ var k=(S.account&&S.account.style)||'noche'; document.documentElement.setAttribute('data-style',k); }
-function onData(){ if(screenKey()!==S.key) renderShell(); else refresh(); }
+function applyStyle(){ var k=(S.account&&S.account.style)||'noche', pref=ls.get('mwh-theme'); if(pref==='light') k='claro'; else if(pref==='dark'&&k==='claro') k='noche'; document.documentElement.setAttribute('data-style',k); var mt=document.querySelector('meta[name=theme-color]'); if(mt) mt.setAttribute('content',k==='claro'?'#f2f6f1':'#0d1411'); var b=document.getElementById('themebtn'); if(b) b.textContent=themeIcon(); }
+function onData(){ if(screenKey()!==S.key) renderShell(); else refresh(); if(S.detailPaint) S.detailPaint(); }
 function subscribe(){
   var db=S.db;
   var onErr=function(e){ S.dbError=(e&&e.code)||'unavailable'; if(S.key==='loading') renderShell(); };
@@ -461,9 +500,9 @@ function subscribe(){
     S.account=s.exists?s.data():null; S.accountLoaded=true; S.slow=false;
     if(s.exists&&!S.isOwner&&!S.dirDone){ S.dirDone=true; ensureDirectory(); }
     if(!S.lang&&S.account&&S.account.lang) S.lang=S.account.lang;
-    applyStyle(); onData();
+    applyStyle(); if(s.exists) startSocial(); onData();
   },onErr);
-  db.collection('mods').onSnapshot(function(sn){ S.mods=sn.docs.map(function(d){return Object.assign({id:d.id},d.data());}); onData(); },onErr);
+  db.collection('mods').onSnapshot(function(sn){ S.allMods=sn.docs.map(function(d){return Object.assign({id:d.id},d.data());}); reMods(); onData(); },onErr);
   db.collection('verified').onSnapshot(function(sn){ S.verified={}; sn.docs.forEach(function(d){ S.verified[d.id]=1; }); onData(); },onErr);
   db.collection('usernames').onSnapshot(function(sn){ S.users=sn.docs.map(function(d){return Object.assign({id:d.id},d.data());}); onData(); },onErr);
   db.collection('people').onSnapshot(function(sn){ S.people=sn.docs.map(function(d){return Object.assign({id:d.id},d.data());}); onData(); },onErr);
@@ -472,20 +511,33 @@ function subscribe(){
 function totals(){
   var mine=S.mods.filter(function(m){return m.author===me();}), b=(S.account&&S.account.bonus)||{};
   var sum=function(k){ return mine.reduce(function(a,m){return a+(Number(m[k])||0);},0); };
-  return { downloads:sum('downloads')+(Number(b.downloads)||0), likes:sum('likes')+(Number(b.likes)||0), followers:Number(b.followers)||0, following:((S.account&&S.account.following)||[]).length };
+  return { downloads:sum('downloads')+(Number(b.downloads)||0), likes:sum('likes')+(Number(b.likes)||0), followers:(Number(b.followers)||0)+(S.myFollowers||0), following:((S.account&&S.account.following)||[]).length };
 }
 
 /* ---------- sheets ---------- */
+/* Pantallas completas: el botón Atrás del celular cierra la de arriba (una sola entrada de historial para todas) */
+var fullStack=[], fromPop=false;
+function pushFullState(){ try{ history.pushState({mwhFull:1},''); }catch(e){} }
+function fullOpen(closeFn){ if(!fullStack.length) pushFullState(); fullStack.push(closeFn); }
+function fullClosed(closeFn){
+  var i=fullStack.indexOf(closeFn); if(i>-1) fullStack.splice(i,1);
+  if(!fullStack.length&&!fromPop&&history.state&&history.state.mwhFull){ window.__mwhIgnorePop=(window.__mwhIgnorePop||0)+1; try{ history.back(); }catch(e){ window.__mwhIgnorePop--; } }
+}
+window.addEventListener('popstate',function(){
+  if(window.__mwhIgnorePop>0){ window.__mwhIgnorePop--; return; }
+  var top=fullStack[fullStack.length-1]; if(!top) return;
+  fromPop=true; try{ top(); }finally{ fromPop=false; }
+  if(fullStack.length) pushFullState();
+});
 function openSheet(title,content,opt){
-  var ov,onKey,full=!!(opt&&opt.full),pushed=false,closed=false;
-  function onPop(){ if(!closed){ pushed=false; close(); } }
-  function close(){ if(closed) return; closed=true; ov.remove(); document.removeEventListener('keydown',onKey); if(full){ window.removeEventListener('popstate',onPop); if(pushed){ pushed=false; try{ history.back(); }catch(e){} } } }
+  var ov,onKey,full=!!(opt&&opt.full),closed=false;
+  function close(){ if(closed) return; closed=true; if(opt&&opt.onClose){ try{ opt.onClose(); }catch(e){ console.error(e); } } ov.remove(); document.removeEventListener('keydown',onKey); if(full) fullClosed(close); }
   ov=h('div',{class:'overlay'+(full?' full':''),onclick:function(e){ if(!full&&e.target===ov) close(); }});
   onKey=function(e){ if(e.key==='Escape') close(); };
   var panel=h('div',{class:'sheet'+(full?' full':''),role:'dialog','aria-modal':'true','aria-label':title},
     h('div',{class:'shead'},h('h2',{},title),h('button',{class:'icon-btn',type:'button','aria-label':t('close'),onclick:close},icon('x'))),content);
   ov.append(panel); document.body.append(ov); document.addEventListener('keydown',onKey);
-  if(full){ try{ history.pushState({mwhFull:1},''); pushed=true; window.addEventListener('popstate',onPop); }catch(e){} }
+  if(full) fullOpen(close);
   var first=panel.querySelector('input,textarea,select'); if(first&&window.matchMedia&&matchMedia('(pointer:fine)').matches) first.focus();
   return {close:close,el:panel};
 }
@@ -599,20 +651,20 @@ function authScreen(mode){
 
 function topbar(){
   var gear=h('button',{class:'icon-btn',type:'button',id:'gear','aria-label':t('mSettings'),'aria-haspopup':'menu','aria-expanded':'false',onclick:toggleMenu},'⚙️');
-  return h('header',{class:'top'},(isInstalledApp()?null:h('button',{class:'btn btn-green',type:'button',onclick:openTop},'⬇️ '+t('dl'))),h('div',{class:'brand'},t('appName')),S.key==='app'?h('div',{class:'gearwrap',id:'gearwrap'},gear):null,S.key==='public'?h('button',{class:'btn btn-accent',type:'button',onclick:function(){ S.wantAuth=true; S.authMode='login'; renderShell(); }},t('enter')):null);
+  return h('header',{class:'top'},(isInstalledApp()?null:h('button',{class:'btn btn-green',type:'button',onclick:openTop},'⬇️ '+t('dl'))),h('div',{class:'brand'},t('appName')),h('button',{class:'icon-btn',type:'button',id:'themebtn','aria-label':x('Cambiar entre tema claro y oscuro','Switch light/dark theme'),onclick:toggleTheme},themeIcon()),S.key==='app'?h('div',{class:'gearwrap',id:'gearwrap'},gear):null,S.key==='public'?h('button',{class:'btn btn-accent',type:'button',onclick:function(){ S.wantAuth=true; S.authMode='login'; renderShell(); }},t('enter')):null);
 }
 function closeMenu(){ var m=$('#gearwrap .menu'); if(m) m.remove(); var g=$('#gear'); if(g) g.setAttribute('aria-expanded','false'); document.removeEventListener('click',outside); }
 function outside(e){ var w=$('#gearwrap'); if(w&&!w.contains(e.target)) closeMenu(); }
 function toggleMenu(){
   if($('#gearwrap .menu')) return closeMenu();
-  var items=[['mPass',openPass],['mStyle',openStyle],['mPhoto',openPhoto],['mBanner',openBanner]];
+  var items=[['mPass',openPass],['mStyle',openStyle],['mPhoto',openPhoto],['mBanner',openBanner],['mBio',openBio]];
   $('#gearwrap').append(h('div',{class:'menu',role:'menu'},items.map(function(it){ return h('button',{class:'menu-item',type:'button',role:'menuitem',onclick:function(){ closeMenu(); it[1](); }},t(it[0])); })));
   $('#gear').setAttribute('aria-expanded','true'); setTimeout(function(){ document.addEventListener('click',outside); },0);
 }
 function seenTs(){ try{ return Number(localStorage.getItem('mwh-seen'))||0; }catch(e){ return 0; } }
 function newMods(){ var t0=seenTs(); return S.mods.filter(function(m){ return !m.example&&m.author!==me()&&(m.createdAt||0)>t0; }).sort(function(a,b){ return (b.createdAt||0)-(a.createdAt||0); }); }
 function annNew(){ var a=S.ann; if(!a||!a.text) return false; try{ return localStorage.getItem('mwh-annn')!==String(a.id); }catch(e){ return true; } }
-function notifCount(){ return newMods().length+(annNew()?1:0)+((boss()&&S.requests)?S.requests.length:0); }
+function notifCount(){ return newMods().length+(annNew()?1:0)+((boss()&&S.requests)?S.requests.length:0)+unreadNotifs(); }
 function navAvatar(){ return (S.account)?myAvatar(S.account,22):icon('user',{size:22}); }
 function updNav(){
   var b=$('#nav-av'); if(b) b.replaceChildren(navAvatar());
@@ -679,10 +731,11 @@ function openSearch(){
     })):(S.q.trim()?[h('p',{class:'note'},t('schNoPeople'))]:[]));
   }
   function paint(){
-    box.replaceChildren(
+    box.replaceChildren.apply(box,[
       pillRow(t('type'),[['all',t('all')],['mod',t('mods')],['world',t('worlds')]],S.fType,function(v){S.fType=v;}),
       pillRow(t('edition'),[['all',t('all')],['java','Java'],['bedrock','Bedrock']],S.fEd,function(v){S.fEd=v;}),
-      pillRow(t('cats'),[['all',t('all')]].concat(CAT_KEYS.map(function(k){return [k,CATS[k][L()]];})),S.fCat,function(v){S.fCat=v;}));
+      pillRow(t('cats'),[['all',t('all')]].concat(CAT_KEYS.map(function(k){return [k,CATS[k][L()]];})),S.fCat,function(v){S.fCat=v;}),
+      knownVersions().length?pillRow(x('Versión','Version'),[['all',t('all')]].concat(knownVersions().map(function(v){ return [v,v]; })),S.fVer,function(v){S.fVer=v;}):null].filter(Boolean));
     var n=document.querySelectorAll('#list .card').length; cnt.textContent=t('schShow')+' ('+n+')'; paintPpl();
   }
   S.fbox=paint;
@@ -690,31 +743,6 @@ function openSearch(){
     h('div',{class:'dact'},h('button',{class:'btn btn-accent',type:'button',onclick:function(){ S.fbox=null; sh.close(); window.scrollTo(0,0); }},cnt),h('button',{class:'btn btn-ghost',type:'button',onclick:function(){ clearFilters(); inp.value=''; }},t('schClear')))));
   paint(); setTimeout(function(){ inp.focus(); },80);
 }
-function fillPage(){
-  var root=$('#pg'); if(!root) return; var v=S.view, kids=[];
-  if(v==='explore'){
-    var all=S.mods.slice();
-    kids=[secList(t('exTop'),all.slice().sort(byNum('downloads'))),secList(t('exLikes'),all.slice().sort(byNum('likes'))),
-      secList(t('exNew'),all.slice().sort(function(a,b){ return (b.createdAt||0)-(a.createdAt||0); })),
-      secList(t('exWorlds'),all.filter(function(m){return m.type==='world';}).sort(byNum('downloads')))];
-    if(!all.length) kids=[h('p',{class:'empty'},t('none'))];
-  } else if(v==='favs'){
-    var tab=S.favTab||'likes', dm=dlMap();
-    var pills=h('div',{class:'pills',style:'margin-bottom:14px'},[['likes',t('favLikes')],['dls',t('favDls')]].map(function(it){
-      return h('button',{type:'button',class:'pill'+(tab===it[0]?' on':''),'aria-pressed':tab===it[0]?'true':'false',onclick:function(){ S.favTab=it[0]; fillPage(); }},it[1]); }));
-    var list=tab==='likes'?S.mods.filter(function(m){return S.liked[m.id];}):S.mods.filter(function(m){return dm[m.id];}).sort(function(a,b){return dm[b.id]-dm[a.id];});
-    kids=[pills,list.length?h('div',{class:'list two'},list.map(modCard)):h('p',{class:'empty'},t(tab==='likes'?'favNone':'dlNone'))];
-  } else if(v==='minecraft'){ kids=mcView();
-  } else if(v==='notifs'){
-    var items=[];
-    if(S.ann&&S.ann.text) items.push(h('div',{class:'nt'},h('span',{'aria-hidden':'true'},'📣'),h('div',{class:'at'},h('b',{},S.ann.title||t('ntAnn')),h('p',{},S.ann.text))));
-    if(boss()&&S.requests&&S.requests.length) items.push(h('div',{class:'nt'},h('span',{'aria-hidden':'true'},'🔔'),h('div',{class:'at'},h('b',{},t('ntReq')+' · '+S.requests.length),h('button',{class:'btn btn-ghost',type:'button',style:'margin-top:8px',onclick:function(){ showView('account'); }},t('ntOpen')))));
-    S.notifPrev.forEach(function(m){ items.push(h('div',{class:'nt'},h('span',{'aria-hidden':'true'},'🆕'),h('div',{class:'at'},h('b',{},m.name||'—'),h('p',{},t('ntNew')+' ',h('button',{class:'authorbtn',type:'button',onclick:function(){ openProfile(m.author); }},'@'+(m.author||'')))),h('button',{class:'btn btn-ghost',type:'button',onclick:function(){ S.q=m.name||''; showView('home'); }},t('ntOpen')))); });
-    kids=items.length?items:[h('p',{class:'empty'},t('ntNone'))];
-  }
-  root.replaceChildren.apply(root,kids.filter(Boolean));
-}
-
 /* ---------- home ---------- */
 function buildHome(main){
   main.append(h('div',{id:'activef'}),h('div',{class:'listhead',id:'listhead'}),h('div',{class:'list two',id:'list'}));
@@ -724,8 +752,10 @@ function pillRow(label,items,cur,set){
     return h('button',{type:'button',class:'pill'+(cur===it[0]?' on':''),'aria-pressed':cur===it[0]?'true':'false',onclick:function(){ set(it[0]); fillHome(); }},it[1]);
   })));
 }
-function filtersActive(){ return !!(S.q.trim()||S.fType!=='all'||S.fEd!=='all'||S.fCat!=='all'); }
-function clearFilters(){ S.q=''; S.fType='all'; S.fEd='all'; S.fCat='all'; fillHome(); }
+function filtersActive(){ return !!(S.q.trim()||S.fType!=='all'||S.fEd!=='all'||S.fCat!=='all'||S.fVer!=='all'); }
+function clearFilters(){ S.q=''; S.fType='all'; S.fEd='all'; S.fCat='all'; S.fVer='all'; fillHome(); }
+function verCmp(a,b){ var A=String(a).split('.').map(Number),B=String(b).split('.').map(Number); for(var i=0;i<4;i++){ var d=(B[i]||0)-(A[i]||0); if(d) return d; } return 0; }
+function knownVersions(){ var o={}; (S.mods||[]).forEach(function(m){ if(m.mcVersion) o[m.mcVersion]=1; }); return Object.keys(o).sort(verCmp); }
 function fillHome(){
   if(!$('#list')) return;
   var af=$('#activef');
@@ -734,13 +764,14 @@ function fillHome(){
     if(S.fType!=='all') parts.push(S.fType==='mod'?t('mods'):t('worlds'));
     if(S.fEd!=='all') parts.push(S.fEd==='java'?'Java':'Bedrock');
     if(S.fCat!=='all'&&CATS[S.fCat]) parts.push(CATS[S.fCat][L()]);
+    if(S.fVer!=='all') parts.push('MC '+S.fVer);
     af.replaceChildren.apply(af,parts.length?[h('div',{class:'activebar'},h('button',{class:'activetxt',type:'button',onclick:openSearch},icon('search',{size:16}),' '+parts.join(' · ')),h('button',{class:'linkbtn',type:'button',onclick:clearFilters},t('schClear')))]:[]);
   }
   if(S.fbox) S.fbox();
   var q=S.q.trim().toLowerCase();
   var list=S.mods.filter(function(m){
-    return (S.fType==='all'||m.type===S.fType)&&(S.fEd==='all'||m.edition===S.fEd)&&(S.fCat==='all'||m.category===S.fCat)&&
-      (!q||((m.name||'')+' '+(m.desc||'')+' '+(m.author||'')).toLowerCase().indexOf(q)>-1);
+    return (S.fType==='all'||m.type===S.fType)&&(S.fEd==='all'||m.edition===S.fEd)&&(S.fCat==='all'||m.category===S.fCat)&&(S.fVer==='all'||m.mcVersion===S.fVer)&&
+      (!q||((m.name||'')+' '+(m.desc||'')+' '+(m.author||'')+' '+(CATS[m.category]?CATS[m.category][L()]:'')+' '+(m.mcVersion||'')+' '+(m.edition||'')+' '+(m.type==='world'?'mundo world':'mod')).toLowerCase().indexOf(q)>-1);
   }).sort(function(a,b){ return (b.createdAt||0)-(a.createdAt||0); });
   var lh=$('#listhead'); lh.replaceChildren(h('h2',{},t('creations')+' · '+list.length));
   if(S.key==='app') lh.append(h('button',{class:'btn btn-accent',type:'button',onclick:openPublish},t('publish')));
@@ -786,60 +817,422 @@ function askDelete(m,parent){
   }},icon('trash',{size:16}),' '+t('mdDel'));
   sh=openSheet(m.name||'—',h('div',{class:'detail'},h('p',{},t('mdAsk')),err,h('div',{class:'dact'},yes,h('button',{class:'btn btn-ghost',type:'button',onclick:function(){ sh.close(); }},t('mdNo')))));
 }
-function modMeta(m){ return [m.type==='world'?t('world'):t('mod'),m.edition==='bedrock'?'Bedrock':'Java',(CATS[m.category]?CATS[m.category][L()]:(m.category||''))].filter(Boolean).join(' · '); }
+function modMeta(m){ return [m.type==='world'?t('world'):t('mod'),m.edition==='bedrock'?'Bedrock':'Java',(CATS[m.category]?CATS[m.category][L()]:(m.category||'')),m.mcVersion].filter(Boolean).join(' · '); }
 function likeBtn(m,after){
   var liked=isLiked(m);
   return h('button',{class:'stat like'+(liked?' on':''),type:'button','aria-pressed':liked?'true':'false','aria-label':t('likeAria')+' '+(m.name||''),onclick:function(ev){ toggleLike(m); var nb=likeBtn(m,after); ev.currentTarget.replaceWith(nb); }},icon('heart',{fill:liked,size:16}),fmt(likeCount(m)));
 }
-function openMod(m){
-  var sh;
+/* ================= v2: comunidad (comentarios, perfiles, avisos, chat, ranking, admin, denuncias) ================= */
+function x(es,en){ return L()==='en'?en:es; }
+function myLo(){ return String(me()||'').toLowerCase(); }
+function hashKey(lo){ return AVATARS[String(lo).split('').reduce(function(a,c){return a+c.charCodeAt(0);},0)%AVATARS.length].k; }
+function ago(at){
+  var s=Math.max(1,Math.round((Date.now()-(Number(at)||0))/1000));
+  if(s<60) return x('ahora','now'); var m=Math.round(s/60); if(m<60) return m+' min';
+  var hr=Math.round(m/60); if(hr<24) return hr+' h'; var d=Math.round(hr/24); if(d<30) return d+' '+x('d','d');
+  return new Date(at).toLocaleDateString(L()==='en'?'en-US':'es-AR',{day:'numeric',month:'short'});
+}
+function errMsg(e){
+  var c=e&&e.code;
+  if(c==='permission-denied') return x('No tenés permiso para eso. Puede que tu cuenta esté suspendida o que falte actualizar las reglas.','You do not have permission. Your account may be suspended or the rules need updating.');
+  return t('errSave')+(c?' ('+c+')':'');
+}
+function loginFirst(){ if(S.canWrite&&S.account) return false; toast(x('Iniciá sesión para hacer esto.','Log in to do this.')); return true; }
+function bumpField(m,field,delta){
+  if(!S.canWrite||!m||!m.id||m.example) return;
+  return enqueue('mods/'+m.id,async function(){
+    try{ var ref=S.db.doc('mods/'+m.id), s=await ref.get(); if(!s.exists) return; var o={}; o[field]=Math.max(0,(Number(s.data()[field])||0)+delta); await ref.update(o); }catch(e){ console.error(e); }
+  });
+}
+function pushNotif(toHandle,type,text,extra){
+  if(!S.canWrite||!toHandle||String(toHandle).toLowerCase()===myLo()) return;
+  var d={type:type,from:me(),fromUid:S.uid,text:String(text||'').slice(0,120),at:Date.now(),read:false};
+  if(extra&&extra.modId) d.modId=extra.modId; if(extra&&extra.chatId) d.chatId=extra.chatId;
+  S.db.collection('notifs/'+String(toHandle).toLowerCase()+'/items').add(d).catch(function(e){ console.error(e); });
+}
+function visibleMods(){
+  return (S.allMods||[]).filter(function(m){ return !m.hidden||S.isAdmin||(m.authorId&&m.authorId===S.uid); });
+}
+function reMods(){ S.mods=visibleMods(); }
+
+/* ---- perfil público + sociales ---- */
+var pubTimer;
+function publishProfileSoon(){ clearTimeout(pubTimer); pubTimer=setTimeout(publishProfile,900); }
+function publishProfile(){
+  if(!S.db||!S.account||!S.uid||!S.canWrite) return Promise.resolve();
+  var a=S.account, d={uid:S.uid,handle:me(),display:a.display||me(),bio:String(a.bio||'').slice(0,200),avatar:a.avatar||'axolotl',banner:a.banner||'green',at:Date.now()};
+  if(okImg(a.avatarImg)) d.avatarImg=a.avatarImg; if(okImg(a.bannerImg)) d.bannerImg=a.bannerImg;
+  return S.db.doc('profiles/'+myLo()).set(d).catch(function(e){ console.error(e); });
+}
+function startSocial(){
+  if(S.socialOn||!S.db||!S.account||!S.canWrite||!S.uid) return; S.socialOn=true;
+  publishProfile();
+  S.db.collection('notifs/'+myLo()+'/items').orderBy('at','desc').limit(60).onSnapshot(function(sn){
+    S.notifs=sn.docs.map(function(d){ return Object.assign({id:d.id},d.data()); });
+    S.notifs.forEach(function(n){ if(n.type==='message'&&n.chatId&&n.fromUid&&!(S.chatSeen||{})[n.chatId]){ S.chatSeen=S.chatSeen||{}; S.chatSeen[n.chatId]=1;
+      if(!(S.chatList||[]).some(function(c){ return c.chatId===n.chatId; })) S.db.doc('userChats/'+S.uid+'/items/'+n.chatId).set({with:n.from,chatId:n.chatId,at:n.at}).catch(function(e){ console.error(e); }); } });
+    updNav(); if(S.view==='notifs') fillPage();
+  },function(e){ console.error(e); });
+  S.db.collection('userChats/'+S.uid+'/items').onSnapshot(function(sn){
+    S.chatList=sn.docs.map(function(d){ return d.data(); }).sort(function(a,b){ return (b.at||0)-(a.at||0); });
+    if(S.view==='notifs') fillPage();
+  },function(e){ console.error(e); });
+  S.db.collection('followers/'+myLo()+'/users').onSnapshot(function(sn){ S.myFollowers=sn.size; if(S.view==='account') fillAccount(); },function(e){ console.error(e); });
+}
+function unreadNotifs(){ return (S.notifs||[]).filter(function(n){ return !n.read; }).length; }
+function toggleFollow(fk){
+  if(loginFirst()) return;
+  var f=((S.account&&S.account.following)||[]).slice(), i=f.indexOf(fk), on=i<0;
+  if(on) f.push(fk); else f.splice(i,1); S.account.following=f;
+  enqueue('account',async function(){ var ref=accRef(), sn=await ref.get(); if(!sn.exists) return; var g=(sn.data().following||[]).slice(), j=g.indexOf(fk); if(on&&j<0) g.push(fk); if(!on&&j>-1) g.splice(j,1); await ref.update({following:g}); });
+  if(fk.indexOf('u:')===0){
+    var ref2=S.db.doc('followers/'+fk.slice(2)+'/users/'+S.uid);
+    (on?ref2.set({handle:me(),at:Date.now()}):ref2.delete()).catch(function(e){ console.error(e); });
+    if(on) pushNotif(fk.slice(2),'follow','');
+  }
+  refresh();
+}
+
+/* ---- estrellas ---- */
+function stars(n,size){ var s=''; for(var i=1;i<=5;i++) s+=(i<=Math.round(n)?'★':'☆'); return h('span',{class:'starsr',style:size?'font-size:'+size+'px':''},s); }
+function ratingOf(m){ var n=Number(m.ratingCount)||0; return {n:n,avg:n?(Number(m.ratingSum)||0)/n:0}; }
+function cardStats(m){
+  var r=ratingOf(m), p=[];
+  if(r.n) p.push('⭐ '+r.avg.toFixed(1)); if(Number(m.views)) p.push('👁️ '+fmt(m.views)); if(Number(m.commentCount)) p.push('💬 '+fmt(m.commentCount));
+  return p.length?h('div',{class:'cstats'},p.join('  ·  ')):null;
+}
+
+/* ---- denuncias ---- */
+var REASONS=[['spam','Spam o publicidad','Spam or ads'],['inapropiado','Contenido inapropiado','Inappropriate content'],['virus','Virus, estafa o engaño','Virus, scam or fraud'],['acoso','Acoso o insultos','Harassment or insults'],['copia','Copia de otra persona','Stolen work'],['otro','Otro motivo','Other']];
+function openReport(info){
+  if(loginFirst()) return;
+  var pick='spam', pills=h('div',{class:'pills',style:'flex-wrap:wrap'});
+  function paint(){ pills.replaceChildren.apply(pills,REASONS.map(function(r){ return h('button',{type:'button',class:'pill'+(pick===r[0]?' on':''),'aria-pressed':pick===r[0]?'true':'false',onclick:function(){ pick=r[0]; paint(); }},L()==='en'?r[2]:r[1]); })); }
+  paint();
+  var det=h('textarea',{id:'rp-det',rows:'3',maxlength:'300',placeholder:x('Contanos qué pasó (opcional)','Tell us what happened (optional)')});
+  var err=h('p',{class:'err',role:'alert'}), sh, go=h('button',{class:'btn btn-danger',type:'button',style:'width:100%',onclick:async function(){
+    go.disabled=true; err.textContent='';
+    try{
+      var d={type:info.type,reason:pick,details:det.value.trim().slice(0,300),label:String(info.label||'').slice(0,80),from:me(),fromUid:S.uid,at:Date.now(),status:'open'};
+      if(info.modId) d.modId=info.modId; if(info.targetHandle) d.targetHandle=info.targetHandle; if(info.commentId) d.commentId=info.commentId;
+      await S.db.collection('reports').add(d); sh.close(); toast(x('Gracias. La administración va a revisar la denuncia.','Thanks. The admins will review your report.'));
+    }catch(e){ console.error(e); err.textContent=errMsg(e); go.disabled=false; }
+  }},'🚩 '+x('Enviar denuncia','Send report'));
+  sh=openSheet(x('Denunciar','Report'),h('div',{class:'detail'},h('p',{class:'note'},(info.type==='mod'?x('Publicación','Post'):info.type==='comment'?x('Comentario','Comment'):x('Usuario','User'))+': '+(info.label||'')),pills,field(x('Detalles','Details'),det),err,go));
+}
+
+/* ---- detalle de un mod ---- */
+function agoRow(){ return null; }
+function openMod(m0){
+  var sh, unsubs=[], m=m0;
+  var cur=function(){ return S.mods.filter(function(z){ return z.id===m0.id; })[0]||m0; };
+  var real=!m.example&&!!m.id, mine=String(m.author||'').toLowerCase()===myLo();
+  if(real&&S.canWrite&&!mine&&!S.viewed[m.id]){ S.viewed[m.id]=1; bumpField(m,'views',1); }
   var by=h('button',{class:'by authorbtn',type:'button',onclick:function(){ if(sh) sh.close(); openProfile(m.author); }},'@'+(m.author||''),roleBadges(m.author,16));
+  var statsBox=h('div',{class:'dstats'});
+  function st(ic,val,lbl){ return h('div',{class:'dst'},h('b',{},ic+' '+val),h('span',{},lbl)); }
+  function paintStats(){
+    var c=cur(), r=ratingOf(c);
+    statsBox.replaceChildren(st('⬇️',fmt(c.downloads||0),x('Descargas','Downloads')),st('👁️',fmt(c.views||0),x('Visitas','Views')),st('❤️',fmt(likeCount(c)),x('Favoritos','Favorites')),st('⭐',r.n?r.avg.toFixed(1):'—',r.n?'('+r.n+')':x('Sin votos','No votes')));
+  }
+  paintStats(); S.detailPaint=paintStats;
+  var rateBox=h('div',{class:'ratebox'});
+  var myStars=0;
+  function paintRate(){
+    if(!real||mine){ rateBox.replaceChildren(); return; }
+    var row=h('div',{class:'rate'},[1,2,3,4,5].map(function(i){ return h('button',{type:'button',class:'star'+(i<=myStars?' on':''),'aria-label':i+' '+x('estrellas','stars'),onclick:function(){ setRating(i); }},i<=myStars?'★':'☆'); }));
+    rateBox.replaceChildren(h('h3',{class:'dh'},x('Tu valoración','Your rating')),row);
+  }
+  async function setRating(n){
+    if(loginFirst()) return;
+    try{
+      var ref=S.db.doc('mods/'+m.id+'/ratings/'+S.uid), prev=await ref.get(), old=prev.exists?(Number(prev.data().stars)||0):0;
+      if(old===n) return; await ref.set({stars:n,at:Date.now()});
+      myStars=n; paintRate();
+      await bumpField(m,'ratingSum',n-old); if(!old) await bumpField(m,'ratingCount',1);
+      toast(x('¡Gracias por votar!','Thanks for rating!'));
+    }catch(e){ console.error(e); toast(errMsg(e)); }
+  }
+  if(real&&S.canWrite&&!mine) S.db.doc('mods/'+m.id+'/ratings/'+S.uid).get().then(function(s){ if(s.exists){ myStars=Number(s.data().stars)||0; } paintRate(); }).catch(function(){ paintRate(); }); else paintRate();
   var node=h('div',{class:'detail'},
     h('div',{class:'dthumb'},okImg(m.coverImg)?h('img',{src:m.coverImg,alt:m.name||''}):art(m.thumb,'art')),
     h('h2',{class:'dname'},m.name||'—',m.example?h('span',{class:'tag'},t('example')):null),
     h('div',{class:'cmeta'},modMeta(m)),
     h('div',{class:'dby'},t('by')+' ',by),
-    h('div',{class:'dact'},dlControl(m),likeBtn(m),canDelete(m)?h('button',{class:'btn btn-danger',type:'button',onclick:function(){ askDelete(m,sh); }},icon('trash',{size:16}),' '+t('mdDel')):null),
+    statsBox,
+    h('div',{class:'dact'},dlControl(m),likeBtn(m),canDelete(m)?h('button',{class:'btn btn-danger',type:'button',onclick:function(){ askDelete(m,sh); }},icon('trash',{size:16}),' '+t('mdDel')):null,
+      real&&!mine?h('button',{class:'btn btn-ghost',type:'button',onclick:function(){ openReport({type:'mod',modId:m.id,targetHandle:m.author,label:m.name}); }},'🚩 '+x('Denunciar','Report')):null),
     h('h3',{class:'dh'},t('descTitle')),
-    h('p',{class:'ddesc'},m.desc||t('noDesc')));
-  sh=openSheet(m.name||'—',node);
+    h('p',{class:'ddesc'},m.desc||t('noDesc')),
+    rateBox,
+    real?commentsBox(m,function(u){ unsubs.push(u); }):null);
+  sh=openSheet(m.name||'—',node,{onClose:function(){ unsubs.forEach(function(u){ try{ u(); }catch(e){} }); S.detailPaint=null; }});
 }
+
+/* ---- comentarios ---- */
+function commentsBox(m,reg){
+  var all=[], replyTo=null, list=h('div',{class:'cmlist'});
+  var input=h('textarea',{id:'cm-in',rows:'2',maxlength:'500',placeholder:x('Escribí un comentario…','Write a comment…')});
+  var replyLbl=h('div',{class:'replying',hidden:true}), sendBtn=h('button',{class:'btn btn-accent',type:'button',onclick:send},x('Enviar','Send'));
+  function setReply(c){ replyTo=c; if(c){ replyLbl.hidden=false; replyLbl.replaceChildren(x('Respondiendo a @','Replying to @')+c.handle+' ',h('button',{class:'linkbtn',type:'button',style:'margin:0;display:inline',onclick:function(){ setReply(null); }},'✕')); input.focus(); } else { replyLbl.hidden=true; } }
+  function item(c,isReply){
+    var lo=String(c.handle||'').toLowerCase(), mineC=c.uid&&c.uid===S.uid;
+    return h('div',{class:'cm'+(isReply?' reply':'')},
+      h('button',{class:'plink',type:'button',onclick:function(){ openProfile(c.handle); }},avatarEl(lo===USER.toLowerCase()?'hero':hashKey(lo),isReply?28:34)),
+      h('div',{class:'cmb'},
+        h('div',{class:'cmh'},h('button',{class:'authorbtn',type:'button',onclick:function(){ openProfile(c.handle); }},'@'+c.handle),roleBadges(c.handle,14),h('span',{class:'cmt'},ago(c.at))),
+        h('p',{class:'cmtext'},c.text),
+        h('div',{class:'cmact'},
+          isReply?null:h('button',{class:'linkbtn',type:'button',onclick:function(){ setReply(c); }},x('Responder','Reply')),
+          mineC?null:h('button',{class:'linkbtn',type:'button',onclick:function(){ openReport({type:'comment',modId:m.id,commentId:c.id,targetHandle:c.handle,label:c.text.slice(0,60)}); }},'🚩'),
+          (mineC||S.isAdmin)?h('button',{class:'linkbtn',type:'button',onclick:async function(){ try{ await S.db.doc('mods/'+m.id+'/comments/'+c.id).delete(); bumpField(m,'commentCount',-1); }catch(e){ console.error(e); toast(errMsg(e)); } }},'🗑️'):null)));
+  }
+  function paint(){
+    var tops=all.filter(function(c){ return !c.parent; }), kids=[];
+    tops.forEach(function(c){ kids.push(item(c,false)); all.filter(function(r){ return r.parent===c.id; }).forEach(function(r){ kids.push(item(r,true)); }); });
+    list.replaceChildren.apply(list,kids.length?kids:[h('p',{class:'empty'},x('Todavía no hay comentarios. ¡Escribí el primero!','No comments yet. Write the first one!'))]);
+  }
+  async function send(){
+    if(loginFirst()) return;
+    var txt=input.value.trim(); if(!txt) return; sendBtn.disabled=true;
+    try{
+      var d={uid:S.uid,handle:me(),text:txt,at:Date.now(),parent:replyTo?replyTo.id:''};
+      await S.db.collection('mods/'+m.id+'/comments').add(d);
+      bumpField(m,'commentCount',1);
+      if(replyTo) pushNotif(replyTo.handle,'reply',txt,{modId:m.id});
+      if(!replyTo||String(replyTo.handle).toLowerCase()!==String(m.author).toLowerCase()) pushNotif(m.author,'comment',txt,{modId:m.id});
+      input.value=''; setReply(null);
+    }catch(e){ console.error(e); toast(errMsg(e)); }
+    sendBtn.disabled=false;
+  }
+  var u=S.db.collection('mods/'+m.id+'/comments').orderBy('at','asc').limit(200).onSnapshot(function(sn){
+    all=sn.docs.map(function(d){ return Object.assign({id:d.id},d.data()); }); paint();
+  },function(e){ console.error(e); });
+  reg(u); paint();
+  return h('div',{class:'cmwrap'},h('h3',{class:'dh'},'💬 '+x('Comentarios','Comments')),list,replyLbl,S.canWrite?h('div',{class:'cmform'},input,sendBtn):h('p',{class:'note'},x('Iniciá sesión para comentar.','Log in to comment.')));
+}
+
+/* ---- perfil de otra persona (pantalla completa) ---- */
 function openProfile(handle){
   handle=String(handle||''); if(!handle) return;
   var lo=handle.toLowerCase();
-  if(S.account&&me()&&me().toLowerCase()===lo){ showView('account'); return; }
+  if(S.account&&me()&&myLo()===lo){ showView('account'); return; }
   var isMain=lo===USER.toLowerCase();
-  var cand=(typeof cands==='function'?cands():[]).filter(function(c){ return String(c.handle||'').toLowerCase()===lo; })[0]||null;
   var mine=S.mods.filter(function(m){ return String(m.author||'').toLowerCase()===lo; });
-  var dls=0,lks=0; mine.forEach(function(m){ dls+=Number(m.downloads)||0; lks+=Number(m.likes)||0; });
-  var key=isMain?'hero':AVATARS[(lo.split('').reduce(function(a,c){return a+c.charCodeAt(0);},0))%AVATARS.length].k;
-  var name=isMain?'Ignacio':(cand&&cand.name)||handle;
-  var fk='u:'+lo, sh;
-  var followSlot=h('div',{});
+  var dls=0,lks=0,views=0; mine.forEach(function(m){ dls+=Number(m.downloads)||0; lks+=Number(m.likes)||0; views+=Number(m.views)||0; });
+  var fk='u:'+lo, sh, pr=null, followers=null;
+  var body=h('div',{class:'detail'});
+  var followSlot=h('div',{class:'dact'});
   function paintFollow(){
     var on=((S.account&&S.account.following)||[]).indexOf(fk)>-1;
-    followSlot.replaceChildren(h('button',{class:'btn '+(on?'btn-ghost':'btn-accent'),type:'button','aria-pressed':on?'true':'false',onclick:function(){
-      enqueue('account',async function(){ var ref=accRef(), sn=await ref.get(); if(!sn.exists) return; var f=(sn.data().following||[]).slice(), i=f.indexOf(fk); if(i>-1) f.splice(i,1); else f.push(fk); await ref.update({following:f}); });
-      var f2=((S.account&&S.account.following)||[]).slice(), j=f2.indexOf(fk); if(j>-1) f2.splice(j,1); else f2.push(fk); if(S.account) S.account.following=f2; paintFollow();
-    }},on?t('following'):t('followBtn')));
+    followSlot.replaceChildren(
+      (S.account&&S.canWrite)?h('button',{class:'btn '+(on?'btn-ghost':'btn-accent'),type:'button','aria-pressed':on?'true':'false',onclick:function(){ toggleFollow(fk); if(followers!=null) followers+=on?-1:1; paintFollow(); paint(); }},on?t('following'):t('followBtn')):null,
+      (S.account&&S.canWrite)?h('button',{class:'btn btn-ghost',type:'button',onclick:function(){ sh.close(); openChat(handle); }},'✉️ '+x('Mensaje','Message')):null,
+      (S.account&&S.canWrite)?h('button',{class:'btn btn-ghost',type:'button',onclick:function(){ openReport({type:'user',targetHandle:handle,label:'@'+handle}); }},'🚩'):null);
   }
-  if(S.account&&S.canWrite) paintFollow();
-  var node=h('div',{class:'detail'},
-    h('div',{class:'pf-head'},avatarEl(key,84),h('div',{class:'pf-id'},h('div',{class:'nameline'},h('h2',{class:'dname',style:'margin:0'},name),roleBadges(handle,22)),h('div',{class:'ph'},'@'+handle))),
-    followSlot,
-    h('div',{class:'stats3'},[[mine.length,t('pfMods')],[dls,t('cDown')],[lks,t('cLikes')||'Me gusta']].map(function(x){ return h('div',{class:'st3'},h('b',{},fmt(x[0])),h('span',{},x[1])); })),
-    h('h3',{class:'dh'},t('pfCreations')),
-    mine.length?h('div',{class:'list'},mine.map(function(m){ var c=modCard(m); return c; })):h('p',{class:'empty'},t('pfNone')));
-  sh=openSheet('@'+handle,node,{full:true});
+  function paint(){
+    var name=(pr&&pr.display)||(isMain?'Ignacio':handle), key=(pr&&pr.avatar)||(isMain?'hero':hashKey(lo));
+    var banner=pr&&okImg(pr.bannerImg)?h('div',{class:'art banner'},h('img',{src:pr.bannerImg,alt:'',style:'width:100%;height:100%;object-fit:cover;display:block'})):art((pr&&pr.banner)||(isMain?'castle':'green'),'art banner');
+    var av=pr&&okImg(pr.avatarImg)?imgAvatar(pr.avatarImg,84):avatarEl(key,84);
+    body.replaceChildren(banner,
+      h('div',{class:'pf-head2'},av,h('div',{class:'pf-id'},h('div',{class:'nameline'},h('h2',{class:'dname',style:'margin:0'},name),roleBadges(handle,22)),h('div',{class:'ph'},'@'+handle))),
+      pr&&pr.bio?h('p',{class:'bio'},pr.bio):null,
+      followSlot,
+      h('div',{class:'stats4'},[[mine.length,x('Creaciones','Creations')],[dls,x('Descargas','Downloads')],[views,x('Visitas','Views')],[followers==null?'…':followers,x('Seguidores','Followers')]].map(function(s){ return h('div',{class:'st3'},h('b',{},typeof s[0]==='number'?fmt(s[0]):s[0]),h('span',{},s[1])); })),
+      h('h3',{class:'dh'},t('pfCreations')+' · '+fmt(lks)+' ❤️'),
+      mine.length?h('div',{class:'list'},mine.map(modCard)):h('p',{class:'empty'},t('pfNone')));
+  }
+  paintFollow(); paint();
+  S.db.doc('profiles/'+lo).get().then(function(s){ if(s.exists){ pr=s.data(); paint(); } }).catch(function(e){ console.error(e); });
+  S.db.collection('followers/'+lo+'/users').get().then(function(q){ followers=q.size; paint(); }).catch(function(e){ console.error(e); });
+  sh=openSheet('@'+handle,body,{full:true});
 }
+
+/* ---- chat privado ---- */
+async function openChat(handle){
+  if(loginFirst()) return;
+  var lo=String(handle||'').toLowerCase(); if(!lo||lo===myLo()) return;
+  var pr;
+  try{ pr=await S.db.doc('profiles/'+lo).get(); }catch(e){ console.error(e); toast(errMsg(e)); return; }
+  if(!pr||!pr.exists){ toast(x('Esa persona todavía no puede recibir mensajes: tiene que abrir la app actualizada.','That person cannot receive messages yet: they need to open the updated app.')); return; }
+  var other=pr.data(), ids=[S.uid,other.uid].sort(), chatId=ids.join('_');
+  try{
+    var cref=S.db.doc('chats/'+chatId), cs=await cref.get();
+    if(!cs.exists) await cref.set({uids:ids,handles:[me(),other.handle||handle],lastAt:Date.now(),last:''});
+    await S.db.doc('userChats/'+S.uid+'/items/'+chatId).set({with:other.handle||handle,chatId:chatId,at:Date.now()});
+  }catch(e){ console.error(e); toast(errMsg(e)); return; }
+  (S.notifs||[]).filter(function(n){ return n.type==='message'&&n.chatId===chatId&&!n.read; }).forEach(function(n){ S.db.doc('notifs/'+myLo()+'/items/'+n.id).update({read:true}).catch(function(){}); });
+  var msgs=h('div',{class:'msgs'}), unsub=null, sh, all=[];
+  var input=h('textarea',{id:'ch-in',rows:'1',maxlength:'1000',placeholder:x('Escribí un mensaje…','Write a message…')});
+  function paint(){
+    var near=msgs.scrollHeight-msgs.scrollTop-msgs.clientHeight<80;
+    msgs.replaceChildren.apply(msgs,all.length?all.map(function(m){ return h('div',{class:'msg '+(m.uid===S.uid?'me':'they')},h('div',{class:'bub'},m.text),h('span',{class:'mt'},ago(m.at))); }):[h('p',{class:'empty'},x('Todavía no hay mensajes. Saludá 👋','No messages yet. Say hi 👋'))]);
+    if(near||all.length<2) msgs.scrollTop=msgs.scrollHeight;
+  }
+  var sendBtn=h('button',{class:'btn btn-accent',type:'button',onclick:send},x('Enviar','Send'));
+  async function send(){
+    var txt=input.value.trim(); if(!txt) return; sendBtn.disabled=true;
+    try{
+      var now=Date.now();
+      await S.db.collection('chats/'+chatId+'/messages').add({uid:S.uid,from:me(),text:txt,at:now});
+      input.value='';
+      S.db.doc('chats/'+chatId).update({last:txt.slice(0,60),lastAt:now,uids:ids}).catch(function(e){ console.error(e); });
+      S.db.doc('userChats/'+S.uid+'/items/'+chatId).set({with:other.handle||handle,chatId:chatId,at:now}).catch(function(){});
+      pushNotif(other.handle||handle,'message',txt,{chatId:chatId});
+    }catch(e){ console.error(e); toast(errMsg(e)); }
+    sendBtn.disabled=false; input.focus();
+  }
+  var node=h('div',{class:'chatwrap'},msgs,h('div',{class:'cmform chatform'},input,sendBtn));
+  sh=openSheet('✉️ @'+(other.handle||handle),node,{full:true,onClose:function(){ if(unsub) try{ unsub(); }catch(e){} }});
+  unsub=S.db.collection('chats/'+chatId+'/messages').orderBy('at','asc').limit(200).onSnapshot(function(sn){ all=sn.docs.map(function(d){ return Object.assign({id:d.id},d.data()); }); paint(); },function(e){ console.error(e); toast(errMsg(e)); });
+}
+
+/* ---- Descubrir (con ranking), Favoritos y Avisos ---- */
+var RANKS=[['downloads','⬇️',x('Más descargados','Most downloaded'),'downloads'],['likes','❤️',x('Más populares','Most popular'),'likes'],['rating','⭐',x('Mejor valorados','Best rated'),'rating'],['views','👁️',x('Más vistos','Most viewed'),'views']];
+function rankValue(m,k){ if(k==='rating'){ var r=ratingOf(m); return r.n?r.avg:-1; } return Number(m[k])||0; }
+function rankList(k){
+  var l=S.mods.filter(function(m){ return k!=='rating'||ratingOf(m).n>0; });
+  l.sort(function(a,b){ var d=rankValue(b,k)-rankValue(a,k); if(d) return d; if(k==='rating') return ratingOf(b).n-ratingOf(a).n; return (Number(b.likes)||0)-(Number(a.likes)||0); });
+  return l.slice(0,20);
+}
+function rankView(){
+  var k=S.rankBy||'downloads';
+  var pills=h('div',{class:'pills',style:'flex-wrap:wrap;margin-bottom:12px'},RANKS.map(function(r){ return h('button',{type:'button',class:'pill'+(k===r[0]?' on':''),'aria-pressed':k===r[0]?'true':'false',onclick:function(){ S.rankBy=r[0]; fillPage(); }},r[1]+' '+r[2]); }));
+  var l=rankList(k);
+  var rows=l.map(function(m,i){
+    var v=k==='rating'?ratingOf(m).avg.toFixed(1)+' ★ ('+ratingOf(m).n+')':fmt(rankValue(m,k));
+    return h('button',{type:'button',class:'rk'+(i<3?' top'+(i+1):''),onclick:function(){ openMod(m); }},
+      h('span',{class:'rkn'},i===0?'🥇':i===1?'🥈':i===2?'🥉':String(i+1)),
+      h('span',{class:'rkt'},okImg(m.coverImg)?h('img',{src:m.coverImg,alt:''}):art(m.thumb,'art')),
+      h('span',{class:'rki'},h('b',{},m.name||'—'),h('small',{},'@'+(m.author||'')+' · '+modMeta(m))),
+      h('span',{class:'rkv'},v));
+  });
+  return [pills,rows.length?h('div',{class:'rklist'},rows):h('p',{class:'empty'},x('Todavía no hay datos para este ranking.','No data for this ranking yet.'))];
+}
+function notifRow(n){
+  var T={comment:['💬',x('comentó en tu publicación','commented on your post')],reply:['↩️',x('respondió tu comentario','replied to your comment')],follow:['👤',x('empezó a seguirte','started following you')],message:['✉️',x('te envió un mensaje','sent you a message')],newmod:['🆕',x('publicó algo nuevo','posted something new')],update:['🔄',x('Novedad','Update')]}[n.type]||['🔔',''];
+  var mod=n.modId?S.mods.filter(function(m){ return m.id===n.modId; })[0]:null;
+  return h('button',{type:'button',class:'nt ntb'+(n.read?'':' unread'),onclick:function(){
+    if(!n.read) S.db.doc('notifs/'+myLo()+'/items/'+n.id).update({read:true}).catch(function(){});
+    if(n.type==='message') openChat(n.from); else if(n.type==='follow') openProfile(n.from); else if(mod) openMod(mod); else if(n.from) openProfile(n.from);
+  }},h('span',{'aria-hidden':'true'},T[0]),h('div',{class:'at'},h('b',{},'@'+n.from+' '),T[1],n.text?h('p',{},'“'+n.text+'”'):null,h('small',{class:'cmt'},ago(n.at))));
+}
+function chatsView(){
+  var to=h('input',{id:'ch-to',type:'text',placeholder:x('Escribir a @usuario','Message @user'),autocapitalize:'off',autocomplete:'off'});
+  var list=(S.chatList||[]);
+  var unreadBy={}; (S.notifs||[]).forEach(function(n){ if(n.type==='message'&&!n.read&&n.chatId) unreadBy[n.chatId]=1; });
+  return [h('div',{class:'cmform',style:'margin-bottom:12px'},to,h('button',{class:'btn btn-accent',type:'button',onclick:function(){ var v=to.value.trim().replace(/^@/,''); if(v) openChat(v); }},x('Abrir','Open'))),
+    list.length?h('div',{class:'list'},list.map(function(c){ var lo=String(c.with||'').toLowerCase();
+      return h('button',{type:'button',class:'person pbtn',onclick:function(){ openChat(c.with); }},avatarEl(lo===USER.toLowerCase()?'hero':hashKey(lo),40),h('div',{class:'pi'},h('div',{class:'pn'},'@'+c.with,roleBadges(c.with,14)),h('div',{class:'ph'},ago(c.at))),unreadBy[c.chatId]?h('span',{class:'dot'}):null); })):h('p',{class:'empty'},x('Todavía no tenés conversaciones. Entrá al perfil de alguien y tocá “Mensaje”.','No conversations yet. Open someone’s profile and tap “Message”.'))];
+}
+function fillPage(){
+  var root=$('#pg'); if(!root) return; var v=S.view, kids=[];
+  if(v==='explore'){
+    var tab=S.exTab||'discover';
+    var tabs=h('div',{class:'tabs',style:'margin-bottom:14px'},[['discover','🧭 '+x('Explorar','Explore')],['rank','🏆 Ranking']].map(function(it){ return h('button',{type:'button',class:'tab'+(tab===it[0]?' on':''),'aria-pressed':tab===it[0]?'true':'false',onclick:function(){ S.exTab=it[0]; fillPage(); }},it[1]); }));
+    if(tab==='rank') kids=[tabs].concat(rankView());
+    else{
+      var all=S.mods.slice();
+      kids=[tabs,secList(t('exTop'),all.slice().sort(byNum('downloads'))),secList(t('exLikes'),all.slice().sort(byNum('likes'))),
+        secList(t('exNew'),all.slice().sort(function(a,b){ return (b.createdAt||0)-(a.createdAt||0); })),
+        secList(t('exWorlds'),all.filter(function(m){return m.type==='world';}).sort(byNum('downloads')))];
+      if(!all.length) kids=[tabs,h('p',{class:'empty'},t('none'))];
+    }
+  } else if(v==='favs'){
+    var ftab=S.favTab||'likes', dm=dlMap();
+    var pills=h('div',{class:'pills',style:'margin-bottom:14px'},[['likes',t('favLikes')],['dls',t('favDls')]].map(function(it){
+      return h('button',{type:'button',class:'pill'+(ftab===it[0]?' on':''),'aria-pressed':ftab===it[0]?'true':'false',onclick:function(){ S.favTab=it[0]; fillPage(); }},it[1]); }));
+    var fl=ftab==='likes'?S.mods.filter(function(m){return S.liked[m.id];}):S.mods.filter(function(m){return dm[m.id];}).sort(function(a,b){return dm[b.id]-dm[a.id];});
+    kids=[pills,fl.length?h('div',{class:'list two'},fl.map(modCard)):h('p',{class:'empty'},t(ftab==='likes'?'favNone':'dlNone'))];
+  } else if(v==='notifs'){
+    var nt=S.ntTab||'alerts', unreadMsgs=(S.notifs||[]).filter(function(n){ return n.type==='message'&&!n.read; }).length;
+    var tabs2=h('div',{class:'tabs',style:'margin-bottom:14px'},[['alerts','🔔 '+x('Avisos','Alerts')],['msgs','✉️ '+x('Mensajes','Messages')+(unreadMsgs?' ('+unreadMsgs+')':'')]].map(function(it){ return h('button',{type:'button',class:'tab'+(nt===it[0]?' on':''),'aria-pressed':nt===it[0]?'true':'false',onclick:function(){ S.ntTab=it[0]; fillPage(); }},it[1]); }));
+    if(nt==='msgs') kids=[tabs2].concat(chatsView());
+    else{
+      var items=[];
+      var mine2=(S.notifs||[]).filter(function(n){ return n.type!=='message'; });
+      if(mine2.some(function(n){ return !n.read; })) items.push(h('button',{class:'linkbtn',type:'button',style:'margin:0 0 10px',onclick:function(){ mine2.forEach(function(n){ if(!n.read) S.db.doc('notifs/'+myLo()+'/items/'+n.id).update({read:true}).catch(function(){}); }); }},x('Marcar todo como leído','Mark all as read')));
+      mine2.forEach(function(n){ items.push(notifRow(n)); });
+      if(S.ann&&S.ann.text) items.push(h('div',{class:'nt'},h('span',{'aria-hidden':'true'},'📣'),h('div',{class:'at'},h('b',{},S.ann.title||t('ntAnn')),h('p',{},S.ann.text))));
+      if(boss()&&S.requests&&S.requests.length) items.push(h('div',{class:'nt'},h('span',{'aria-hidden':'true'},'🔔'),h('div',{class:'at'},h('b',{},t('ntReq')+' · '+S.requests.length),h('button',{class:'btn btn-ghost',type:'button',style:'margin-top:8px',onclick:function(){ showView('account'); }},t('ntOpen')))));
+      S.notifPrev.forEach(function(m){ items.push(h('div',{class:'nt'},h('span',{'aria-hidden':'true'},'🆕'),h('div',{class:'at'},h('b',{},m.name||'—'),h('p',{},t('ntNew')+' ',h('button',{class:'authorbtn',type:'button',onclick:function(){ openProfile(m.author); }},'@'+(m.author||'')))),h('button',{class:'btn btn-ghost',type:'button',onclick:function(){ openMod(m); }},t('ntOpen')))); });
+      kids=[tabs2].concat(items.length?items:[h('p',{class:'empty'},t('ntNone'))]);
+    }
+  }
+  root.replaceChildren.apply(root,kids.filter(Boolean));
+}
+
+/* ---- biografía y tema ---- */
+function openBio(){
+  var bio=h('textarea',{id:'bio-in',rows:'4',maxlength:'200',placeholder:x('Contá algo sobre vos y tus creaciones…','Tell people about you and your creations…')}); bio.value=(S.account&&S.account.bio)||'';
+  var sh; var go=h('button',{class:'btn btn-accent',type:'button',style:'width:100%',onclick:async function(){ go.disabled=true; try{ await patchAccount({bio:bio.value.trim().slice(0,200)}); publishProfileSoon(); sh.close(); toast(t('saved')); }catch(e){ go.disabled=false; } }},t('save')||'Guardar');
+  sh=openSheet(x('Mi biografía','My bio'),h('div',{class:'detail'},field(x('Biografía (200 letras)','Bio (200 characters)'),bio),go));
+}
+function themeIcon(){ return document.documentElement.getAttribute('data-style')==='claro'?'🌙':'☀️'; }
+function toggleTheme(){
+  var light=document.documentElement.getAttribute('data-style')==='claro';
+  ls.set('mwh-theme',light?'dark':'light'); applyStyle();
+  var b=$('#themebtn'); if(b) b.textContent=themeIcon();
+}
+
+/* ---- panel de administración ---- */
+function openAdmin(){
+  if(!S.isAdmin) return;
+  var tab=S.admTab||'sum', body=h('div',{class:'detail'}), sh, reports=null, susp=null;
+  function tabs(){ return h('div',{class:'tabs',style:'margin-bottom:12px'},[['sum','📊 '+x('Resumen','Summary')],['users','👥 '+x('Usuarios','Users')],['posts','📦 '+x('Posts','Posts')],['reps','🚩 '+x('Denuncias','Reports')]].map(function(it){ return h('button',{type:'button',class:'tab'+(tab===it[0]?' on':''),onclick:function(){ tab=it[0]; S.admTab=tab; paint(); }},it[1]+(it[0]==='reps'&&reports?' ('+reports.filter(function(r){ return r.status==='open'; }).length+')':'')); })); }
+  function loadReports(){ return S.db.collection('reports').orderBy('at','desc').limit(100).get().then(function(q){ reports=q.docs.map(function(d){ return Object.assign({id:d.id},d.data()); }); paint(); }).catch(function(e){ console.error(e); reports=[]; paint(); }); }
+  function loadSusp(){ return S.db.collection('suspended').get().then(function(q){ susp={}; q.docs.forEach(function(d){ susp[d.id]=1; }); paint(); }).catch(function(e){ console.error(e); susp={}; paint(); }); }
+  var all=function(){ return S.allMods||[]; };
+  function sum(k){ return all().reduce(function(a,m){ return a+(Number(m[k])||0); },0); }
+  function paint(){
+    var kids=[tabs()];
+    if(tab==='sum'){
+      var openR=reports?reports.filter(function(r){ return r.status==='open'; }).length:'…';
+      var top=all().slice().sort(byNum('downloads'))[0];
+      kids.push(h('div',{class:'stats4'},[[S.users.length+1,x('Usuarios','Users')],[all().length,x('Publicaciones','Posts')],[sum('downloads'),x('Descargas','Downloads')],[sum('views'),x('Visitas','Views')],[sum('likes'),x('Favoritos','Favorites')],[sum('commentCount'),x('Comentarios','Comments')],[all().filter(function(m){ return m.hidden; }).length,x('Ocultas','Hidden')],[openR,x('Denuncias','Reports')]].map(function(s){ return h('div',{class:'st3'},h('b',{},typeof s[0]==='number'?fmt(s[0]):String(s[0])),h('span',{},s[1])); })),
+        top?h('p',{class:'note'},x('Más descargado: ','Most downloaded: ')+(top.name||'—')+' · '+fmt(top.downloads||0)):null,
+        h('p',{class:'note'},x('Desde acá podés ocultar publicaciones y suspender cuentas. Nada se elimina: todo se puede revertir.','From here you can hide posts and suspend accounts. Nothing is deleted: everything can be undone.')));
+    } else if(tab==='users'){
+      if(susp==null){ kids.push(h('p',{class:'empty'},'…')); loadSusp(); }
+      else kids.push(h('div',{class:'list'},S.users.slice().sort(function(a,b){ return String(a.username).localeCompare(String(b.username)); }).map(function(u){
+        var off=!!susp[u.uid], n=all().filter(function(m){ return m.authorId===u.uid; }).length;
+        return h('div',{class:'person'},h('button',{class:'plink',type:'button',style:'flex:1',onclick:function(){ openProfile(u.username); }},h('div',{class:'pi'},h('div',{class:'pn'},'@'+u.username,off?h('span',{class:'tag',style:'margin-left:6px'},x('SUSPENDIDA','SUSPENDED')):null),h('div',{class:'ph'},n+' '+x('publicaciones','posts')))),
+          h('button',{class:'btn '+(off?'btn-accent':'btn-ghost'),type:'button',onclick:async function(){ try{ if(off) await S.db.doc('suspended/'+u.uid).delete(); else await S.db.doc('suspended/'+u.uid).set({handle:u.username,at:Date.now(),by:me()}); susp[u.uid]=off?0:1; if(off) delete susp[u.uid]; paint(); }catch(e){ console.error(e); toast(errMsg(e)); } }},off?x('Reactivar','Reactivate'):x('Suspender','Suspend')));
+      })));
+    } else if(tab==='posts'){
+      kids.push(h('div',{class:'list'},all().slice().sort(function(a,b){ return (b.createdAt||0)-(a.createdAt||0); }).map(function(m){
+        return h('div',{class:'person'},h('button',{class:'plink',type:'button',style:'flex:1',onclick:function(){ openMod(m); }},h('div',{class:'pi'},h('div',{class:'pn'},m.name||'—',m.hidden?h('span',{class:'tag',style:'margin-left:6px'},x('OCULTA','HIDDEN')):null),h('div',{class:'ph'},'@'+m.author+' · ⬇️'+fmt(m.downloads||0)+' · 👁️'+fmt(m.views||0)))),
+          h('button',{class:'btn '+(m.hidden?'btn-accent':'btn-ghost'),type:'button',onclick:async function(){ try{ await S.db.doc('mods/'+m.id).update({hidden:!m.hidden}); m.hidden=!m.hidden; reMods(); paint(); }catch(e){ console.error(e); toast(errMsg(e)); } }},m.hidden?x('Mostrar','Show'):x('Ocultar','Hide')));
+      })));
+    } else if(tab==='reps'){
+      if(reports==null){ kids.push(h('p',{class:'empty'},'…')); loadReports(); }
+      else kids.push(reports.length?h('div',{class:'list'},reports.map(function(r){
+        var rs=REASONS.filter(function(z){ return z[0]===r.reason; })[0], done=r.status!=='open';
+        var mod=r.modId?all().filter(function(m){ return m.id===r.modId; })[0]:null, u=r.targetHandle?S.users.filter(function(z){ return String(z.username).toLowerCase()===String(r.targetHandle).toLowerCase(); })[0]:null;
+        return h('div',{class:'nt'+(done?' done':'')},h('span',{'aria-hidden':'true'},'🚩'),h('div',{class:'at'},
+          h('b',{},(r.type==='mod'?x('Publicación','Post'):r.type==='comment'?x('Comentario','Comment'):x('Usuario','User'))+': '+(r.label||'')),
+          h('p',{},(rs?(L()==='en'?rs[2]:rs[1]):r.reason)+' · '+x('por','by')+' @'+r.from+' · '+ago(r.at)),r.details?h('p',{},'“'+r.details+'”'):null,
+          h('div',{class:'dact',style:'margin-top:8px'},
+            mod?h('button',{class:'btn btn-ghost',type:'button',onclick:function(){ openMod(mod); }},x('Ver','View')):(r.targetHandle?h('button',{class:'btn btn-ghost',type:'button',onclick:function(){ openProfile(r.targetHandle); }},x('Ver perfil','Profile')):null),
+            (mod&&!mod.hidden)?h('button',{class:'btn btn-ghost',type:'button',onclick:async function(){ try{ await S.db.doc('mods/'+mod.id).update({hidden:true}); mod.hidden=true; reMods(); toast(x('Publicación oculta','Post hidden')); paint(); }catch(e){ toast(errMsg(e)); } }},x('Ocultar','Hide')):null,
+            (u&&u.uid)?h('button',{class:'btn btn-ghost',type:'button',onclick:async function(){ try{ await S.db.doc('suspended/'+u.uid).set({handle:u.username,at:Date.now(),by:me()}); toast(x('Cuenta suspendida','Account suspended')); }catch(e){ toast(errMsg(e)); } }},x('Suspender','Suspend')):null,
+            done?null:h('button',{class:'btn btn-accent',type:'button',onclick:async function(){ try{ await S.db.doc('reports/'+r.id).update({status:'resolved',by:me(),resolvedAt:Date.now()}); r.status='resolved'; paint(); }catch(e){ toast(errMsg(e)); } }},x('Resolver','Resolve')))));
+      })):h('p',{class:'empty'},x('No hay denuncias. Todo tranquilo 🙌','No reports. All quiet 🙌')));
+    }
+    body.replaceChildren.apply(body,kids);
+  }
+  paint(); if(!reports) loadReports();
+  sh=openSheet('🛠️ '+x('Administración','Administration'),body,{full:true});
+}
+
 function modCard(m){
   var liked=isLiked(m);
-  var meta=[m.type==='world'?t('world'):t('mod'),m.edition==='bedrock'?'Bedrock':'Java',(CATS[m.category]?CATS[m.category][L()]:(m.category||''))].filter(Boolean).join(' · ');
+  var meta=[m.type==='world'?t('world'):t('mod'),m.edition==='bedrock'?'Bedrock':'Java',(CATS[m.category]?CATS[m.category][L()]:(m.category||'')),m.mcVersion].filter(Boolean).join(' · ');
   var card=h('article',{class:'card clickable',tabindex:'0',role:'group',onclick:function(ev){ if(ev.target.closest('.cfoot,a,button')) return; openMod(m); },onkeydown:function(ev){ if(ev.key==='Enter'&&ev.target===ev.currentTarget) openMod(m); }},
     h('div',{class:'thumb'},okImg(m.coverImg)?h('img',{src:m.coverImg,alt:'',style:'width:100%;height:100%;object-fit:cover;display:block'}):art(m.thumb,'art')),
     h('div',{class:'cbody'},
       h('h3',{class:'cname'},m.name||'—',m.example?h('span',{class:'tag'},t('example')):null),
-      h('div',{class:'cmeta'},meta),
+      h('div',{class:'cmeta'},meta),cardStats(m),
       m.desc?h('p',{class:'cdesc'},m.desc):null,
       h('div',{class:'cfoot'},h('button',{class:'by authorbtn',type:'button',onclick:function(ev){ ev.stopPropagation(); openProfile(m.author); }},'@'+(m.author||''),roleBadges(m.author,15)),dlControl(m),
         canDelete(m)?h('button',{class:'stat del',type:'button','aria-label':t('mdDel')+' '+(m.name||''),onclick:function(){ askDelete(m); }},icon('trash',{size:16})):null,
@@ -864,9 +1257,9 @@ function fillAccount(){
   var tabBtn=function(k,l){ return h('button',{type:'button',class:'tab'+(S.tab===k?' on':''),'aria-pressed':S.tab===k?'true':'false',onclick:function(){ S.tab=k; fillAccount(); }},l); };
   root.replaceChildren(
     h('section',{},myBanner(a),
-      h('div',{class:'prof-row'},myAvatar(a,92),h('div',{class:'ident'},h('div',{class:'nameline'},h('h1',{},a.display||me()),boss()?badge('own',26):null,ver?badge('ver',24):null,(S.isAdmin&&!S.isOwner)?badge('adm',24):null),h('div',{class:'handle'},'@'+me())))),
+      h('div',{class:'prof-row'},myAvatar(a,92),h('div',{class:'ident'},h('div',{class:'nameline'},h('h1',{},a.display||me()),boss()?badge('own',26):null,ver?badge('ver',24):null,(S.isAdmin&&!S.isOwner)?badge('adm',24):null),h('div',{class:'handle'},'@'+me()),a.bio?h('p',{class:'bio'},a.bio):null))),
     h('section',{class:'counts'},[['downloads','cDown'],['likes','cLikes'],['followers','cFol'],['following','cFing']].map(function(p){ return h('div',{class:'count'},h('b',{},fmt(T[p[0]])),h('span',{},t(p[1]))); })),
-    h('div',{class:'stack'},S.isOwner?h('button',{class:'btn btn-green mega',type:'button',onclick:openMore},t('more')):null,boss()?h('button',{class:'btn btn-ghost',type:'button',onclick:openAnnounce},t('annBtn')):null,h('button',{class:'btn btn-ghost',type:'button',onclick:openMails},t('mailsBtn')+((S.isOwner&&S.requests&&S.requests.length)?' 🔔 '+S.requests.length:''))),
+    h('div',{class:'stack'},S.isOwner?h('button',{class:'btn btn-green mega',type:'button',onclick:openMore},t('more')):null,boss()?h('button',{class:'btn btn-ghost',type:'button',onclick:openAnnounce},t('annBtn')):null,S.isAdmin?h('button',{class:'btn btn-ghost',type:'button',onclick:openAdmin},x('🛠️ Panel de administración','🛠️ Admin panel')):null,h('button',{class:'btn btn-ghost',type:'button',onclick:openMails},t('mailsBtn')+((S.isOwner&&S.requests&&S.requests.length)?' 🔔 '+S.requests.length:''))),
     h('div',{class:'tabs'},tabBtn('mod',t('tabMod')),tabBtn('world',t('tabWorld')),tabBtn('verify',t('tabVer'))),
     content,
     h('h2',{class:'sect'},t('people')),
@@ -880,9 +1273,7 @@ function plink(handle,node){
 function personRow(c){
   var on=((S.account&&S.account.following)||[]).indexOf(c.fk)>-1;
   return h('div',{class:'person'},plink(c.handle,avatarEl('hero',44)),plink(c.handle,h('div',{class:'pi'},h('div',{class:'pn'},c.name||'',S.verified[c.key]?h('span',{style:'margin-left:6px'},tick(16)):null,c.example?h('span',{class:'tag'},t('example')):null),h('div',{class:'ph'},'@'+(c.handle||'')+(c.followers!=null?' · '+fmt(c.followers)+' '+t('cFol').toLowerCase():'')))),
-    h('button',{class:'btn '+(on?'btn-ghost':'btn-accent'),type:'button','aria-pressed':on?'true':'false',onclick:function(){
-      enqueue('account',async function(){ var ref=accRef(), s=await ref.get(); if(!s.exists) return; var f=(s.data().following||[]).slice(), i=f.indexOf(c.fk); if(i>-1) f.splice(i,1); else f.push(c.fk); await ref.update({following:f}); });
-    }},on?t('following'):t('followBtn')));
+    h('button',{class:'btn '+(on?'btn-ghost':'btn-accent'),type:'button','aria-pressed':on?'true':'false',onclick:function(){ toggleFollow(c.fk); }},on?t('following'):t('followBtn')));
 }
 
 function loadRequests(){
@@ -917,10 +1308,10 @@ function proposeBox(){
   return h('div',{},h('h2',{class:'sect'},t('propTitle')),h('p',{class:'note'},t('propNote')),h('div',{class:'field'},inp),msg,go);
 }
 function loadAdmin(email){
-  if(S.isOwner){ S.isAdmin=true; return; }
+  if(S.isOwner){ S.isAdmin=true; reMods(); return; }
   if(!email||!S.db) return;
-  S.db.doc('admins/'+String(email).toLowerCase()).get().then(function(x){ if(x.exists){ S.isAdmin=true; if(S.key==='app'&&$('#acct')) fillAccount(); } }).catch(function(){});
-  S.db.doc('owners/'+String(email).toLowerCase()).get().then(function(x){ if(x.exists){ S.isCo=true; S.isAdmin=true; loadRequests(); if(S.key==='app'&&$('#acct')) fillAccount(); updNav(); } }).catch(function(){});
+  S.db.doc('admins/'+String(email).toLowerCase()).get().then(function(x){ if(x.exists){ S.isAdmin=true; reMods(); if(S.key==='app'&&$('#acct')) fillAccount(); } }).catch(function(){});
+  S.db.doc('owners/'+String(email).toLowerCase()).get().then(function(x){ if(x.exists){ S.isCo=true; S.isAdmin=true; reMods(); loadRequests(); if(S.key==='app'&&$('#acct')) fillAccount(); updNav(); } }).catch(function(){});
 }
 function loadAdminList(){
   S.db.collection('admins').get().then(function(q){ S.adminList=q.docs.map(function(d){ return d.id; }).sort(); fillAccount(); }).catch(function(e){ console.error(e); S.adminList=[]; });
@@ -1014,6 +1405,7 @@ function openPublish(){
   var name=h('input',{id:'p-name',type:'text',maxlength:'60',autocomplete:'off'});
   var type=selectEl('p-type',[['mod',t('mod')],['world',t('world')]]);
   var ed=selectEl('p-ed',[['java','Java'],['bedrock','Bedrock']]);
+  var ver=h('input',{id:'p-ver',type:'text',maxlength:'12',list:'p-vers',placeholder:'1.21.4',autocomplete:'off',autocapitalize:'off'});
   var cat=selectEl('p-cat',CAT_KEYS.map(function(k){return [k,CATS[k][L()]];}));
   var desc=h('textarea',{id:'p-desc',rows:'3',maxlength:'400'});
   var link=h('input',{id:'p-link',type:'url',inputmode:'url',placeholder:'https://',autocomplete:'off'});
@@ -1041,7 +1433,7 @@ function openPublish(){
     go.disabled=true;
     try{
       var nChunks=fileObj?Math.ceil(fileObj.size/CHUNK):0;
-      var doc={name:n,type:type.value,edition:ed.value,category:cat.value,desc:desc.value.trim(),link:lk,thumb:thumbKey,author:me(),authorId:S.uid||'',downloads:0,likes:0,createdAt:Date.now()};
+      var doc={name:n,type:type.value,edition:ed.value,category:cat.value,mcVersion:ver.value.trim().replace(/[^0-9a-zA-Z.\-]/g,'').slice(0,12),desc:desc.value.trim(),link:lk,thumb:thumbKey,author:me(),authorId:S.uid||'',downloads:0,likes:0,createdAt:Date.now()};
       if(coverImg) doc.coverImg=coverImg;
       if(fileObj){ doc.fileName=fileObj.name.slice(0,120); doc.fileSize=fileObj.size; doc.fileChunks=nChunks; doc.fileReady=false; }
       var mref=await S.db.collection('mods').add(doc);
@@ -1060,9 +1452,10 @@ function openPublish(){
         }
       }
       sh.close(); toast(t('pubDone'));
+      S.db.collection('followers/'+myLo()+'/users').limit(40).get().then(function(q){ q.docs.forEach(function(d){ var hh=(d.data()||{}).handle; if(hh) pushNotif(hh,'newmod',n,{modId:mref.id}); }); }).catch(function(e){ console.error(e); });
     }catch(ex){ console.error(ex); err.textContent=t('errSave')+(ex&&ex.code?' ('+ex.code+')':''); go.disabled=false; go.textContent=t('pubBtn'); }
   }},
-    field(t('fName'),name),field(t('fType'),type),field(t('fEdition'),ed),field(t('fCat'),cat),field(t('fDesc'),desc),field(t('fLink'),link,t('fLinkHint')),
+    field(t('fName'),name),field(t('fType'),type),field(t('fEdition'),ed),field(x('Versión de Minecraft','Minecraft version'),ver,x('Ej: 1.21.4 o 26.1 (opcional)','e.g. 1.21.4 or 26.1 (optional)')),h('datalist',{id:'p-vers'},MC_VERS.map(function(v){ return h('option',{value:v[0]}); })),field(t('fCat'),cat),field(t('fDesc'),desc),field(t('fLink'),link,t('fLinkHint')),
     h('div',{class:'field'},fileBtn,fileInp,h('div',{style:'display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:6px'},fileNote,fileRm),h('div',{class:'hint'},t('pubFileHint'))),
     h('div',{class:'field'},h('label',{},t('fThumb')),grid,h('div',{class:'hint',style:'margin-top:10px'},t('pubImgOr')),coverBtn,coverInp,coverNote),err,go);
   sh=openSheet(t('pubTitle'),form);
@@ -1252,7 +1645,7 @@ function makeDb(){
 })();
 
 /* ---------- aviso de actualización ---------- */
-var APP_VERSION='2026-12-21-8';
+var APP_VERSION='2026-12-22-1';
 function checkUpdate(){
   if(document.querySelector('.upd')) return;
   fetch('index.html?v='+Date.now(),{cache:'no-store'}).then(function(r){ return r.ok?r.text():''; }).then(function(txt){

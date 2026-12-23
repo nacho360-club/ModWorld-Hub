@@ -793,7 +793,7 @@ function authScreen(mode){
   var links=h('div',{style:'margin-top:14px;display:grid;gap:2px'},
     mode==='login'?lk(t('toSignup'),function(){ S.authMode='signup'; renderShell(); }):null,
     mode==='signup'?lk(t('toLogin'),function(){ S.authMode='login'; renderShell(); }):null,
-    mode==='profile'?lk(t('logout'),function(){ auth.signOut().then(function(){ location.reload(); }); }):lk(t('back'),function(){ S.wantAuth=false; renderShell(); }));
+    mode==='profile'?lk(t('logout'),function(){ dropPush().then(function(){ return auth.signOut(); }).then(function(){ location.reload(); }); }):lk(t('back'),function(){ S.wantAuth=false; renderShell(); }));
   return h('section',{class:'auth'},art('green','art banner'),h('div',{class:'logo'},h('img',{src:'icon-192.png',alt:''}),'ModWorld Hub'),h('p',{class:'sub'},t('tagline')),
     h('div',{class:'box'},h('h2',{},mode==='login'?t('loginTitle'):t('createTitle')),form,links));
 }
@@ -908,7 +908,7 @@ function sysNotify(n){
     if(!document.hidden&&S.view==='notifs') return;
     var title='ModWorld Hub', opts={body:notifBody(n),icon:'icon-192.png',badge:'icon-192.png',tag:'mwh-'+n.id,renotify:false,data:{url:'./'}};
     var plain=function(){ try{ var nt=new Notification(title,opts); nt.onclick=function(){ window.focus(); nt.close(); }; }catch(e){} };
-    if(navigator.serviceWorker&&navigator.serviceWorker.getRegistration) navigator.serviceWorker.getRegistration().then(function(r){ if(r&&r.showNotification) r.showNotification(title,opts); else plain(); }).catch(plain); else plain();
+    if(navigator.serviceWorker&&navigator.serviceWorker.getRegistration) navigator.serviceWorker.getRegistration().then(function(r){ if(r&&r.showNotification) r.showNotification(title,opts); else plain(); try{ caches.open('mwh-shown').then(function(c){ c.put('/shown/'+n.id,new Response('1')); }); }catch(e2){} }).catch(plain); else plain();
   }catch(e){ console.error(e); }
 }
 function notifPermBox(){
@@ -917,8 +917,25 @@ function notifPermBox(){
   if(pm==='granted') return null;
   if(pm==='denied') return h('p',{class:'note'},'🔕 '+x('Tenés los avisos del teléfono bloqueados. Activalos en los ajustes del navegador o de la app.','Phone alerts are blocked. Turn them on in your browser or app settings.'));
   return h('div',{class:'ann'},h('span',{'aria-hidden':'true'},'🔔'),h('div',{class:'at'},h('b',{},x('Recibí avisos en el teléfono','Get alerts on your phone')),h('p',{},x('Te avisamos cuando alguien comente, te siga, te dé Me gusta o te escriba.','We tell you when someone comments, follows you, likes or messages you.')),
-    h('button',{class:'btn btn-accent',type:'button',style:'margin-top:8px',onclick:function(){ try{ var r=Notification.requestPermission(function(){ fillPage(); }); if(r&&r.then) r.then(function(){ fillPage(); }); }catch(e){ console.error(e); } }},x('Activar avisos','Turn on alerts'))));
+    h('button',{class:'btn btn-accent',type:'button',style:'margin-top:8px',onclick:function(){ try{ var done=function(){ fillPage(); enablePush(); }; var r=Notification.requestPermission(done); if(r&&r.then) r.then(done); }catch(e){ console.error(e); } }},x('Activar avisos','Turn on alerts'))));
 }
+
+
+/* ---------- avisos con la app cerrada (FCM + robot de GitHub) ---------- */
+function loadMessaging(){ return new Promise(function(res,rej){ if(window.firebase&&firebase.messaging) return res(); var sc=document.createElement('script'); sc.src='https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging-compat.js'; sc.onload=function(){ res(); }; sc.onerror=rej; document.head.append(sc); }); }
+async function enablePush(){
+  try{
+    if(!S.canWrite||!S.uid||!S.account||!S.db||!('serviceWorker' in navigator)||!canSysNotify()||Notification.permission!=='granted') return;
+    await loadMessaging();
+    var ok=firebase.messaging.isSupported&&firebase.messaging.isSupported(); if(ok&&ok.then) ok=await ok; if(!ok) return;
+    var reg=await navigator.serviceWorker.ready;
+    var tok=await firebase.messaging().getToken({serviceWorkerRegistration:reg}); if(!tok) return;
+    var ref=S.db.doc('pushTokens/'+S.uid), cur=await ref.get();
+    if(cur.exists&&cur.data().token===tok&&cur.data().handle===myLo()) return;
+    await ref.set({token:tok,handle:myLo(),lang:L(),at:Date.now()});
+  }catch(e){ console.error(e); }
+}
+function dropPush(){ try{ if(S.db&&S.uid) return S.db.doc('pushTokens/'+S.uid).delete().catch(function(){}); }catch(e){} return Promise.resolve(); }
 
 /* ---------- alertas (solo las ponen dueño y admins) ---------- */
 var ALERT_KINDS=[['warn','⚠️'],['weird','🕵️'],['info','ℹ️']];
@@ -1121,7 +1138,7 @@ function publishProfile(){
 }
 function startSocial(){
   if(S.socialOn||!S.db||!S.account||!S.canWrite||!S.uid) return; S.socialOn=true;
-  publishProfile();
+  publishProfile(); enablePush();
   S.db.collection('notifs/'+myLo()+'/items').orderBy('at','desc').limit(60).onSnapshot(function(sn){
     S.notifs=sn.docs.map(function(d){ return Object.assign({id:d.id},d.data()); });
     if(!S.ntSeen){ S.ntSeen={}; S.notifs.forEach(function(n){ S.ntSeen[n.id]=1; }); } else S.notifs.forEach(function(n){ if(!S.ntSeen[n.id]){ S.ntSeen[n.id]=1; if(!n.read&&(Date.now()-(n.at||0))<120000) sysNotify(n); } });
@@ -1525,7 +1542,7 @@ function fillAccount(){
     content,
     h('h2',{class:'sect'},t('people')),
     h('div',{class:'list'},cands().map(personRow)),
-    h('button',{class:'linkbtn',type:'button',onclick:function(){ auth.signOut().then(function(){ location.reload(); }); }},t('logout')));
+    h('button',{class:'linkbtn',type:'button',onclick:function(){ dropPush().then(function(){ return auth.signOut(); }).then(function(){ location.reload(); }); }},t('logout')));
 }
 function plink(handle,node){
   if(!handle) return node;
@@ -1906,7 +1923,7 @@ function makeDb(){
 })();
 
 /* ---------- aviso de actualización ---------- */
-var APP_VERSION='2026-12-22-6';
+var APP_VERSION='2026-12-22-7';
 function checkUpdate(){
   if(document.querySelector('.upd')) return;
   fetch('index.html?v='+Date.now(),{cache:'no-store'}).then(function(r){ return r.ok?r.text():''; }).then(function(txt){

@@ -895,6 +895,31 @@ function openSearch(){
 }
 
 
+
+/* ---------- avisos del teléfono (notificaciones del sistema) ---------- */
+function canSysNotify(){ return ('Notification' in window); }
+function notifBody(n){
+  var L2={comment:x('comentó en tu publicación','commented on your post'),reply:x('respondió tu comentario','replied to your comment'),follow:x('empezó a seguirte','started following you'),like:x('le dio Me gusta a tu publicación','liked your post'),message:x('te envió un mensaje','sent you a message'),newmod:x('publicó algo nuevo','posted something new')};
+  return '@'+(n.from||'')+' '+(L2[n.type]||x('te envió un aviso','sent you a notice'))+(n.text&&n.type!=='follow'?': '+n.text:'');
+}
+function sysNotify(n){
+  try{
+    if(!canSysNotify()||Notification.permission!=='granted') return;
+    if(!document.hidden&&S.view==='notifs') return;
+    var title='ModWorld Hub', opts={body:notifBody(n),icon:'icon-192.png',badge:'icon-192.png',tag:'mwh-'+n.id,renotify:false,data:{url:'./'}};
+    var plain=function(){ try{ var nt=new Notification(title,opts); nt.onclick=function(){ window.focus(); nt.close(); }; }catch(e){} };
+    if(navigator.serviceWorker&&navigator.serviceWorker.getRegistration) navigator.serviceWorker.getRegistration().then(function(r){ if(r&&r.showNotification) r.showNotification(title,opts); else plain(); }).catch(plain); else plain();
+  }catch(e){ console.error(e); }
+}
+function notifPermBox(){
+  if(!canSysNotify()) return null;
+  var pm=Notification.permission;
+  if(pm==='granted') return null;
+  if(pm==='denied') return h('p',{class:'note'},'🔕 '+x('Tenés los avisos del teléfono bloqueados. Activalos en los ajustes del navegador o de la app.','Phone alerts are blocked. Turn them on in your browser or app settings.'));
+  return h('div',{class:'ann'},h('span',{'aria-hidden':'true'},'🔔'),h('div',{class:'at'},h('b',{},x('Recibí avisos en el teléfono','Get alerts on your phone')),h('p',{},x('Te avisamos cuando alguien comente, te siga, te dé Me gusta o te escriba.','We tell you when someone comments, follows you, likes or messages you.')),
+    h('button',{class:'btn btn-accent',type:'button',style:'margin-top:8px',onclick:function(){ try{ var r=Notification.requestPermission(function(){ fillPage(); }); if(r&&r.then) r.then(function(){ fillPage(); }); }catch(e){ console.error(e); } }},x('Activar avisos','Turn on alerts'))));
+}
+
 /* ---------- alertas (solo las ponen dueño y admins) ---------- */
 var ALERT_KINDS=[['warn','⚠️'],['weird','🕵️'],['info','ℹ️']];
 function alertLabel(k){ return ({warn:x('Cuidado','Caution'),weird:x('Contenido raro','Suspicious'),info:x('Aviso','Notice')})[k]||x('Aviso','Notice'); }
@@ -1099,6 +1124,7 @@ function startSocial(){
   publishProfile();
   S.db.collection('notifs/'+myLo()+'/items').orderBy('at','desc').limit(60).onSnapshot(function(sn){
     S.notifs=sn.docs.map(function(d){ return Object.assign({id:d.id},d.data()); });
+    if(!S.ntSeen){ S.ntSeen={}; S.notifs.forEach(function(n){ S.ntSeen[n.id]=1; }); } else S.notifs.forEach(function(n){ if(!S.ntSeen[n.id]){ S.ntSeen[n.id]=1; if(!n.read&&(Date.now()-(n.at||0))<120000) sysNotify(n); } });
     S.notifs.forEach(function(n){ if(n.type==='message'&&n.chatId&&n.fromUid&&!(S.chatSeen||{})[n.chatId]){ S.chatSeen=S.chatSeen||{}; S.chatSeen[n.chatId]=1;
       if(!(S.chatList||[]).some(function(c){ return c.chatId===n.chatId; })) S.db.doc('userChats/'+S.uid+'/items/'+n.chatId).set({with:n.from,chatId:n.chatId,at:n.at}).catch(function(e){ console.error(e); }); } });
     updNav(); if(S.view==='notifs') fillPage();
@@ -1380,7 +1406,7 @@ function fillPage(){
   } else if(v==='notifs'){
     var nt=S.ntTab||'alerts', unreadMsgs=(S.notifs||[]).filter(function(n){ return n.type==='message'&&!n.read; }).length;
     var tabs2=h('div',{class:'tabs',style:'margin-bottom:14px'},[['alerts','🔔 '+x('Avisos','Alerts')],['msgs','✉️ '+x('Mensajes','Messages')+(unreadMsgs?' ('+unreadMsgs+')':'')]].map(function(it){ return h('button',{type:'button',class:'tab'+(nt===it[0]?' on':''),'aria-pressed':nt===it[0]?'true':'false',onclick:function(){ S.ntTab=it[0]; fillPage(); }},it[1]); }));
-    if(nt==='msgs') kids=[tabs2].concat(chatsView());
+    if(nt==='msgs') kids=[notifPermBox(),tabs2].concat(chatsView()).filter(Boolean);
     else{
       var items=[];
       var mine2=(S.notifs||[]).filter(function(n){ return n.type!=='message'; });
@@ -1389,7 +1415,7 @@ function fillPage(){
       if(S.ann&&S.ann.text) items.push(h('div',{class:'nt'},h('span',{'aria-hidden':'true'},'📣'),h('div',{class:'at'},h('b',{},S.ann.title||t('ntAnn')),h('p',{},S.ann.text))));
       if(boss()&&S.requests&&S.requests.length) items.push(h('div',{class:'nt'},h('span',{'aria-hidden':'true'},'🔔'),h('div',{class:'at'},h('b',{},t('ntReq')+' · '+S.requests.length),h('button',{class:'btn btn-ghost',type:'button',style:'margin-top:8px',onclick:function(){ showView('account'); }},t('ntOpen')))));
       S.notifPrev.forEach(function(m){ items.push(h('div',{class:'nt'},h('span',{'aria-hidden':'true'},'🆕'),h('div',{class:'at'},h('b',{},m.name||'—'),h('p',{},t('ntNew')+' ',h('button',{class:'authorbtn',type:'button',onclick:function(){ openProfile(m.author); }},'@'+(m.author||'')))),h('button',{class:'btn btn-ghost',type:'button',onclick:function(){ openMod(m); }},t('ntOpen')))); });
-      kids=[tabs2].concat(items.length?items:[emptyState('🔔',t('ntNone'),x('Acá vas a ver comentarios, seguidores y mensajes.','Comments, followers and messages will show up here.'))]);
+      kids=[notifPermBox(),tabs2].filter(Boolean).concat(items.length?items:[emptyState('🔔',t('ntNone'),x('Acá vas a ver comentarios, seguidores y mensajes.','Comments, followers and messages will show up here.'))]);
     }
   }
   root.replaceChildren.apply(root,kids.filter(Boolean));
@@ -1880,7 +1906,7 @@ function makeDb(){
 })();
 
 /* ---------- aviso de actualización ---------- */
-var APP_VERSION='2026-12-22-5';
+var APP_VERSION='2026-12-22-6';
 function checkUpdate(){
   if(document.querySelector('.upd')) return;
   fetch('index.html?v='+Date.now(),{cache:'no-store'}).then(function(r){ return r.ok?r.text():''; }).then(function(txt){

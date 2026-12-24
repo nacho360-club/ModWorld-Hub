@@ -1536,6 +1536,7 @@ function fillAccount(){
   root.replaceChildren(
     h('section',{},myBanner(a),
       h('div',{class:'prof-row'},myAvatar(a,92),h('div',{class:'ident'},h('div',{class:'nameline'},h('h1',{},a.display||me()),boss()?badge('own',26):null,ver?badge('ver',24):null,(S.isAdmin&&!S.isOwner)?badge('adm',24):null),h('div',{class:'handle'},'@'+me()),a.bio?h('p',{class:'bio'},a.bio):null))),
+    alertEl(userAlert(me())),
     h('section',{class:'counts'},[['downloads','cDown'],['likes','cLikes'],['followers','cFol'],['following','cFing']].map(function(p){ return h('div',{class:'count'},h('b',{},fmt(T[p[0]])),h('span',{},t(p[1]))); })),
     h('div',{class:'stack'},S.isOwner?h('button',{class:'btn btn-green mega',type:'button',onclick:openMore},t('more')):null,boss()?h('button',{class:'btn btn-ghost',type:'button',onclick:openAnnounce},t('annBtn')):null,S.isAdmin?h('button',{class:'btn btn-ghost',type:'button',onclick:openAdmin},x('🛠️ Panel de administración','🛠️ Admin panel')):null,h('button',{class:'btn btn-ghost',type:'button',onclick:openMails},t('mailsBtn')+((S.isOwner&&S.requests&&S.requests.length)?' 🔔 '+S.requests.length:''))),
     h('div',{class:'tabs'},tabBtn('mod',t('tabMod')),tabBtn('world',t('tabWorld')),tabBtn('verify',t('tabVer'))),
@@ -1923,7 +1924,7 @@ function makeDb(){
 })();
 
 /* ---------- aviso de actualización ---------- */
-var APP_VERSION='2026-12-22-7';
+var APP_VERSION='2026-12-23-1';
 function checkUpdate(){
   if(document.querySelector('.upd')) return;
   fetch('index.html?v='+Date.now(),{cache:'no-store'}).then(function(r){ return r.ok?r.text():''; }).then(function(txt){

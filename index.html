@@ -392,6 +392,11 @@ body{background-image:radial-gradient(110% 46% at 50% -8%,color-mix(in srgb,var(
 .al-warn{--al:#f5a524}.al-weird{--al:#ff5d73}.al-info{--al:#38bdf8}
 .card>.alertbar{margin:10px 14px 0}
 .warnico{margin-left:4px}
+
+/* ===== solicitudes de admins (el dueño tiene que aceptar) ===== */
+.reqcard{display:flex;flex-direction:column;gap:6px;padding:14px;border:1px solid var(--line);border-radius:16px;background:var(--card);box-shadow:var(--shadow-s);margin-bottom:10px}
+.reqcard p{margin:0;overflow-wrap:anywhere}
+.tabs{overflow-x:auto;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}.tabs .tab{white-space:nowrap}
 /* tablet y computadora */
 @media (min-width:640px){.wrap{max-width:820px}.nav-in{max-width:820px}.fscroll{margin:0;padding-left:0;padding-right:0}}
 @media (min-width:960px){.wrap{max-width:1080px}.nav-in{max-width:1080px}.list.two{grid-template-columns:repeat(3,minmax(0,1fr))}.fslide{flex-basis:440px}.sheet.full{max-width:900px;margin:0 auto;border-left:1px solid var(--line);border-right:1px solid var(--line)}}
@@ -899,7 +904,7 @@ function openSearch(){
 /* ---------- avisos del teléfono (notificaciones del sistema) ---------- */
 function canSysNotify(){ return ('Notification' in window); }
 function notifBody(n){
-  var L2={comment:x('comentó en tu publicación','commented on your post'),reply:x('respondió tu comentario','replied to your comment'),follow:x('empezó a seguirte','started following you'),like:x('le dio Me gusta a tu publicación','liked your post'),message:x('te envió un mensaje','sent you a message'),newmod:x('publicó algo nuevo','posted something new')};
+  var L2={comment:x('comentó en tu publicación','commented on your post'),reply:x('respondió tu comentario','replied to your comment'),follow:x('empezó a seguirte','started following you'),like:x('le dio Me gusta a tu publicación','liked your post'),message:x('te envió un mensaje','sent you a message'),newmod:x('publicó algo nuevo','posted something new'),request:x('pidió tu aprobación','asked for your approval'),decision:x('respondió tu pedido','answered your request')};
   return '@'+(n.from||'')+' '+(L2[n.type]||x('te envió un aviso','sent you a notice'))+(n.text&&n.type!=='follow'?': '+n.text:'');
 }
 function sysNotify(n){
@@ -938,6 +943,76 @@ async function enablePush(){
 function dropPush(){ try{ if(S.db&&S.uid) return S.db.doc('pushTokens/'+S.uid).delete().catch(function(){}); }catch(e){} return Promise.resolve(); }
 
 
+
+/* ---------- los admins piden permiso; el dueño acepta o rechaza ---------- */
+function needsOk(){ return !!(S.isAdmin&&!boss()); }
+function pendingReqs(){ return (S.reqs||[]).filter(function(r){ return r.status==='pending'; }); }
+function pendBadge(){ var n=boss()?pendingReqs().length:0; return n?' 📨 '+n:''; }
+async function sendRequest(type,label,payload){
+  var d={type:type,label:String(label||'').slice(0,140),payload:payload||{},byHandle:me(),byUid:S.uid,at:Date.now(),status:'pending'};
+  await S.db.collection('actionRequests').add(d);
+  pushNotif(USER,'request',d.label);
+  toast(x('📨 Enviado al dueño. Se hace cuando lo acepte.','📨 Sent to the owner. It happens once they accept.'));
+}
+function findMod(id){ return (S.allMods||[]).filter(function(m){ return m.id===id; })[0]; }
+async function execRequest(r){
+  var p=r.payload||{};
+  switch(r.type){
+    case 'hide': case 'show': await S.db.doc('mods/'+p.modId).update({hidden:r.type==='hide'}); break;
+    case 'delMod': { var n=Number(p.chunks)||0; for(var i=0;i<n;i++){ try{ await S.db.doc('mods/'+p.modId+'/files/'+i).delete(); }catch(e){ console.error(e); } } await S.db.doc('mods/'+p.modId).delete(); break; }
+    case 'delComment': await S.db.doc('mods/'+p.modId+'/comments/'+p.cid).delete(); bumpField(findMod(p.modId),'commentCount',-1); break;
+    case 'suspend': await S.db.doc('suspended/'+p.uid).set({handle:p.handle,at:Date.now(),until:p.dur?Date.now()+p.dur:0,reason:p.reason}); try{ await S.db.doc('suspendedLog/'+p.uid).set({handle:p.handle,by:r.byHandle,byUid:r.byUid,at:Date.now()}); }catch(e2){ console.error(e2); } break;
+    case 'unsuspend': await unsuspendNow(p.uid); break;
+    case 'alertMod': await S.db.doc('mods/'+p.modId).update({alert:p.alert?Object.assign({},p.alert,{by:r.byHandle}):null}); break;
+    case 'alertUser': { var lo=String(p.handle).toLowerCase(); if(p.alert) await S.db.doc('alerts/'+lo).set({handle:p.handle,kind:p.alert.kind,text:p.alert.text,by:r.byHandle,at:Date.now()}); else await S.db.doc('alerts/'+lo).delete(); break; }
+    case 'verify': await S.db.doc('verified/'+p.key).set({at:Date.now()}); break;
+    case 'unverify': await S.db.doc('verified/'+p.key).delete(); break;
+    default: throw new Error('unknown request');
+  }
+}
+async function decideRequest(r,ok){
+  if(ok) await execRequest(r);
+  await S.db.doc('actionRequests/'+r.id).update({status:ok?'approved':'rejected',decidedBy:me(),decidedAt:Date.now()});
+  pushNotif(r.byHandle,'decision',(ok?'✅ ':'❌ ')+r.label);
+}
+function reqCards(list,canDecide){
+  return list.map(function(r){
+    var st=r.status||'pending', tag=st==='approved'?'✅ '+x('Aceptada','Accepted'):st==='rejected'?'❌ '+x('Rechazada','Rejected'):'⏳ '+x('Pendiente','Pending');
+    var err=h('p',{class:'err',role:'alert'}), go=null, no=null;
+    function run(ok){ go.disabled=true; no.disabled=true; err.textContent=''; decideRequest(r,ok).then(function(){ toast(ok?x('Aceptada y hecha ✅','Accepted and done ✅'):x('Rechazada','Rejected')); }).catch(function(e){ console.error(e); err.textContent=errMsg(e); go.disabled=false; no.disabled=false; }); }
+    if(canDecide&&st==='pending'){
+      go=h('button',{class:'btn btn-accent',type:'button',onclick:function(){ run(true); }},'✅ '+x('Aceptar','Accept'));
+      no=h('button',{class:'btn btn-ghost',type:'button',onclick:function(){ run(false); }},'❌ '+x('Rechazar','Reject'));
+    }
+    return h('div',{class:'reqcard'},h('div',{class:'ph'},'📨 @'+(r.byHandle||'')+' · '+ago(r.at)+' · '+tag),h('p',{},r.label||''),err,go?h('div',{class:'dact'},go,no):null);
+  });
+}
+function actBox(){
+  var l=pendingReqs();
+  return [h('h3',{class:'dh'},'📨 '+x('Solicitudes de admins','Admin requests')+(l.length?' ('+l.length+')':'')),
+    l.length?h('div',{},reqCards(l,true)):h('p',{class:'note'},x('No hay nada para aceptar.','Nothing to approve.'))];
+}
+function reqChanged(){
+  try{ updNav(); if(S.view==='account'&&$('#acct')) fillAccount(); if(S.admRepaint) S.admRepaint(); if(S.mailsRepaint) S.mailsRepaint(); }catch(e){ console.error(e); }
+}
+function startReqs(){
+  if(!S.isAdmin||!S.canWrite||!S.uid||!S.db) return;
+  var mode=boss()?'boss':'adm'; if(S.reqMode===mode) return;
+  if(S.reqUnsub){ try{ S.reqUnsub(); }catch(e){} }
+  S.reqMode=mode;
+  var q=mode==='boss'?S.db.collection('actionRequests').where('status','==','pending'):S.db.collection('actionRequests').where('byUid','==',S.uid);
+  S.reqUnsub=q.onSnapshot(function(sn){ S.reqs=sn.docs.map(function(d){ return Object.assign({id:d.id},d.data()); }).sort(function(a,b){ return (b.at||0)-(a.at||0); }); reqChanged(); },function(e){ console.error(e); });
+}
+async function unsuspendNow(uid){ await S.db.doc('suspended/'+uid).delete(); try{ await S.db.doc('suspendedLog/'+uid).delete(); }catch(e){} }
+async function unsuspend(uid,handle){
+  if(needsOk()){ await sendRequest('unsuspend',x('Quitar la suspensión a @','Remove suspension of @')+handle,{uid:uid,handle:handle}); return false; }
+  await unsuspendNow(uid); return true;
+}
+async function setHidden(mod,val){
+  if(needsOk()){ await sendRequest(val?'hide':'show',(val?x('Ocultar','Hide'):x('Mostrar','Show'))+' «'+(mod.name||'')+'»',{modId:mod.id}); return false; }
+  await S.db.doc('mods/'+mod.id).update({hidden:val}); mod.hidden=val; reMods(); return true;
+}
+
 /* ---------- suspensiones con tiempo y motivo ---------- */
 function banActive(b){ return !!b&&(!Number(b.until)||Number(b.until)>Date.now()); }
 function untilText(b){ return !Number(b.until)?x('para siempre','forever'):new Date(Number(b.until)).toLocaleString(L()==='en'?'en-US':'es-AR',{dateStyle:'medium',timeStyle:'short'}); }
@@ -947,7 +1022,6 @@ function banBox(b,log){
     log&&log.by?h('p',{style:'opacity:.85'},'👤 '+x('Suspendida por: @','Suspended by: @')+log.by+' '+x('(solo lo ves vos)','(only you see this)')):null));
 }
 function uidOfHandle(lo,pr){ var u=(S.users||[]).filter(function(z){ return String(z.username||'').toLowerCase()===lo; })[0]; return (u&&u.uid)||(pr&&pr.uid)||''; }
-async function unsuspend(uid){ await S.db.doc('suspended/'+uid).delete(); try{ await S.db.doc('suspendedLog/'+uid).delete(); }catch(e){} }
 function openSuspendEditor(tg){
   if(!S.isAdmin||!S.canWrite||!tg.uid) return;
   var sh, perm=false, unit='d';
@@ -959,9 +1033,10 @@ function openSuspendEditor(tg){
   go.onclick=async function(){
     var reason=why.value.trim(); if(!reason){ err.textContent=x('Escribí el motivo.','Write the reason.'); return; }
     var n=Math.floor(Number(num.value)); if(!perm&&(!(n>=1))){ err.textContent=x('Poné un número de 1 o más.','Enter a number of 1 or more.'); return; }
-    var ms={m:60000,h:3600000,d:86400000}[unit], until=perm?0:Date.now()+n*ms;
+    var ms={m:60000,h:3600000,d:86400000}[unit], dur=perm?0:n*ms, until=perm?0:Date.now()+dur;
     go.disabled=true; err.textContent='';
     try{
+      if(needsOk()){ await sendRequest('suspend',x('Suspender a @','Suspend @')+tg.handle+' · '+(perm?x('para siempre','forever'):n+' '+({m:x('min','min'),h:x('h','h'),d:x('días','days')})[unit])+' · '+reason.slice(0,60),{uid:tg.uid,handle:tg.handle,dur:dur,reason:reason.slice(0,200)}); sh.close(); return; }
       await S.db.doc('suspended/'+tg.uid).set({handle:tg.handle,at:Date.now(),until:until,reason:reason.slice(0,200)});
       try{ await S.db.doc('suspendedLog/'+tg.uid).set({handle:tg.handle,by:me(),byUid:S.uid,at:Date.now()}); }catch(e2){ console.error(e2); }
       toast(x('Cuenta suspendida','Account suspended')); sh.close(); if(tg.after) setTimeout(tg.after,60);
@@ -971,7 +1046,7 @@ function openSuspendEditor(tg){
     h('p',{class:'note'},x('Vas a suspender a @','You are about to suspend @')+tg.handle+x('. No se borra nada: la persona puede entrar y ver el motivo, pero no puede publicar, comentar ni escribir hasta que termine el tiempo.','. Nothing is deleted: they can open the app and see the reason, but cannot post, comment or write until the time ends.')),
     h('div',{class:'field'},h('label',{for:'sp-n'},x('Por cuánto tiempo','For how long')),num,units),
     h('div',{class:'field'},h('label',{for:'sp-r'},x('Motivo de la suspensión','Reason for the suspension')),why),
-    h('p',{class:'note'},'👤 '+x('Suspende: @','Suspended by: @')+me()+' '+x('(solo lo ves vos)','(only you see this)')),
+    h('p',{class:'note'},needsOk()?'📨 '+x('Tu pedido le llega al dueño. La cuenta se suspende cuando él lo acepte.','Your request goes to the owner. The account is suspended once they accept.'):'👤 '+x('Suspende: @','Suspended by: @')+me()+' '+x('(solo lo ves vos)','(only you see this)')),
     err,h('div',{class:'dact'},go)));
 }
 
@@ -996,6 +1071,7 @@ function openAlertEditor(tg){
   async function save(a){
     go.disabled=true; if(rm) rm.disabled=true;
     try{
+      if(needsOk()){ await sendRequest(tg.type==='mod'?'alertMod':'alertUser',(a?x('Poner alerta en ','Set alert on '):x('Quitar alerta de ','Remove alert from '))+(tg.type==='mod'?'«'+(tg.m.name||'')+'»':'@'+tg.handle)+(a&&a.text?': '+a.text.slice(0,60):''),tg.type==='mod'?{modId:tg.m.id,alert:a}:{handle:tg.handle,alert:a}); sh.close(); return; }
       if(tg.type==='mod'){ await S.db.doc('mods/'+tg.m.id).update({alert:a}); tg.m.alert=a; reMods(); }
       else{ var lo=String(tg.handle).toLowerCase(); if(a) await S.db.doc('alerts/'+lo).set({handle:tg.handle,kind:a.kind,text:a.text,by:a.by,at:a.at}); else await S.db.doc('alerts/'+lo).delete(); S.userAlerts=S.userAlerts||{}; if(a) S.userAlerts[lo]=a; else delete S.userAlerts[lo]; }
       toast(a?x('Alerta puesta','Alert set'):x('Alerta quitada','Alert removed')); sh.close(); refresh(); if(tg.after) setTimeout(tg.after,60);
@@ -1118,6 +1194,7 @@ function askDelete(m,parent){
   var yes=h('button',{class:'btn btn-danger',type:'button',onclick:async function(){
     yes.disabled=true; err.textContent='';
     try{
+      if(needsOk()&&!(m.authorId&&m.authorId===S.uid)){ await sendRequest('delMod',x('Borrar «','Delete «')+(m.name||'')+'»',{modId:m.id,chunks:Number(m.fileChunks)||0}); sh.close(); if(parent) parent.close(); return; }
       var n=Number(m.fileChunks)||0;
       for(var i=0;i<n;i++){ try{ await S.db.doc('mods/'+m.id+'/files/'+i).delete(); }catch(e){ console.error(e); } }
       await S.db.doc('mods/'+m.id).delete();
@@ -1125,7 +1202,7 @@ function askDelete(m,parent){
       sh.close(); if(parent) parent.close(); refresh(); toast(t('mdDone'));
     }catch(x){ console.error(x); yes.disabled=false; err.textContent=t('errSave')+(x&&x.code?' ('+x.code+')':''); }
   }},icon('trash',{size:16}),' '+t('mdDel'));
-  sh=openSheet(m.name||'—',h('div',{class:'detail'},h('p',{},t('mdAsk')),err,h('div',{class:'dact'},yes,h('button',{class:'btn btn-ghost',type:'button',onclick:function(){ sh.close(); }},t('mdNo')))));
+  sh=openSheet(m.name||'—',h('div',{class:'detail'},h('p',{},t('mdAsk')),(needsOk()&&!(m.authorId&&m.authorId===S.uid))?h('p',{class:'note'},'📨 '+x('Como admin, esto le llega al dueño y se borra cuando lo acepte.','As an admin, this goes to the owner and is deleted once they accept.')):null,err,h('div',{class:'dact'},yes,h('button',{class:'btn btn-ghost',type:'button',onclick:function(){ sh.close(); }},t('mdNo')))));
 }
 function modMeta(m){ return [m.type==='world'?t('world'):t('mod'),m.edition==='bedrock'?'Bedrock':'Java',(CATS[m.category]?CATS[m.category][L()]:(m.category||'')),m.mcVersion].filter(Boolean).join(' · '); }
 function likeBtn(m,after){
@@ -1163,7 +1240,7 @@ function pushNotif(toHandle,type,text,extra){
 function visibleMods(){
   return (S.allMods||[]).filter(function(m){ return !m.hidden||S.isAdmin||(m.authorId&&m.authorId===S.uid); });
 }
-function reMods(){ S.mods=visibleMods(); }
+function reMods(){ S.mods=visibleMods(); startReqs(); }
 
 /* ---- perfil público + sociales ---- */
 var pubTimer;
@@ -1274,7 +1351,7 @@ function openMod(m0){
     h('div',{class:'dact'},dlControl(m),likeBtn(m),canDelete(m)?h('button',{class:'btn btn-danger',type:'button',onclick:function(){ askDelete(m,sh); }},icon('trash',{size:16}),' '+t('mdDel')):null,
       real&&!mine?h('button',{class:'btn btn-ghost',type:'button',onclick:function(){ openReport({type:'mod',modId:m.id,targetHandle:m.author,label:m.name}); }},'🚩 '+x('Denunciar','Report')):null,
       (real&&S.isAdmin&&S.canWrite)?h('button',{class:'btn btn-ghost',type:'button',onclick:function(){ openAlertEditor({type:'mod',m:cur(),after:function(){ sh.close(); setTimeout(function(){ openMod(cur()); },60); }}); }},'⚠️ '+(m.alert?x('Editar alerta','Edit alert'):x('Poner alerta','Set alert'))):null,
-      (real&&S.canWrite&&(mine||S.isAdmin))?h('button',{class:'btn btn-ghost',type:'button',onclick:async function(){ try{ var ts=Date.now(); await S.db.doc('mods/'+m.id).update({updatedAt:ts}); m.updatedAt=ts; toast(x('Marcada como ACTUALIZADO 🔄','Marked as UPDATED 🔄')); }catch(e){ console.error(e); toast(errMsg(e)); } }},'🔄 '+x('Marcar actualizado','Mark updated')):null),
+      (real&&S.canWrite&&(mine||boss()))?h('button',{class:'btn btn-ghost',type:'button',onclick:async function(){ try{ var ts=Date.now(); await S.db.doc('mods/'+m.id).update({updatedAt:ts}); m.updatedAt=ts; toast(x('Marcada como ACTUALIZADO 🔄','Marked as UPDATED 🔄')); }catch(e){ console.error(e); toast(errMsg(e)); } }},'🔄 '+x('Marcar actualizado','Mark updated')):null),
     h('h3',{class:'dh'},t('descTitle')),
     h('p',{class:'ddesc'},m.desc||t('noDesc')),
     rateBox,
@@ -1298,7 +1375,7 @@ function commentsBox(m,reg){
         h('div',{class:'cmact'},
           isReply?null:h('button',{class:'linkbtn',type:'button',onclick:function(){ setReply(c); }},x('Responder','Reply')),
           mineC?null:h('button',{class:'linkbtn',type:'button',onclick:function(){ openReport({type:'comment',modId:m.id,commentId:c.id,targetHandle:c.handle,label:c.text.slice(0,60)}); }},'🚩'),
-          (mineC||S.isAdmin)?h('button',{class:'linkbtn',type:'button',onclick:async function(){ try{ await S.db.doc('mods/'+m.id+'/comments/'+c.id).delete(); bumpField(m,'commentCount',-1); }catch(e){ console.error(e); toast(errMsg(e)); } }},'🗑️'):null)));
+          (mineC||S.isAdmin)?h('button',{class:'linkbtn',type:'button',onclick:async function(){ try{ if(!mineC&&needsOk()){ await sendRequest('delComment',x('Borrar un comentario de @','Delete a comment by @')+(c.handle||'')+x(' en «',' on «')+(m.name||'')+'»',{modId:m.id,cid:c.id}); return; } await S.db.doc('mods/'+m.id+'/comments/'+c.id).delete(); bumpField(m,'commentCount',-1); }catch(e){ console.error(e); toast(errMsg(e)); } }},'🗑️'):null)));
   }
   function paint(){
     var tops=all.filter(function(c){ return !c.parent; }), kids=[];
@@ -1343,7 +1420,7 @@ function openProfile(handle){
       (S.account&&S.canWrite)?h('button',{class:'btn btn-ghost',type:'button',onclick:function(){ sh.close(); openChat(handle); }},'✉️ '+x('Mensaje','Message')):null,
       (S.account&&S.canWrite)?h('button',{class:'btn btn-ghost',type:'button',onclick:function(){ openReport({type:'user',targetHandle:handle,label:'@'+handle}); }},'🚩'):null,
       (S.isAdmin&&S.canWrite)?h('button',{class:'btn btn-ghost',type:'button',onclick:function(){ openAlertEditor({type:'user',handle:handle,after:function(){ sh.close(); setTimeout(function(){ openProfile(handle); },60); }}); }},'⚠️ '+(userAlert(handle)?x('Editar alerta','Edit alert'):x('Alerta','Alert'))):null,
-      (S.isAdmin&&S.canWrite&&lo!==USER.toLowerCase()&&lo!==myLo()&&uidOfHandle(lo,pr))?(banActive(ban)?h('button',{class:'btn btn-accent',type:'button',onclick:async function(){ try{ await unsuspend(uidOfHandle(lo,pr)); ban=null; banLog=null; toast(x('Suspensión quitada','Suspension removed')); paintFollow(); paint(); }catch(e){ console.error(e); toast(errMsg(e)); } }},'✅ '+x('Quitar suspensión','Remove suspension')):h('button',{class:'btn btn-ghost',type:'button',onclick:function(){ openSuspendEditor({handle:handle,uid:uidOfHandle(lo,pr),after:loadBan}); }},'🚫 '+x('Suspender cuenta','Suspend account'))):null].filter(Boolean));
+      (S.isAdmin&&S.canWrite&&lo!==USER.toLowerCase()&&lo!==myLo()&&uidOfHandle(lo,pr))?(banActive(ban)?h('button',{class:'btn btn-accent',type:'button',onclick:async function(){ try{ if(await unsuspend(uidOfHandle(lo,pr),handle)){ ban=null; banLog=null; toast(x('Suspensión quitada','Suspension removed')); paintFollow(); paint(); } }catch(e){ console.error(e); toast(errMsg(e)); } }},'✅ '+x('Quitar suspensión','Remove suspension')):h('button',{class:'btn btn-ghost',type:'button',onclick:function(){ openSuspendEditor({handle:handle,uid:uidOfHandle(lo,pr),after:loadBan}); }},'🚫 '+x('Suspender cuenta','Suspend account'))):null].filter(Boolean));
   }
   function paint(){
     var name=(pr&&pr.display)||(isMain?'Ignacio':handle), key=(pr&&pr.avatar)||(isMain?'hero':hashKey(lo));
@@ -1431,7 +1508,7 @@ function rankView(){
   return [pills,rows.length?h('div',{class:'rklist'},rows):emptyState('🏆',x('Todavía no hay datos para este ranking.','No data for this ranking yet.'))];
 }
 function notifRow(n){
-  var T={comment:['💬',x('comentó en tu publicación','commented on your post')],reply:['↩️',x('respondió tu comentario','replied to your comment')],like:['❤️',x('le dio Me gusta a tu publicación','liked your post')],follow:['👤',x('empezó a seguirte','started following you')],message:['✉️',x('te envió un mensaje','sent you a message')],newmod:['🆕',x('publicó algo nuevo','posted something new')],update:['🔄',x('Novedad','Update')]}[n.type]||['🔔',''];
+  var T={comment:['💬',x('comentó en tu publicación','commented on your post')],reply:['↩️',x('respondió tu comentario','replied to your comment')],like:['❤️',x('le dio Me gusta a tu publicación','liked your post')],follow:['👤',x('empezó a seguirte','started following you')],message:['✉️',x('te envió un mensaje','sent you a message')],newmod:['🆕',x('publicó algo nuevo','posted something new')],update:['🔄',x('Novedad','Update')],request:['📨',x('pidió tu aprobación','asked for your approval')],decision:['📬',x('respondió tu pedido','answered your request')]}[n.type]||['🔔',''];
   var mod=n.modId?S.mods.filter(function(m){ return m.id===n.modId; })[0]:null;
   return h('button',{type:'button',class:'nt ntb'+(n.read?'':' unread'),onclick:function(){
     if(!n.read) S.db.doc('notifs/'+myLo()+'/items/'+n.id).update({read:true}).catch(function(){});
@@ -1500,7 +1577,7 @@ function toggleTheme(){
 function openAdmin(){
   if(!S.isAdmin) return;
   var tab=S.admTab||'sum', body=h('div',{class:'detail'}), sh, reports=null, susp=null;
-  function tabs(){ return h('div',{class:'tabs',style:'margin-bottom:12px'},[['sum','📊 '+x('Resumen','Summary')],['users','👥 '+x('Usuarios','Users')],['posts','📦 '+x('Posts','Posts')],['reps','🚩 '+x('Denuncias','Reports')]].map(function(it){ return h('button',{type:'button',class:'tab'+(tab===it[0]?' on':''),onclick:function(){ tab=it[0]; S.admTab=tab; paint(); }},it[1]+(it[0]==='reps'&&reports?' ('+reports.filter(function(r){ return r.status==='open'; }).length+')':'')); })); }
+  function tabs(){ return h('div',{class:'tabs',style:'margin-bottom:12px'},[['sum','📊 '+x('Resumen','Summary')],['users','👥 '+x('Usuarios','Users')],['posts','📦 '+x('Posts','Posts')],['req','📨 '+x('Pedidos','Requests')+(boss()&&pendingReqs().length?' ('+pendingReqs().length+')':'')],['reps','🚩 '+x('Denuncias','Reports')]].map(function(it){ return h('button',{type:'button',class:'tab'+(tab===it[0]?' on':''),onclick:function(){ tab=it[0]; S.admTab=tab; paint(); }},it[1]+(it[0]==='reps'&&reports?' ('+reports.filter(function(r){ return r.status==='open'; }).length+')':'')); })); }
   function loadReports(){ return S.db.collection('reports').orderBy('at','desc').limit(100).get().then(function(q){ reports=q.docs.map(function(d){ return Object.assign({id:d.id},d.data()); }); paint(); }).catch(function(e){ console.error(e); reports=[]; paint(); }); }
   function loadSusp(){ return S.db.collection('suspended').get().then(function(q){ susp={}; q.docs.forEach(function(d){ if(banActive(d.data())) susp[d.id]=1; }); paint(); }).catch(function(e){ console.error(e); susp={}; paint(); }); }
   var all=function(){ return S.allMods||[]; };
@@ -1518,13 +1595,17 @@ function openAdmin(){
       else kids.push(h('div',{class:'list'},S.users.slice().sort(function(a,b){ return ((susp[b.uid]?1:0)-(susp[a.uid]?1:0))||String(a.username).localeCompare(String(b.username)); }).map(function(u){
         var off=!!susp[u.uid], n=all().filter(function(m){ return m.authorId===u.uid; }).length;
         return h('div',{class:'person'},h('button',{class:'plink',type:'button',style:'flex:1',onclick:function(){ openProfile(u.username); }},h('div',{class:'pi'},h('div',{class:'pn'},'@'+u.username,off?h('span',{class:'tag',style:'margin-left:6px'},x('SUSPENDIDA','SUSPENDED')):null),h('div',{class:'ph'},n+' '+x('publicaciones','posts')))),
-          h('button',{class:'btn '+(off?'btn-accent':'btn-ghost'),type:'button',onclick:async function(){ try{ if(off){ await unsuspend(u.uid); delete susp[u.uid]; paint(); } else openSuspendEditor({handle:u.username,uid:u.uid,after:loadSusp}); }catch(e){ console.error(e); toast(errMsg(e)); } }},off?x('Reactivar','Reactivate'):x('Suspender','Suspend')),h('button',{class:'btn btn-ghost',type:'button','aria-label':x('Alerta','Alert'),onclick:function(){ openAlertEditor({type:'user',handle:u.username,after:paint}); }},userAlert(u.username)?'⚠️✎':'⚠️'));
+          h('button',{class:'btn '+(off?'btn-accent':'btn-ghost'),type:'button',onclick:async function(){ try{ if(off){ if(await unsuspend(u.uid,u.username)){ delete susp[u.uid]; paint(); } } else openSuspendEditor({handle:u.username,uid:u.uid,after:loadSusp}); }catch(e){ console.error(e); toast(errMsg(e)); } }},off?x('Reactivar','Reactivate'):x('Suspender','Suspend')),h('button',{class:'btn btn-ghost',type:'button','aria-label':x('Alerta','Alert'),onclick:function(){ openAlertEditor({type:'user',handle:u.username,after:paint}); }},userAlert(u.username)?'⚠️✎':'⚠️'));
       })));
     } else if(tab==='posts'){
       kids.push(h('div',{class:'list'},all().slice().sort(function(a,b){ return (b.createdAt||0)-(a.createdAt||0); }).map(function(m){
         return h('div',{class:'person'},h('button',{class:'plink',type:'button',style:'flex:1',onclick:function(){ openMod(m); }},h('div',{class:'pi'},h('div',{class:'pn'},m.name||'—',m.hidden?h('span',{class:'tag',style:'margin-left:6px'},x('OCULTA','HIDDEN')):null),h('div',{class:'ph'},'@'+m.author+' · ⬇️'+fmt(m.downloads||0)+' · 👁️'+fmt(m.views||0)))),
-          h('button',{class:'btn '+(m.hidden?'btn-accent':'btn-ghost'),type:'button',onclick:async function(){ try{ await S.db.doc('mods/'+m.id).update({hidden:!m.hidden}); m.hidden=!m.hidden; reMods(); paint(); }catch(e){ console.error(e); toast(errMsg(e)); } }},m.hidden?x('Mostrar','Show'):x('Ocultar','Hide')),h('button',{class:'btn btn-ghost',type:'button','aria-label':x('Alerta','Alert'),onclick:function(){ openAlertEditor({type:'mod',m:m,after:paint}); }},m.alert?'⚠️✎':'⚠️'));
+          h('button',{class:'btn '+(m.hidden?'btn-accent':'btn-ghost'),type:'button',onclick:async function(){ try{ await setHidden(m,!m.hidden); paint(); }catch(e){ console.error(e); toast(errMsg(e)); } }},m.hidden?x('Mostrar','Show'):x('Ocultar','Hide')),h('button',{class:'btn btn-ghost',type:'button','aria-label':x('Alerta','Alert'),onclick:function(){ openAlertEditor({type:'mod',m:m,after:paint}); }},m.alert?'⚠️✎':'⚠️'));
       })));
+    } else if(tab==='req'){
+      var rl=(S.reqs||[]).filter(function(r){ return boss()?r.status==='pending':true; });
+      kids.push(h('p',{class:'note'},boss()?x('Los admins piden tu permiso para hacer estas cosas. Si aceptás, se hace en el momento.','Admins ask your permission for these. If you accept, it happens right away.'):x('Lo que pediste. El dueño tiene que aceptarlo para que se haga.','What you asked for. The owner has to accept it before it happens.')));
+      if(rl.length) kids.push(h('div',{},reqCards(rl,boss()))); else kids.push(emptyState('📨',x('Sin pedidos','No requests')));
     } else if(tab==='reps'){
       if(susp==null) loadSusp();
       if(reports==null){ kids.push(h('p',{class:'empty'},'…')); loadReports(); }
@@ -1536,15 +1617,15 @@ function openAdmin(){
           h('p',{},(rs?(L()==='en'?rs[2]:rs[1]):r.reason)+' · '+x('por','by')+' @'+r.from+' · '+ago(r.at)),r.details?h('p',{},'“'+r.details+'”'):null,
           h('div',{class:'dact',style:'margin-top:8px'},
             mod?h('button',{class:'btn btn-ghost',type:'button',onclick:function(){ openMod(mod); }},x('Ver','View')):(r.targetHandle?h('button',{class:'btn btn-ghost',type:'button',onclick:function(){ openProfile(r.targetHandle); }},x('Ver perfil','Profile')):null),
-            (mod&&!mod.hidden)?h('button',{class:'btn btn-ghost',type:'button',onclick:async function(){ try{ await S.db.doc('mods/'+mod.id).update({hidden:true}); mod.hidden=true; reMods(); toast(x('Publicación oculta','Post hidden')); paint(); }catch(e){ toast(errMsg(e)); } }},x('Ocultar','Hide')):null,
-            (u&&u.uid)?h('button',{class:'btn '+((susp&&susp[u.uid])?'btn-accent':'btn-ghost'),type:'button',onclick:async function(){ try{ if(susp&&susp[u.uid]){ await unsuspend(u.uid); delete susp[u.uid]; toast(x('Suspensión quitada','Suspension removed')); paint(); } else openSuspendEditor({handle:u.username,uid:u.uid,after:loadSusp}); }catch(e){ console.error(e); toast(errMsg(e)); } }},(susp&&susp[u.uid])?x('Quitar suspensión','Remove suspension'):x('Suspender','Suspend')):null,
+            (mod&&!mod.hidden)?h('button',{class:'btn btn-ghost',type:'button',onclick:async function(){ try{ if(await setHidden(mod,true)) toast(x('Publicación oculta','Post hidden')); paint(); }catch(e){ toast(errMsg(e)); } }},x('Ocultar','Hide')):null,
+            (u&&u.uid)?h('button',{class:'btn '+((susp&&susp[u.uid])?'btn-accent':'btn-ghost'),type:'button',onclick:async function(){ try{ if(susp&&susp[u.uid]){ if(await unsuspend(u.uid,u.username)){ delete susp[u.uid]; toast(x('Suspensión quitada','Suspension removed')); paint(); } } else openSuspendEditor({handle:u.username,uid:u.uid,after:loadSusp}); }catch(e){ console.error(e); toast(errMsg(e)); } }},(susp&&susp[u.uid])?x('Quitar suspensión','Remove suspension'):x('Suspender','Suspend')):null,
             done?null:h('button',{class:'btn btn-accent',type:'button',onclick:async function(){ try{ await S.db.doc('reports/'+r.id).update({status:'resolved',by:me(),resolvedAt:Date.now()}); r.status='resolved'; paint(); }catch(e){ toast(errMsg(e)); } }},x('Resolver','Resolve')))));
       })):h('p',{class:'empty'},x('No hay denuncias. Todo tranquilo 🙌','No reports. All quiet 🙌')));
     }
     body.replaceChildren.apply(body,kids);
   }
-  paint(); if(!reports) loadReports();
-  sh=openSheet('🛠️ '+x('Administración','Administration'),body,{full:true});
+  S.admRepaint=paint; paint(); if(!reports) loadReports();
+  sh=openSheet('🛠️ '+x('Administración','Administration'),body,{full:true,onClose:function(){ S.admRepaint=null; }});
 }
 
 function modCard(m){
@@ -1584,7 +1665,7 @@ function fillAccount(){
     banActive(S.myBan)?banBox(S.myBan,null):null,
     alertEl(userAlert(me())),
     h('section',{class:'counts'},[['downloads','cDown'],['likes','cLikes'],['followers','cFol'],['following','cFing']].map(function(p){ return h('div',{class:'count'},h('b',{},fmt(T[p[0]])),h('span',{},t(p[1]))); })),
-    h('div',{class:'stack'},S.isOwner?h('button',{class:'btn btn-green mega',type:'button',onclick:openMore},t('more')):null,boss()?h('button',{class:'btn btn-ghost',type:'button',onclick:openAnnounce},t('annBtn')):null,S.isAdmin?h('button',{class:'btn btn-ghost',type:'button',onclick:openAdmin},x('🛠️ Panel de administración','🛠️ Admin panel')):null,h('button',{class:'btn btn-ghost',type:'button',onclick:openMails},t('mailsBtn')+((S.isOwner&&S.requests&&S.requests.length)?' 🔔 '+S.requests.length:''))),
+    h('div',{class:'stack'},S.isOwner?h('button',{class:'btn btn-green mega',type:'button',onclick:openMore},t('more')):null,boss()?h('button',{class:'btn btn-ghost',type:'button',onclick:openAnnounce},t('annBtn')):null,S.isAdmin?h('button',{class:'btn btn-ghost',type:'button',onclick:openAdmin},x('🛠️ Panel de administración','🛠️ Admin panel')+pendBadge()):null,h('button',{class:'btn btn-ghost',type:'button',onclick:openMails},t('mailsBtn')+pendBadge()+((S.isOwner&&S.requests&&S.requests.length)?' 🔔 '+S.requests.length:''))),
     h('div',{class:'tabs'},tabBtn('mod',t('tabMod')),tabBtn('world',t('tabWorld')),tabBtn('verify',t('tabVer'))),
     content,
     h('h2',{class:'sect'},t('people')),
@@ -1697,6 +1778,7 @@ function verifyRow(c){
   var on=!!S.verified[c.key];
   return h('div',{class:'person'},plink(c.handle,avatarEl('hero',44)),plink(c.handle,h('div',{class:'pi'},h('div',{class:'pn'},c.name||'',on?h('span',{style:'margin-left:6px'},tick(16)):null),h('div',{class:'ph'},'@'+(c.handle||'')))),
     h('button',{class:'btn '+(on?'btn-ghost':'btn-accent'),type:'button','aria-pressed':on?'true':'false',onclick:function(){
+      if(needsOk()){ sendRequest(on?'unverify':'verify',(on?x('Quitar el tilde a ','Remove the check from '):x('Dar tilde de verificado a ','Verify '))+(c.name||('@'+c.handle)),{key:c.key}).catch(function(e){ console.error(e); toast(errMsg(e)); }); return; }
       enqueue('verified/'+c.key,async function(){ var ref=S.db.doc('verified/'+c.key); if(on) await ref.delete(); else await ref.set({at:Date.now()}); });
     }},on?t('unverBtn'):t('verBtn')));
 }
@@ -1851,7 +1933,7 @@ function mailBox(){
     return h('div',{class:'mail'},h('b',{},t(s)),h('small',{},when(m.at)),h('p',{},t(b).replace('{user}','@'+(m.user||(S.account&&S.account.username)||'')).replace('{email}',m.email||'')));
   });
 }
-function openMails(){ if(boss()) loadRequests(); openSheet(t('mailsTitle'),h('div',{},boss()?h('div',{id:'req-list'},reqBox()):null,h('p',{class:'note'},t('mailsNote')),h('div',{id:'mails-list'},mailBox()))); }
+function openMails(){ if(boss()) loadRequests(); S.mailsRepaint=function(){ var b=$('#act-list'); if(b) b.replaceChildren.apply(b,actBox()); }; openSheet(t('mailsTitle'),h('div',{},boss()?h('div',{id:'act-list'},actBox()):null,boss()?h('div',{id:'req-list'},reqBox()):null,h('p',{class:'note'},t('mailsNote')),h('div',{id:'mails-list'},mailBox())),{onClose:function(){ S.mailsRepaint=null; }}); }
 function fillMails(){ var b=$('#mails-list'); if(b) b.replaceChildren.apply(b,mailBox()); }
 
 /* ---------- settings sheets ---------- */
@@ -1970,7 +2052,7 @@ function makeDb(){
 })();
 
 /* ---------- aviso de actualización ---------- */
-var APP_VERSION='2026-12-23-2';
+var APP_VERSION='2026-12-24-1';
 function checkUpdate(){
   if(document.querySelector('.upd')) return;
   fetch('index.html?v='+Date.now(),{cache:'no-store'}).then(function(r){ return r.ok?r.text():''; }).then(function(txt){

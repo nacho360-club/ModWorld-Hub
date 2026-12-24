@@ -14,6 +14,8 @@ const TEXT = {
     like: 'le dio Me gusta a tu publicación',
     message: 'te envió un mensaje',
     newmod: 'publicó algo nuevo',
+    request: 'pidió tu aprobación',
+    decision: 'respondió tu pedido',
     other: 'te envió un aviso',
     more: 'avisos nuevos en ModWorld Hub'
   },
@@ -24,6 +26,8 @@ const TEXT = {
     like: 'liked your post',
     message: 'sent you a message',
     newmod: 'posted something new',
+    request: 'asked for your approval',
+    decision: 'answered your request',
     other: 'sent you a notice',
     more: 'new alerts in ModWorld Hub'
   }

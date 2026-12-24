@@ -937,6 +937,44 @@ async function enablePush(){
 }
 function dropPush(){ try{ if(S.db&&S.uid) return S.db.doc('pushTokens/'+S.uid).delete().catch(function(){}); }catch(e){} return Promise.resolve(); }
 
+
+/* ---------- suspensiones con tiempo y motivo ---------- */
+function banActive(b){ return !!b&&(!Number(b.until)||Number(b.until)>Date.now()); }
+function untilText(b){ return !Number(b.until)?x('para siempre','forever'):new Date(Number(b.until)).toLocaleString(L()==='en'?'en-US':'es-AR',{dateStyle:'medium',timeStyle:'short'}); }
+function banBox(b,log){
+  return h('div',{class:'alertbar al-weird',role:'note'},h('span',{'aria-hidden':'true'},'🚫'),h('div',{},h('b',{},x('Cuenta suspendida','Account suspended')),
+    h('p',{},x('Hasta: ','Until: ')+untilText(b)),b.reason?h('p',{},x('Motivo: ','Reason: ')+b.reason):null,
+    log&&log.by?h('p',{style:'opacity:.85'},'👤 '+x('Suspendida por: @','Suspended by: @')+log.by+' '+x('(solo lo ves vos)','(only you see this)')):null));
+}
+function uidOfHandle(lo,pr){ var u=(S.users||[]).filter(function(z){ return String(z.username||'').toLowerCase()===lo; })[0]; return (u&&u.uid)||(pr&&pr.uid)||''; }
+async function unsuspend(uid){ await S.db.doc('suspended/'+uid).delete(); try{ await S.db.doc('suspendedLog/'+uid).delete(); }catch(e){} }
+function openSuspendEditor(tg){
+  if(!S.isAdmin||!S.canWrite||!tg.uid) return;
+  var sh, perm=false, unit='d';
+  var num=h('input',{id:'sp-n',type:'number',inputmode:'numeric',min:'1',max:'9999',value:'1'});
+  var units=h('div',{class:'chips'}), why=h('textarea',{id:'sp-r',rows:'3',maxlength:'200',placeholder:x('Ej: Subió contenido peligroso.','E.g. Uploaded dangerous content.')});
+  function draw(){ units.replaceChildren.apply(units,[['m',x('Minutos','Minutes')],['h',x('Horas','Hours')],['d',x('Días','Days')],['p',x('Para siempre','Forever')]].map(function(u){ var on=(u[0]==='p')?perm:(!perm&&unit===u[0]); return h('button',{type:'button',class:'chip'+(on?' on':''),'aria-pressed':on?'true':'false',onclick:function(){ if(u[0]==='p') perm=true; else { perm=false; unit=u[0]; } draw(); }},u[1]); })); num.disabled=perm; }
+  draw();
+  var err=h('p',{class:'err',role:'alert'}), go=h('button',{class:'btn btn-accent',type:'button',style:'flex:1'},'🚫 '+x('Suspender cuenta','Suspend account'));
+  go.onclick=async function(){
+    var reason=why.value.trim(); if(!reason){ err.textContent=x('Escribí el motivo.','Write the reason.'); return; }
+    var n=Math.floor(Number(num.value)); if(!perm&&(!(n>=1))){ err.textContent=x('Poné un número de 1 o más.','Enter a number of 1 or more.'); return; }
+    var ms={m:60000,h:3600000,d:86400000}[unit], until=perm?0:Date.now()+n*ms;
+    go.disabled=true; err.textContent='';
+    try{
+      await S.db.doc('suspended/'+tg.uid).set({handle:tg.handle,at:Date.now(),until:until,reason:reason.slice(0,200)});
+      try{ await S.db.doc('suspendedLog/'+tg.uid).set({handle:tg.handle,by:me(),byUid:S.uid,at:Date.now()}); }catch(e2){ console.error(e2); }
+      toast(x('Cuenta suspendida','Account suspended')); sh.close(); if(tg.after) setTimeout(tg.after,60);
+    }catch(e){ console.error(e); err.textContent=errMsg(e); go.disabled=false; }
+  };
+  sh=openSheet(x('Suspender cuenta','Suspend account'),h('div',{class:'detail'},
+    h('p',{class:'note'},x('Vas a suspender a @','You are about to suspend @')+tg.handle+x('. No se borra nada: la persona puede entrar y ver el motivo, pero no puede publicar, comentar ni escribir hasta que termine el tiempo.','. Nothing is deleted: they can open the app and see the reason, but cannot post, comment or write until the time ends.')),
+    h('div',{class:'field'},h('label',{for:'sp-n'},x('Por cuánto tiempo','For how long')),num,units),
+    h('div',{class:'field'},h('label',{for:'sp-r'},x('Motivo de la suspensión','Reason for the suspension')),why),
+    h('p',{class:'note'},'👤 '+x('Suspende: @','Suspended by: @')+me()+' '+x('(solo lo ves vos)','(only you see this)')),
+    err,h('div',{class:'dact'},go)));
+}
+
 /* ---------- alertas (solo las ponen dueño y admins) ---------- */
 var ALERT_KINDS=[['warn','⚠️'],['weird','🕵️'],['info','ℹ️']];
 function alertLabel(k){ return ({warn:x('Cuidado','Caution'),weird:x('Contenido raro','Suspicious'),info:x('Aviso','Notice')})[k]||x('Aviso','Notice'); }
@@ -1139,6 +1177,7 @@ function publishProfile(){
 function startSocial(){
   if(S.socialOn||!S.db||!S.account||!S.canWrite||!S.uid) return; S.socialOn=true;
   publishProfile(); enablePush();
+  S.db.doc('suspended/'+S.uid).onSnapshot(function(sn){ var was=!!S.myBan; S.myBan=sn.exists?sn.data():null; if(S.view==='account') fillAccount(); if(banActive(S.myBan)&&!S.banShown){ S.banShown=true; openSheet(x('Tu cuenta está suspendida','Your account is suspended'),h('div',{class:'detail'},banBox(S.myBan,null),h('p',{class:'note'},x('Mientras dure la suspensión no podés publicar, comentar ni escribir. Todo lo que ya tenés sigue guardado.','While suspended you cannot post, comment or write. Everything you already have is kept safe.')))); } },function(e){ console.error(e); });
   S.db.collection('notifs/'+myLo()+'/items').orderBy('at','desc').limit(60).onSnapshot(function(sn){
     S.notifs=sn.docs.map(function(d){ return Object.assign({id:d.id},d.data()); });
     if(!S.ntSeen){ S.ntSeen={}; S.notifs.forEach(function(n){ S.ntSeen[n.id]=1; }); } else S.notifs.forEach(function(n){ if(!S.ntSeen[n.id]){ S.ntSeen[n.id]=1; if(!n.read&&(Date.now()-(n.at||0))<120000) sysNotify(n); } });
@@ -1294,32 +1333,38 @@ function openProfile(handle){
   var isMain=lo===USER.toLowerCase();
   var mine=S.mods.filter(function(m){ return String(m.author||'').toLowerCase()===lo; });
   var dls=0,lks=0,views=0; mine.forEach(function(m){ dls+=Number(m.downloads)||0; lks+=Number(m.likes)||0; views+=Number(m.views)||0; });
-  var fk='u:'+lo, sh, pr=null, followers=null;
+  var fk='u:'+lo, sh, pr=null, followers=null, ban=null, banLog=null;
   var body=h('div',{class:'detail'});
   var followSlot=h('div',{class:'dact'});
   function paintFollow(){
     var on=((S.account&&S.account.following)||[]).indexOf(fk)>-1;
-    followSlot.replaceChildren(
+    followSlot.replaceChildren.apply(followSlot,[
       (S.account&&S.canWrite)?h('button',{class:'btn '+(on?'btn-ghost':'btn-accent'),type:'button','aria-pressed':on?'true':'false',onclick:function(){ toggleFollow(fk); if(followers!=null) followers+=on?-1:1; paintFollow(); paint(); }},on?t('following'):t('followBtn')):null,
       (S.account&&S.canWrite)?h('button',{class:'btn btn-ghost',type:'button',onclick:function(){ sh.close(); openChat(handle); }},'✉️ '+x('Mensaje','Message')):null,
       (S.account&&S.canWrite)?h('button',{class:'btn btn-ghost',type:'button',onclick:function(){ openReport({type:'user',targetHandle:handle,label:'@'+handle}); }},'🚩'):null,
-      (S.isAdmin&&S.canWrite)?h('button',{class:'btn btn-ghost',type:'button',onclick:function(){ openAlertEditor({type:'user',handle:handle,after:function(){ sh.close(); setTimeout(function(){ openProfile(handle); },60); }}); }},'⚠️ '+(userAlert(handle)?x('Editar alerta','Edit alert'):x('Alerta','Alert'))):null);
+      (S.isAdmin&&S.canWrite)?h('button',{class:'btn btn-ghost',type:'button',onclick:function(){ openAlertEditor({type:'user',handle:handle,after:function(){ sh.close(); setTimeout(function(){ openProfile(handle); },60); }}); }},'⚠️ '+(userAlert(handle)?x('Editar alerta','Edit alert'):x('Alerta','Alert'))):null,
+      (S.isAdmin&&S.canWrite&&lo!==USER.toLowerCase()&&lo!==myLo()&&uidOfHandle(lo,pr))?(banActive(ban)?h('button',{class:'btn btn-accent',type:'button',onclick:async function(){ try{ await unsuspend(uidOfHandle(lo,pr)); ban=null; banLog=null; toast(x('Suspensión quitada','Suspension removed')); paintFollow(); paint(); }catch(e){ console.error(e); toast(errMsg(e)); } }},'✅ '+x('Quitar suspensión','Remove suspension')):h('button',{class:'btn btn-ghost',type:'button',onclick:function(){ openSuspendEditor({handle:handle,uid:uidOfHandle(lo,pr),after:loadBan}); }},'🚫 '+x('Suspender cuenta','Suspend account'))):null].filter(Boolean));
   }
   function paint(){
     var name=(pr&&pr.display)||(isMain?'Ignacio':handle), key=(pr&&pr.avatar)||(isMain?'hero':hashKey(lo));
     var banner=pr&&okImg(pr.bannerImg)?h('div',{class:'art banner'},h('img',{src:pr.bannerImg,alt:'',style:'width:100%;height:100%;object-fit:cover;display:block'})):art((pr&&pr.banner)||(isMain?'castle':'green'),'art banner');
     var av=pr&&okImg(pr.avatarImg)?imgAvatar(pr.avatarImg,84):avatarEl(key,84);
-    body.replaceChildren(banner,
+    body.replaceChildren.apply(body,[banner,
       h('div',{class:'pf-head2'},av,h('div',{class:'pf-id'},h('div',{class:'nameline'},h('h2',{class:'dname',style:'margin:0'},name),roleBadges(handle,22)),h('div',{class:'ph'},'@'+handle))),
       alertEl(userAlert(handle)),
+      (S.isAdmin&&banActive(ban))?banBox(ban,S.isOwner?banLog:null):null,
       pr&&pr.bio?h('p',{class:'bio'},pr.bio):null,
       followSlot,
       h('div',{class:'stats4'},[[mine.length,x('Creaciones','Creations')],[dls,x('Descargas','Downloads')],[views,x('Visitas','Views')],[followers==null?'…':followers,x('Seguidores','Followers')]].map(function(s){ return h('div',{class:'st3'},h('b',{},typeof s[0]==='number'?fmt(s[0]):s[0]),h('span',{},s[1])); })),
       h('h3',{class:'dh'},t('pfCreations')+' · '+fmt(lks)+' ❤️'),
-      mine.length?h('div',{class:'list'},mine.map(modCard)):emptyState('🧩',t('pfNone')));
+      mine.length?h('div',{class:'list'},mine.map(modCard)):emptyState('🧩',t('pfNone'))].filter(Boolean));
   }
-  paintFollow(); paint();
-  S.db.doc('profiles/'+lo).get().then(function(s){ if(s.exists){ pr=s.data(); paint(); } }).catch(function(e){ console.error(e); });
+  function loadBan(){
+    var uid=uidOfHandle(lo,pr); if(!S.isAdmin||!uid) return;
+    S.db.doc('suspended/'+uid).get().then(function(sn){ ban=sn.exists?sn.data():null; banLog=null; if(ban&&S.isOwner) return S.db.doc('suspendedLog/'+uid).get().then(function(l){ banLog=l.exists?l.data():null; }); }).then(function(){ paintFollow(); paint(); }).catch(function(e){ console.error(e); });
+  }
+  paintFollow(); paint(); loadBan();
+  S.db.doc('profiles/'+lo).get().then(function(s){ if(s.exists){ pr=s.data(); paint(); loadBan(); } }).catch(function(e){ console.error(e); });
   S.db.collection('followers/'+lo+'/users').get().then(function(q){ followers=q.size; paint(); }).catch(function(e){ console.error(e); });
   sh=openSheet('@'+handle,body,{full:true});
 }
@@ -1457,7 +1502,7 @@ function openAdmin(){
   var tab=S.admTab||'sum', body=h('div',{class:'detail'}), sh, reports=null, susp=null;
   function tabs(){ return h('div',{class:'tabs',style:'margin-bottom:12px'},[['sum','📊 '+x('Resumen','Summary')],['users','👥 '+x('Usuarios','Users')],['posts','📦 '+x('Posts','Posts')],['reps','🚩 '+x('Denuncias','Reports')]].map(function(it){ return h('button',{type:'button',class:'tab'+(tab===it[0]?' on':''),onclick:function(){ tab=it[0]; S.admTab=tab; paint(); }},it[1]+(it[0]==='reps'&&reports?' ('+reports.filter(function(r){ return r.status==='open'; }).length+')':'')); })); }
   function loadReports(){ return S.db.collection('reports').orderBy('at','desc').limit(100).get().then(function(q){ reports=q.docs.map(function(d){ return Object.assign({id:d.id},d.data()); }); paint(); }).catch(function(e){ console.error(e); reports=[]; paint(); }); }
-  function loadSusp(){ return S.db.collection('suspended').get().then(function(q){ susp={}; q.docs.forEach(function(d){ susp[d.id]=1; }); paint(); }).catch(function(e){ console.error(e); susp={}; paint(); }); }
+  function loadSusp(){ return S.db.collection('suspended').get().then(function(q){ susp={}; q.docs.forEach(function(d){ if(banActive(d.data())) susp[d.id]=1; }); paint(); }).catch(function(e){ console.error(e); susp={}; paint(); }); }
   var all=function(){ return S.allMods||[]; };
   function sum(k){ return all().reduce(function(a,m){ return a+(Number(m[k])||0); },0); }
   function paint(){
@@ -1473,7 +1518,7 @@ function openAdmin(){
       else kids.push(h('div',{class:'list'},S.users.slice().sort(function(a,b){ return ((susp[b.uid]?1:0)-(susp[a.uid]?1:0))||String(a.username).localeCompare(String(b.username)); }).map(function(u){
         var off=!!susp[u.uid], n=all().filter(function(m){ return m.authorId===u.uid; }).length;
         return h('div',{class:'person'},h('button',{class:'plink',type:'button',style:'flex:1',onclick:function(){ openProfile(u.username); }},h('div',{class:'pi'},h('div',{class:'pn'},'@'+u.username,off?h('span',{class:'tag',style:'margin-left:6px'},x('SUSPENDIDA','SUSPENDED')):null),h('div',{class:'ph'},n+' '+x('publicaciones','posts')))),
-          h('button',{class:'btn '+(off?'btn-accent':'btn-ghost'),type:'button',onclick:async function(){ try{ if(off) await S.db.doc('suspended/'+u.uid).delete(); else await S.db.doc('suspended/'+u.uid).set({handle:u.username,at:Date.now(),by:me()}); susp[u.uid]=off?0:1; if(off) delete susp[u.uid]; paint(); }catch(e){ console.error(e); toast(errMsg(e)); } }},off?x('Reactivar','Reactivate'):x('Suspender','Suspend')),h('button',{class:'btn btn-ghost',type:'button','aria-label':x('Alerta','Alert'),onclick:function(){ openAlertEditor({type:'user',handle:u.username,after:paint}); }},userAlert(u.username)?'⚠️✎':'⚠️'));
+          h('button',{class:'btn '+(off?'btn-accent':'btn-ghost'),type:'button',onclick:async function(){ try{ if(off){ await unsuspend(u.uid); delete susp[u.uid]; paint(); } else openSuspendEditor({handle:u.username,uid:u.uid,after:loadSusp}); }catch(e){ console.error(e); toast(errMsg(e)); } }},off?x('Reactivar','Reactivate'):x('Suspender','Suspend')),h('button',{class:'btn btn-ghost',type:'button','aria-label':x('Alerta','Alert'),onclick:function(){ openAlertEditor({type:'user',handle:u.username,after:paint}); }},userAlert(u.username)?'⚠️✎':'⚠️'));
       })));
     } else if(tab==='posts'){
       kids.push(h('div',{class:'list'},all().slice().sort(function(a,b){ return (b.createdAt||0)-(a.createdAt||0); }).map(function(m){
@@ -1492,7 +1537,7 @@ function openAdmin(){
           h('div',{class:'dact',style:'margin-top:8px'},
             mod?h('button',{class:'btn btn-ghost',type:'button',onclick:function(){ openMod(mod); }},x('Ver','View')):(r.targetHandle?h('button',{class:'btn btn-ghost',type:'button',onclick:function(){ openProfile(r.targetHandle); }},x('Ver perfil','Profile')):null),
             (mod&&!mod.hidden)?h('button',{class:'btn btn-ghost',type:'button',onclick:async function(){ try{ await S.db.doc('mods/'+mod.id).update({hidden:true}); mod.hidden=true; reMods(); toast(x('Publicación oculta','Post hidden')); paint(); }catch(e){ toast(errMsg(e)); } }},x('Ocultar','Hide')):null,
-            (u&&u.uid)?h('button',{class:'btn '+((susp&&susp[u.uid])?'btn-accent':'btn-ghost'),type:'button',onclick:async function(){ try{ if(susp&&susp[u.uid]){ await S.db.doc('suspended/'+u.uid).delete(); delete susp[u.uid]; toast(x('Suspensión quitada','Suspension removed')); } else { await S.db.doc('suspended/'+u.uid).set({handle:u.username,at:Date.now(),by:me()}); susp=susp||{}; susp[u.uid]=1; toast(x('Cuenta suspendida','Account suspended')); } paint(); }catch(e){ toast(errMsg(e)); } }},(susp&&susp[u.uid])?x('Quitar suspensión','Remove suspension'):x('Suspender','Suspend')):null,
+            (u&&u.uid)?h('button',{class:'btn '+((susp&&susp[u.uid])?'btn-accent':'btn-ghost'),type:'button',onclick:async function(){ try{ if(susp&&susp[u.uid]){ await unsuspend(u.uid); delete susp[u.uid]; toast(x('Suspensión quitada','Suspension removed')); paint(); } else openSuspendEditor({handle:u.username,uid:u.uid,after:loadSusp}); }catch(e){ console.error(e); toast(errMsg(e)); } }},(susp&&susp[u.uid])?x('Quitar suspensión','Remove suspension'):x('Suspender','Suspend')):null,
             done?null:h('button',{class:'btn btn-accent',type:'button',onclick:async function(){ try{ await S.db.doc('reports/'+r.id).update({status:'resolved',by:me(),resolvedAt:Date.now()}); r.status='resolved'; paint(); }catch(e){ toast(errMsg(e)); } }},x('Resolver','Resolve')))));
       })):h('p',{class:'empty'},x('No hay denuncias. Todo tranquilo 🙌','No reports. All quiet 🙌')));
     }
@@ -1536,6 +1581,7 @@ function fillAccount(){
   root.replaceChildren(
     h('section',{},myBanner(a),
       h('div',{class:'prof-row'},myAvatar(a,92),h('div',{class:'ident'},h('div',{class:'nameline'},h('h1',{},a.display||me()),boss()?badge('own',26):null,ver?badge('ver',24):null,(S.isAdmin&&!S.isOwner)?badge('adm',24):null),h('div',{class:'handle'},'@'+me()),a.bio?h('p',{class:'bio'},a.bio):null))),
+    banActive(S.myBan)?banBox(S.myBan,null):null,
     alertEl(userAlert(me())),
     h('section',{class:'counts'},[['downloads','cDown'],['likes','cLikes'],['followers','cFol'],['following','cFing']].map(function(p){ return h('div',{class:'count'},h('b',{},fmt(T[p[0]])),h('span',{},t(p[1]))); })),
     h('div',{class:'stack'},S.isOwner?h('button',{class:'btn btn-green mega',type:'button',onclick:openMore},t('more')):null,boss()?h('button',{class:'btn btn-ghost',type:'button',onclick:openAnnounce},t('annBtn')):null,S.isAdmin?h('button',{class:'btn btn-ghost',type:'button',onclick:openAdmin},x('🛠️ Panel de administración','🛠️ Admin panel')):null,h('button',{class:'btn btn-ghost',type:'button',onclick:openMails},t('mailsBtn')+((S.isOwner&&S.requests&&S.requests.length)?' 🔔 '+S.requests.length:''))),
@@ -1924,7 +1970,7 @@ function makeDb(){
 })();
 
 /* ---------- aviso de actualización ---------- */
-var APP_VERSION='2026-12-23-1';
+var APP_VERSION='2026-12-23-2';
 function checkUpdate(){
   if(document.querySelector('.upd')) return;
   fetch('index.html?v='+Date.now(),{cache:'no-store'}).then(function(r){ return r.ok?r.text():''; }).then(function(txt){

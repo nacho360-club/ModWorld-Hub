@@ -598,7 +598,7 @@ var BADGE={"ver": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAYAAAD
 function badge(k,size){ var lbl={ver:'verificado',adm:'admin',own:'dueño'}[k]; return h('img',{class:'bdg',src:BADGE[k],alt:lbl,title:lbl,width:size,height:size,style:'width:'+size+'px;height:'+size+'px'}); }
 function withCrown(av,size){ return h('span',{class:'avcrown'},av,h('img',{class:'crown',src:BADGE.own,alt:'dueño',title:'dueño',width:'46',height:'46'})); }
 function tick(size){ return badge('ver',size||20); }
-function roleBadges(handle,size){ var k=String(handle||'').toLowerCase(), o=[]; if(k===USER.toLowerCase()) o.push(badge('own',size)); if(isVerified(k)) o.push(badge('ver',size)); return o; }
+function roleBadges(handle,size){ var k=String(handle||'').toLowerCase(), o=[]; if(k===USER.toLowerCase()) o.push(badge('own',size)); if(S.adminPub&&S.adminPub[k]&&k!==USER.toLowerCase()) o.push(badge('adm',size)); if(isVerified(k)) o.push(badge('ver',size)); return o; }
 
 /* ---------- state ---------- */
 var S={ lang:null, db:null, dbDone:false, dbError:null, slow:false, account:null, accountLoaded:false, session:false, isOwner:false, canWrite:false, liked:{}, notifPrev:[], favTab:'likes', uid:null, verified:{}, users:[], wantAuth:false, authMode:'login',
@@ -658,6 +658,7 @@ function subscribe(){
     applyStyle(); if(s.exists) startSocial(); onData();
   },onErr);
   db.collection('mods').onSnapshot(function(sn){ S.allMods=sn.docs.map(function(d){return Object.assign({id:d.id},d.data());}); reMods(); onData(); },onErr);
+  db.collection('adminBadges').onSnapshot(function(sn){ S.adminPub={}; sn.docs.forEach(function(d){ S.adminPub[d.id]=1; }); onData(); },function(){});
   db.collection('verified').onSnapshot(function(sn){ S.verified={}; sn.docs.forEach(function(d){ S.verified[d.id]=1; }); onData(); },onErr);
   db.collection('usernames').onSnapshot(function(sn){ S.users=sn.docs.map(function(d){return Object.assign({id:d.id},d.data());}); onData(); },onErr);
   db.collection('alerts').onSnapshot(function(sn){ S.userAlerts={}; sn.docs.forEach(function(d){ S.userAlerts[d.id]=d.data(); }); onData(); },function(e){ console.error(e); });
@@ -1717,10 +1718,23 @@ function proposeBox(){
   return h('div',{},h('h2',{class:'sect'},t('propTitle')),h('p',{class:'note'},t('propNote')),h('div',{class:'field'},inp),msg,go);
 }
 function loadAdmin(email){
-  if(S.isOwner){ S.isAdmin=true; reMods(); return; }
+  if(S.isOwner){ S.isAdmin=true; reMods(); syncAdminBadges(); return; }
   if(!email||!S.db) return;
   S.db.doc('admins/'+String(email).toLowerCase()).get().then(function(x){ if(x.exists){ S.isAdmin=true; reMods(); if(S.key==='app'&&$('#acct')) fillAccount(); } }).catch(function(){});
   S.db.doc('owners/'+String(email).toLowerCase()).get().then(function(x){ if(x.exists){ S.isCo=true; S.isAdmin=true; reMods(); loadRequests(); if(S.key==='app'&&$('#acct')) fillAccount(); updNav(); } }).catch(function(){});
+}
+async function syncAdminBadges(){
+  if(!S.isOwner||!S.db) return;
+  try{
+    var r=await Promise.all([S.db.collection('admins').get(),S.db.collection('owners').get(),S.db.collection('directory').get(),S.db.collection('adminBadges').get()]);
+    var emails={}; r[0].docs.concat(r[1].docs).forEach(function(d){ emails[d.id.toLowerCase()]=1; });
+    var want={}; r[2].docs.forEach(function(d){ var x=d.data()||{}, em=String(x.email||'').toLowerCase(), u=String(x.username||'').toLowerCase(); if(em&&u&&emails[em]&&u!==USER.toLowerCase()) want[u]=1; });
+    var have={}; r[3].docs.forEach(function(d){ have[d.id]=1; });
+    var ops=[];
+    Object.keys(want).forEach(function(u){ if(!have[u]) ops.push(S.db.doc('adminBadges/'+u).set({at:Date.now()})); });
+    Object.keys(have).forEach(function(u){ if(!want[u]) ops.push(S.db.doc('adminBadges/'+u).delete()); });
+    await Promise.all(ops);
+  }catch(e){ console.error(e); }
 }
 function loadAdminList(){
   S.db.collection('admins').get().then(function(q){ S.adminList=q.docs.map(function(d){ return d.id; }).sort(); fillAccount(); }).catch(function(e){ console.error(e); S.adminList=[]; });
@@ -1748,10 +1762,10 @@ function ownerBox(){
     if(!/^[^\s@\/]+@[^\s@\/]+\.[^\s@\/]+$/.test(e)){ msg.textContent=t('coBad'); return; }
     if(!armed){ armed=true; add.textContent=t('coSure'); tm=setTimeout(function(){ armed=false; add.textContent=t('coAdd'); },4000); return; }
     clearTimeout(tm); armed=false; add.textContent=t('coAdd');
-    try{ await S.db.doc('owners/'+e).set({at:Date.now()}); inp.value=''; loadOwnerList(); toast(t('saved')); }catch(x){ console.error(x); msg.textContent=t('errSave')+(x&&x.code?' ('+x.code+')':''); }
+    try{ await S.db.doc('owners/'+e).set({at:Date.now()}); inp.value=''; loadOwnerList(); syncAdminBadges(); toast(t('saved')); }catch(x){ console.error(x); msg.textContent=t('errSave')+(x&&x.code?' ('+x.code+')':''); }
   }},t('coAdd'));
   var rows=(S.ownerList||[]).map(function(e){ return h('div',{class:'person'},h('div',{class:'pi'},h('div',{class:'pn'},e)),
-    h('button',{class:'btn btn-ghost',type:'button',onclick:async function(){ try{ await S.db.doc('owners/'+e).delete(); loadOwnerList(); }catch(x){ console.error(x); toast(t('errSave')+(x&&x.code?' ('+x.code+')':'')); } }},t('coDel'))); });
+    h('button',{class:'btn btn-ghost',type:'button',onclick:async function(){ try{ await S.db.doc('owners/'+e).delete(); loadOwnerList(); syncAdminBadges(); }catch(x){ console.error(x); toast(t('errSave')+(x&&x.code?' ('+x.code+')':'')); } }},t('coDel'))); });
   var picks=(S.dirList||[]).map(function(u){ return h('button',{type:'button',class:'pill',onclick:function(){ inp.value=u.email; toast(u.email); }},'@'+u.username); });
   return h('div',{},h('h2',{class:'sect'},t('coTitle')),h('p',{class:'note'},t('coNote')),
     h('div',{class:'list'},S.ownerList&&S.ownerList.length?rows:[h('p',{class:'empty'},t('coNone'))]),
@@ -1764,10 +1778,10 @@ function adminBox(){
   var add=h('button',{class:'btn btn-accent',type:'button',onclick:async function(){
     msg.textContent=''; var e=inp.value.trim().toLowerCase();
     if(!/^[^\s@\/]+@[^\s@\/]+\.[^\s@\/]+$/.test(e)){ msg.textContent=t('admBad'); return; }
-    try{ await S.db.doc('admins/'+e).set({at:Date.now()}); inp.value=''; loadAdminList(); toast(t('saved')); }catch(x){ console.error(x); msg.textContent=t('errSave')+(x&&x.code?' ('+x.code+')':''); }
+    try{ await S.db.doc('admins/'+e).set({at:Date.now()}); inp.value=''; loadAdminList(); syncAdminBadges(); toast(t('saved')); }catch(x){ console.error(x); msg.textContent=t('errSave')+(x&&x.code?' ('+x.code+')':''); }
   }},t('admAdd'));
   var rows=(S.adminList||[]).map(function(e){ return h('div',{class:'person'},h('div',{class:'pi'},h('div',{class:'pn'},e)),
-    h('button',{class:'btn btn-ghost',type:'button',onclick:async function(){ try{ await S.db.doc('admins/'+e).delete(); loadAdminList(); }catch(x){ console.error(x); toast(t('errSave')+(x&&x.code?' ('+x.code+')':'')); } }},t('admDel'))); });
+    h('button',{class:'btn btn-ghost',type:'button',onclick:async function(){ try{ await S.db.doc('admins/'+e).delete(); loadAdminList(); syncAdminBadges(); }catch(x){ console.error(x); toast(t('errSave')+(x&&x.code?' ('+x.code+')':'')); } }},t('admDel'))); });
   return h('div',{},h('h2',{class:'sect'},t('admTitle')),h('p',{class:'note'},t('admNote')),
     h('div',{class:'list'},S.adminList&&S.adminList.length?rows:[h('p',{class:'empty'},t('admNone'))]),
     h('div',{class:'field'},inp),msg,add,
@@ -2047,7 +2061,7 @@ function makeDb(){
     var u=await new Promise(function(res){ var off=auth.onAuthStateChanged(function(x){ off(); res(x); }); });
     if(u){ S.uid=u.uid; S.isOwner=isOwnerEmail(u.email); S.canWrite=true; }
     S.db=makeDb(); loadAnn();
-    if(u){ if(S.isOwner){ S.isAdmin=true; loadRequests(); } else loadAdmin(u.email); }
+    if(u){ if(S.isOwner){ S.isAdmin=true; loadRequests(); syncAdminBadges(); } else loadAdmin(u.email); }
   }catch(e){ console.error(e); S.db=null; }
   S.dbDone=true;
   if(!S.db){ renderShell(); return; }
@@ -2055,7 +2069,7 @@ function makeDb(){
 })();
 
 /* ---------- aviso de actualización ---------- */
-var APP_VERSION='2026-12-24-3';
+var APP_VERSION='2026-12-25-1';
 function checkUpdate(){
   if(document.querySelector('.upd')) return;
   fetch('index.html?v='+Date.now(),{cache:'no-store'}).then(function(r){ return r.ok?r.text():''; }).then(function(txt){

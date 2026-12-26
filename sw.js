@@ -1,8 +1,21 @@
 /* Service worker: intenta la red primero y, si no hay conexión, usa lo guardado. */
-var CACHE = 'modworld-hub-v31';
+var CACHE = 'modworld-hub-v32';
 var FILES = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
+/* Librerías de afuera que la app necesita para arrancar sin internet */
+var EXTRA = [
+  'https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js',
+  'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js',
+  'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js',
+  'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Pixelify+Sans:wght@500;700&display=swap'
+];
+function okRes(r) { return r && (r.status === 200 || r.type === 'opaque'); }
 self.addEventListener('install', function (e) {
-  e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(FILES); }).catch(function () {}));
+  e.waitUntil(caches.open(CACHE).then(function (c) {
+    var jobs = [c.addAll(FILES).catch(function () {})];
+    EXTRA.forEach(function (u) { jobs.push(fetch(new Request(u, { mode: 'no-cors' })).then(function (r) { if (okRes(r)) return c.put(u, r); }).catch(function () {})); });
+    jobs.push(c.add('skins-pack.json').catch(function () {}));
+    return Promise.all(jobs);
+  }));
   self.skipWaiting();
 });
 self.addEventListener('activate', function (e) {
@@ -11,16 +24,36 @@ self.addEventListener('activate', function (e) {
   }));
   self.clients.claim();
 });
+var EXT_HOSTS = ['www.gstatic.com', 'fonts.googleapis.com', 'fonts.gstatic.com'];
 self.addEventListener('fetch', function (e) {
-  var u = new URL(e.request.url);
-  if (e.request.method !== 'GET' || u.origin !== self.location.origin || /\.apk$/i.test(u.pathname)) return;
-  e.respondWith(fetch(e.request).then(function (r) {
+  var req = e.request;
+  if (req.method !== 'GET') return;
+  var u = new URL(req.url);
+  /* Afuera: solo librerías y tipografías (lo guardado sale primero y se renueva de fondo) */
+  if (u.origin !== self.location.origin) {
+    if (EXT_HOSTS.indexOf(u.hostname) < 0 || (u.hostname === 'www.gstatic.com' && u.pathname.indexOf('/firebasejs/') !== 0)) return;
+    e.respondWith(caches.open(CACHE).then(function (c) {
+      return c.match(req).then(function (hit) {
+        var net = fetch(req).then(function (r) { if (okRes(r)) c.put(req, r.clone()); return r; }).catch(function () { return hit; });
+        return hit || net;
+      });
+    }));
+    return;
+  }
+  if (/\.apk$/i.test(u.pathname)) return;
+  e.respondWith(fetch(req).then(function (r) {
     if (r && r.status === 200) {
       var copy = r.clone();
-      caches.open(CACHE).then(function (c) { c.put(e.request, copy); });
+      caches.open(CACHE).then(function (c) { c.put(req, copy); });
     }
     return r;
-  }).catch(function () { return caches.match(e.request); }));
+  }).catch(function () {
+    return caches.match(req).then(function (hit) {
+      if (hit) return hit;
+      if (req.mode === 'navigate') return caches.match('index.html').then(function (x) { return x || caches.match('./'); });
+      return caches.match(req, { ignoreSearch: true });
+    });
+  }));
 });
 
 self.addEventListener('notificationclick', function (e) {

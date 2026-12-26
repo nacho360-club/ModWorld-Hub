@@ -282,6 +282,7 @@ body{background-image:radial-gradient(110% 46% at 50% -8%,color-mix(in srgb,var(
 /* portada */
 .hero{margin-top:18px}
 .field[hidden],.cvprev[hidden]{display:none!important}
+.offbar{position:fixed;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top,0px) + 8px);z-index:300;background:#3a3320;color:#ffe9a8;border:1px solid #6b5a22;padding:7px 14px;border-radius:999px;font-size:12.5px;font-weight:700;box-shadow:0 6px 18px rgba(0,0,0,.5);max-width:92vw;text-align:center}
 .skinbtn{display:flex;align-items:center;gap:12px;width:100%;margin-top:16px;padding:12px 14px;border-radius:18px;border:1px solid rgba(80,220,120,.35);background:linear-gradient(135deg,rgba(40,160,80,.28),rgba(20,60,35,.55));color:inherit;font:inherit;text-align:left;cursor:pointer;transition:transform .15s}
 .skinbtn:active{transform:scale(.98)}
 .skinbtn .sk-ic{font-size:28px;line-height:1}
@@ -1956,6 +1957,7 @@ function openPublish(preset){
     e.preventDefault(); err.textContent='';
     var n=name.value.trim(), lk=link.value.trim();
     if(!n){ err.textContent=t('errName'); return; }
+    if(navigator.onLine===false){ err.textContent=x('Necesitás internet para publicar.','You need internet to publish.'); return; }
     var isSk=type.value==='skin';
     if(isSk) lk='';
     if(lk&&lk.indexOf('https://')!==0){ err.textContent=t('errLink'); return; }
@@ -2175,7 +2177,7 @@ function makeDb(){
   try{
     if(!window.firebase||!CONFIG.apiKey||CONFIG.apiKey.indexOf('PEGA')===0) throw new Error('sin configuración');
     firebase.initializeApp(CONFIG);
-    auth=firebase.auth(); fs=firebase.firestore(); try{ fs.settings({experimentalAutoDetectLongPolling:true,merge:true}); }catch(e){ console.error(e); }
+    auth=firebase.auth(); fs=firebase.firestore(); try{ fs.settings({experimentalAutoDetectLongPolling:true,merge:true}); }catch(e){ console.error(e); } try{ fs.enablePersistence({synchronizeTabs:true}).catch(function(e){ console.warn('offline cache',e&&e.code); }); }catch(e){ console.error(e); }
     var u=await new Promise(function(res){ var off=auth.onAuthStateChanged(function(x){ off(); res(x); }); });
     if(u){ S.uid=u.uid; S.isOwner=isOwnerEmail(u.email); S.canWrite=true; }
     S.db=makeDb(); loadAnn();
@@ -2187,7 +2189,7 @@ function makeDb(){
 })();
 
 /* ---------- aviso de actualización ---------- */
-var APP_VERSION='2026-12-26-4';
+var APP_VERSION='2026-12-26-5';
 function checkUpdate(){
   if(document.querySelector('.upd')) return;
   fetch('index.html?v='+Date.now(),{cache:'no-store'}).then(function(r){ return r.ok?r.text():''; }).then(function(txt){
@@ -2200,6 +2202,16 @@ function checkUpdate(){
 }
 setTimeout(checkUpdate,8000); setInterval(function(){ checkUpdate(); loadAnn(); },180000);
 document.addEventListener('visibilitychange',function(){ if(!document.hidden) checkUpdate(); });
+(function(){
+  var bar=null;
+  function upd(){
+    var off=navigator.onLine===false;
+    if(off&&!bar){ bar=document.createElement('div'); bar.className='offbar'; bar.setAttribute('role','status'); bar.textContent=(L()==='en'?'📴 No connection · showing saved content':'📴 Sin conexión · mostrando lo guardado'); document.body.appendChild(bar); }
+    else if(!off&&bar){ bar.remove(); bar=null; }
+  }
+  window.addEventListener('offline',upd); window.addEventListener('online',function(){ upd(); try{ toast(L()==='en'?'Back online':'Volviste a tener internet'); }catch(e){} });
+  window.addEventListener('load',upd);
+})();
 if('serviceWorker' in navigator){ window.addEventListener('load',function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); }); }
 })();
 </script>

@@ -281,6 +281,16 @@ body{background-image:radial-gradient(110% 46% at 50% -8%,color-mix(in srgb,var(
 .search:focus-within{box-shadow:0 0 0 3px var(--glow)}
 /* portada */
 .hero{margin-top:18px}
+.field[hidden],.cvprev[hidden]{display:none!important}
+.skinbtn{display:flex;align-items:center;gap:12px;width:100%;margin-top:16px;padding:12px 14px;border-radius:18px;border:1px solid rgba(80,220,120,.35);background:linear-gradient(135deg,rgba(40,160,80,.28),rgba(20,60,35,.55));color:inherit;font:inherit;text-align:left;cursor:pointer;transition:transform .15s}
+.skinbtn:active{transform:scale(.98)}
+.skinbtn .sk-ic{font-size:28px;line-height:1}
+.skinbtn .sk-tx{display:flex;flex-direction:column;flex:1;min-width:0}
+.skinbtn .sk-tx b{font-size:17px}
+.skinbtn .sk-tx small{opacity:.75;font-size:12.5px}
+.skinbtn .sk-go{font-size:26px;opacity:.7}
+.skprev{max-width:260px;margin-top:10px}
+.skprev img{width:100%;display:block;border-radius:12px}
 .eyebrow{font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
 .hero-t{font-family:var(--font-display);font-size:clamp(26px,7.4vw,40px);line-height:1.05;margin:4px 0 14px}
 .hero-t span{color:var(--accent);text-shadow:0 0 24px var(--glow)}
@@ -890,7 +900,7 @@ function openSearch(){
   }
   function paint(){
     box.replaceChildren.apply(box,[
-      pillRow(t('type'),[['all',t('all')],['mod','🧩 '+t('mods')],['world','🌍 '+t('worlds')]],S.fType,function(v){S.fType=v;}),
+      pillRow(t('type'),[['all',t('all')],['mod','🧩 '+t('mods')],['world','🌍 '+t('worlds')],['skin','👕 Skins']],S.fType,function(v){S.fType=v;}),
       pillRow(t('edition'),[['all',t('all')],['java','☕ Java'],['bedrock','🪨 Bedrock']],S.fEd,function(v){S.fEd=v;}),
       pillRow(t('cats'),[['all',t('all')]].concat(CAT_KEYS.map(function(k){return [k,CATS[k][L()]];})),S.fCat,function(v){S.fCat=v;}),
       knownVersions().length?pillRow(x('Versión','Version'),[['all',t('all')]].concat(knownVersions().map(function(v){ return [v,v]; })),S.fVer,function(v){S.fVer=v;}):null].filter(Boolean));
@@ -1095,7 +1105,7 @@ setTimeout(hideSplash,10000);
 function brandEl(){ var n=String(t('appName')).split(' '), last=n.length>1?n.pop():''; return h('div',{class:'brand'},h('img',{src:'icon-192.png',alt:'',width:'36',height:'36'}),h('span',{class:'bn'},n.join(' '),last?h('b',{},last):null)); }
 function modScore(m){ var rr=ratingOf(m); return (Number(m.downloads)||0)*2+(Number(m.likes)||0)*3+(Number(m.views)||0)*0.2+(rr.n?rr.avg*4:0); }
 function featuredMods(){
-  var all=(S.mods||[]).filter(function(m){ return !m.hidden; }), real=all.filter(function(m){ return !m.example; });
+  var all=(S.mods||[]).filter(function(m){ return !m.hidden&&m.type!=='skin'; }), real=all.filter(function(m){ return !m.example; });
   var base=real.length?real:all;
   return base.slice().sort(function(a,b){ return (modScore(b)-modScore(a))||((b.createdAt||0)-(a.createdAt||0)); }).slice(0,5);
 }
@@ -1133,7 +1143,7 @@ function fillHero(){
 
 /* ---------- home ---------- */
 function buildHome(main){
-  main.append(h('section',{class:'hero',id:'hero'}),h('div',{id:'activef'}),h('div',{class:'listhead',id:'listhead'}),h('div',{class:'list two',id:'list'}));
+  main.append(h('button',{class:'skinbtn',type:'button',onclick:function(){ openSkins(); }},h('span',{class:'sk-ic','aria-hidden':'true'},'👕'),h('span',{class:'sk-tx'},h('b',{},'Skins'),h('small',{},x('Bajá skins para tu Minecraft','Get skins for your Minecraft'))),h('span',{class:'sk-go','aria-hidden':'true'},'›')),h('section',{class:'hero',id:'hero'}),h('div',{id:'activef'}),h('div',{class:'listhead',id:'listhead'}),h('div',{class:'list two',id:'list'}));
 }
 function pillRow(label,items,cur,set){
   return h('div',{class:'frow'},h('span',{class:'flabel'},label),h('div',{class:'pills'},items.map(function(it){
@@ -1159,8 +1169,8 @@ function fillHome(){
   fillHero();
   var q=S.q.trim().toLowerCase();
   var list=S.mods.filter(function(m){
-    return (S.fType==='all'||m.type===S.fType)&&(S.fEd==='all'||m.edition===S.fEd)&&(S.fCat==='all'||m.category===S.fCat)&&(S.fVer==='all'||m.mcVersion===S.fVer)&&
-      (!q||((m.name||'')+' '+(m.desc||'')+' '+(m.author||'')+' '+(CATS[m.category]?CATS[m.category][L()]:'')+' '+(m.mcVersion||'')+' '+(m.edition||'')+' '+(m.type==='world'?'mundo world':'mod')).toLowerCase().indexOf(q)>-1);
+    return (S.fType==='all'?m.type!=='skin':m.type===S.fType)&&(S.fEd==='all'||m.edition===S.fEd)&&(S.fCat==='all'||m.category===S.fCat)&&(S.fVer==='all'||m.mcVersion===S.fVer)&&
+      (!q||((m.name||'')+' '+(m.desc||'')+' '+(m.author||'')+' '+(CATS[m.category]?CATS[m.category][L()]:'')+' '+(m.mcVersion||'')+' '+(m.edition||'')+' '+(m.type==='world'?'mundo world':(m.type==='skin'?'skin skins personaje':'mod'))).toLowerCase().indexOf(q)>-1);
   }).sort(function(a,b){ return (b.createdAt||0)-(a.createdAt||0); });
   var lh=$('#listhead'); lh.replaceChildren(h('h2',{},t('creations')+' · '+list.length));
   if(S.key==='app') lh.append(h('button',{class:'btn btn-accent',type:'button',onclick:openPublish},t('publish')));
@@ -1177,7 +1187,7 @@ async function downloadFile(m){
       var sn=await S.db.doc('mods/'+m.id+'/files/'+i).get(); if(!sn.exists) throw new Error('missing');
       var bin=atob(sn.data().data), u8=new Uint8Array(bin.length); for(var j=0;j<bin.length;j++) u8[j]=bin.charCodeAt(j); parts.push(u8);
     }
-    var url=URL.createObjectURL(new Blob(parts,{type:'application/octet-stream'}));
+    var url=URL.createObjectURL(new Blob(parts,{type:m.type==='skin'?'image/png':'application/octet-stream'}));
     var a=document.createElement('a'); a.href=url; a.download=(typeof m.fileName==='string'&&m.fileName)?m.fileName:((m.name||'mod')+'.zip'); document.body.append(a); a.click(); a.remove();
     setTimeout(function(){ URL.revokeObjectURL(url); },60000);
     bump(m);
@@ -1207,7 +1217,8 @@ function askDelete(m,parent){
   }},icon('trash',{size:16}),' '+t('mdDel'));
   sh=openSheet(m.name||'—',h('div',{class:'detail'},h('p',{},t('mdAsk')),(needsOk()&&!(m.authorId&&m.authorId===S.uid))?h('p',{class:'note'},'📨 '+x('Como admin, esto le llega al dueño y se borra cuando lo acepte.','As an admin, this goes to the owner and is deleted once they accept.')):null,err,h('div',{class:'dact'},yes,h('button',{class:'btn btn-ghost',type:'button',onclick:function(){ sh.close(); }},t('mdNo')))));
 }
-function modMeta(m){ return [m.type==='world'?t('world'):t('mod'),m.edition==='bedrock'?'Bedrock':'Java',(CATS[m.category]?CATS[m.category][L()]:(m.category||'')),m.mcVersion].filter(Boolean).join(' · '); }
+function typeLabel(m){ return m.type==='world'?t('world'):(m.type==='skin'?'Skin':t('mod')); }
+function modMeta(m){ return [typeLabel(m),m.edition==='bedrock'?'Bedrock':'Java',(CATS[m.category]?CATS[m.category][L()]:(m.category||'')),m.mcVersion].filter(Boolean).join(' · '); }
 function likeBtn(m,after){
   var liked=isLiked(m);
   return h('button',{class:'stat like'+(liked?' on':'')+(liked?popCls(m,'like'):''),type:'button','aria-pressed':liked?'true':'false','aria-label':t('likeAria')+' '+(m.name||''),onclick:function(ev){ toggleLike(m); var nb=likeBtn(m,after); ev.currentTarget.replaceWith(nb); }},icon('heart',{fill:liked,size:16}),fmt(likeCount(m)));
@@ -1634,7 +1645,7 @@ function openAdmin(){
 
 function modCard(m){
   var liked=isLiked(m);
-  var meta=[m.type==='world'?t('world'):t('mod'),m.edition==='bedrock'?'Bedrock':'Java',(CATS[m.category]?CATS[m.category][L()]:(m.category||'')),m.mcVersion].filter(Boolean).join(' · ');
+  var meta=[typeLabel(m),m.edition==='bedrock'?'Bedrock':'Java',(CATS[m.category]?CATS[m.category][L()]:(m.category||'')),m.mcVersion].filter(Boolean).join(' · ');
   var card=h('article',{class:'card clickable',tabindex:'0',role:'group',onclick:function(ev){ if(ev.target.closest('.cfoot,a,button')) return; openMod(m); },onkeydown:function(ev){ if(ev.key==='Enter'&&ev.target===ev.currentTarget) openMod(m); }},
     h('div',{class:'thumb'},okImg(m.coverImg)?h('img',{src:m.coverImg,alt:'',loading:'lazy',decoding:'async',style:'width:100%;height:100%;object-fit:cover;display:block'}):art(m.thumb,'art'),tagsEl(m)),
     alertEl(m.alert),
@@ -1660,7 +1671,7 @@ function fillAccount(){
     S.isAdmin?[h('h2',{class:'sect'},t('verPeople')),h('p',{class:'note'},t('verNote')),h('div',{class:'list'},cands().map(verifyRow))]:null,boss()?adminBox():null,S.isOwner?ownerBox():null,(S.isAdmin&&!S.isOwner)?proposeBox():null);
   else{
     var rows=own.filter(function(m){return m.type===S.tab;});
-    content=h('div',{class:'list'},rows.length?rows.map(modCard):[emptyState(S.tab==='mod'?'🧩':'🌍',S.tab==='mod'?t('emptyMods'):t('emptyWorlds'),null,S.key==='app'?[t('publish'),openPublish]:null)]);
+    content=h('div',{class:'list'},rows.length?rows.map(modCard):[emptyState(S.tab==='mod'?'🧩':(S.tab==='skin'?'👕':'🌍'),S.tab==='mod'?t('emptyMods'):(S.tab==='skin'?x('Todavía no subiste skins','You have not uploaded skins yet'):t('emptyWorlds')),null,S.key==='app'?[t('publish'),openPublish]:null)]);
   }
   var tabBtn=function(k,l){ return h('button',{type:'button',class:'tab'+(S.tab===k?' on':''),'aria-pressed':S.tab===k?'true':'false',onclick:function(){ S.tab=k; fillAccount(); }},l); };
   root.replaceChildren.apply(root,[
@@ -1670,7 +1681,7 @@ function fillAccount(){
     alertEl(userAlert(me())),
     h('section',{class:'counts'},[['downloads','cDown'],['likes','cLikes'],['followers','cFol'],['following','cFing']].map(function(p){ return h('div',{class:'count'},h('b',{},fmt(T[p[0]])),h('span',{},t(p[1]))); })),
     h('div',{class:'stack'},S.isOwner?h('button',{class:'btn btn-green mega',type:'button',onclick:openMore},t('more')):null,boss()?h('button',{class:'btn btn-ghost',type:'button',onclick:openAnnounce},t('annBtn')):null,S.isAdmin?h('button',{class:'btn btn-ghost',type:'button',onclick:openAdmin},x('🛠️ Panel de administración','🛠️ Admin panel')+pendBadge()):null,h('button',{class:'btn btn-ghost',type:'button',onclick:openMails},t('mailsBtn')+pendBadge()+((S.isOwner&&S.requests&&S.requests.length)?' 🔔 '+S.requests.length:''))),
-    h('div',{class:'tabs'},tabBtn('mod',t('tabMod')),tabBtn('world',t('tabWorld')),tabBtn('verify',t('tabVer'))),
+    h('div',{class:'tabs'},tabBtn('mod',t('tabMod')),tabBtn('world',t('tabWorld')),tabBtn('skin','👕 Skins'),tabBtn('verify',t('tabVer'))),
     content,
     h('h2',{class:'sect'},t('people')),
     h('div',{class:'list'},cands().map(personRow)),
@@ -1825,9 +1836,68 @@ function openTop(){
   draw();
   openSheet(t('appTitle'),h('div',{},tabs,body));
 }
-function openPublish(){
+
+/* ---------- skins ---------- */
+function renderSkinCover(img){
+  var W=640,H=360,sc=9,c=document.createElement('canvas'); c.width=W; c.height=H; var g=c.getContext('2d');
+  var bg=g.createLinearGradient(0,0,0,H); bg.addColorStop(0,'#16241b'); bg.addColorStop(1,'#0b110d'); g.fillStyle=bg; g.fillRect(0,0,W,H);
+  g.fillStyle='rgba(0,0,0,.35)'; g.beginPath(); g.ellipse(W/2-110,H-26,80,10,0,0,7); g.ellipse(W/2+110,H-26,80,10,0,0,7); g.fill();
+  g.imageSmoothingEnabled=false;
+  var modern=img.naturalHeight>=64, yb=Math.round((H-32*sc)/2)-8;
+  function P(sx,sy,w,hh,dx,dy,flip,ox){
+    g.save();
+    if(flip){ g.translate(ox+(dx+w)*sc,yb+dy*sc); g.scale(-1,1); g.drawImage(img,sx,sy,w,hh,0,0,w*sc,hh*sc); }
+    else g.drawImage(img,sx,sy,w,hh,ox+dx*sc,yb+dy*sc,w*sc,hh*sc);
+    g.restore();
+  }
+  function view(back,ox){
+    /* piernas */
+    if(!back){
+      P(4,20,4,12,4,20,false,ox); if(modern) P(4,36,4,12,4,20,false,ox);
+      if(modern){ P(20,52,4,12,8,20,false,ox); P(4,52,4,12,8,20,false,ox); } else P(4,20,4,12,8,20,true,ox);
+    }else{
+      if(modern){ P(28,52,4,12,4,20,false,ox); P(12,52,4,12,4,20,false,ox); } else P(12,20,4,12,4,20,true,ox);
+      P(12,20,4,12,8,20,false,ox); if(modern) P(12,36,4,12,8,20,false,ox);
+    }
+    /* cuerpo */
+    var bx=back?32:20; P(bx,20,8,12,4,8,false,ox); if(modern) P(bx,36,8,12,4,8,false,ox);
+    /* brazos */
+    if(!back){
+      P(44,20,4,12,0,8,false,ox); if(modern) P(44,36,4,12,0,8,false,ox);
+      if(modern){ P(36,52,4,12,12,8,false,ox); P(52,52,4,12,12,8,false,ox); } else P(44,20,4,12,12,8,true,ox);
+    }else{
+      if(modern){ P(44,52,4,12,0,8,false,ox); P(60,52,4,12,0,8,false,ox); } else P(52,20,4,12,0,8,true,ox);
+      P(52,20,4,12,12,8,false,ox); if(modern) P(52,36,4,12,12,8,false,ox);
+    }
+    /* cabeza y sombrero */
+    P(back?24:8,8,8,8,4,0,false,ox); P(back?56:40,8,8,8,4,0,false,ox);
+  }
+  view(false,W/2-16*sc-40); view(true,W/2+40);
+  return c.toDataURL('image/jpeg',0.92);
+}
+function skinFromFile(f){
+  return new Promise(function(res,rej){
+    var u=URL.createObjectURL(f), im=new Image();
+    im.onload=function(){ URL.revokeObjectURL(u); if(im.naturalWidth!==64||(im.naturalHeight!==64&&im.naturalHeight!==32)){ rej(new Error('size')); return; } try{ res(renderSkinCover(im)); }catch(e){ rej(e); } };
+    im.onerror=function(){ URL.revokeObjectURL(u); rej(new Error('img')); }; im.src=u;
+  });
+}
+function openSkins(){
+  var q='', sh, list=h('div',{class:'list two'});
+  var inp=h('input',{id:'sk-q',type:'search',placeholder:x('Buscar skin…','Search skins…'),autocomplete:'off'});
+  function paint(){
+    var all=(S.mods||[]).filter(function(m){ return m.type==='skin'&&!m.hidden; }).sort(function(a,b){ return (b.createdAt||0)-(a.createdAt||0); });
+    var f=all.filter(function(m){ var z=((m.name||'')+' '+(m.author||'')+' '+(m.desc||'')).toLowerCase(); return !q||z.indexOf(q)>-1; });
+    list.replaceChildren.apply(list,f.length?f.map(modCard):[emptyState('👕',all.length?t('none'):x('Todavía no hay skins','No skins yet'),all.length?null:x('Sé el primero en subir una.','Be the first to upload one.'),(S.key==='app')?[x('Subir skin','Upload skin'),function(){ sh.close(); openPublish('skin'); }]:null)]);
+  }
+  inp.addEventListener('input',function(){ q=inp.value.trim().toLowerCase(); paint(); });
+  paint();
+  var up=(S.key==='app')?h('button',{class:'btn btn-green',type:'button',style:'width:100%;margin-bottom:10px',onclick:function(){ sh.close(); openPublish('skin'); }},'➕ '+x('Subir mi skin','Upload my skin')):null;
+  sh=openSheet('👕 Skins',h('div',{},h('p',{class:'note'},x('Tocá la flechita de descarga y se baja el PNG. Después usalo en Minecraft (Java: Launcher → Skins · Bedrock: Perfil → Skins).','Tap the download arrow to get the PNG, then use it in Minecraft (Java: Launcher → Skins · Bedrock: Profile → Skins).')),up,h('div',{class:'field'},inp),list),{full:true});
+}
+function openPublish(preset){
   var name=h('input',{id:'p-name',type:'text',maxlength:'60',autocomplete:'off'});
-  var type=selectEl('p-type',[['mod',t('mod')],['world',t('world')]]);
+  var type=selectEl('p-type',[['mod',t('mod')],['world',t('world')],['skin','Skin']]); if(preset) type.value=preset;
   var ed=selectEl('p-ed',[['java','Java'],['bedrock','Bedrock']]);
   var ver=h('input',{id:'p-ver',type:'text',maxlength:'12',list:'p-vers',placeholder:'1.21.4',autocomplete:'off',autocapitalize:'off'});
   var cat=selectEl('p-cat',CAT_KEYS.map(function(k){return [k,CATS[k][L()]];}));
@@ -1838,28 +1908,38 @@ function openPublish(){
   coverInp.addEventListener('change',function(){ var f=coverInp.files&&coverInp.files[0]; coverInp.value=''; if(!f) return;
     resizeImg(f,[960,540]).then(function(u){ coverImg=u; coverNote.textContent='✅ '+t('pubImgOk'); draw(); }).catch(function(e){ console.error(e); toast(t('errImg')); }); });
   var coverBtn=h('button',{class:'btn btn-ghost',type:'button',style:'width:100%',onclick:function(){ coverInp.click(); }},t('pubImgUp'));
-  var fileNote=h('span',{class:'hint'},''), fileInp=h('input',{type:'file',style:'display:none'});
-  var fileRm=h('button',{class:'linkbtn',type:'button',hidden:true,onclick:function(){ fileObj=null; fileNote.textContent=''; fileRm.hidden=true; }},t('fileRm'));
+  var fileNote=h('span',{class:'hint'},''), fileInp=h('input',{type:'file',style:'display:none'}), skPrev=h('div',{class:'cvprev skprev',hidden:true});
+  var fileRm=h('button',{class:'linkbtn',type:'button',hidden:true,onclick:function(){ fileObj=null; fileNote.textContent=''; fileRm.hidden=true; if(type.value==='skin'){ coverImg=''; skPrev.hidden=true; } }},t('fileRm'));
   fileInp.addEventListener('change',function(){ var f=fileInp.files&&fileInp.files[0]; fileInp.value=''; if(!f) return;
     if(f.size>MAX_FILE){ fileObj=null; fileRm.hidden=true; fileNote.textContent=''; toast(t('pubFileBig')); return; }
+    if(type.value==='skin'){
+      skinFromFile(f).then(function(u){ coverImg=u; fileObj=f; skPrev.replaceChildren(h('img',{src:u,alt:''})); skPrev.hidden=false; fileNote.textContent='✅ '+f.name; fileRm.hidden=false; })
+        .catch(function(e){ console.error(e); fileObj=null; coverImg=''; skPrev.hidden=true; fileRm.hidden=true; fileNote.textContent=''; toast(x('La skin tiene que ser un PNG de 64×64 (o 64×32).','The skin must be a 64×64 (or 64×32) PNG.')); });
+      return;
+    }
     fileObj=f; fileNote.textContent='✅ '+f.name+' ('+(f.size/1048576).toFixed(1)+' MB)'; fileRm.hidden=false; });
   var fileBtn=h('button',{class:'btn btn-ghost',type:'button',style:'width:100%',onclick:function(){ fileInp.click(); }},t('pubFile'));
   var grid=h('div',{class:'grid',role:'radiogroup','aria-label':t('fThumb')}), prev=h('div',{class:'cvprev'});
   var draw=function(){ prev.replaceChildren(coverImg?h('img',{src:coverImg,alt:''}):art(thumbKey,'art'),h('span',{class:'cvlbl'},coverImg?x('Tu portada','Your cover'):x('Portada de ejemplo','Sample cover'))); grid.replaceChildren.apply(grid,BKEYS.map(function(k){ return h('button',{type:'button',role:'radio','aria-checked':(k===thumbKey&&!coverImg)?'true':'false',class:'pick'+(k===thumbKey&&!coverImg?' sel':''),onclick:function(){ thumbKey=k; coverImg=''; coverNote.textContent=''; draw(); }},art(k,'art pick-art'),h('span',{class:'lbl'},BANNERS[k][L()])); })); };
   draw();
+  var fVer=field(x('Versión de Minecraft','Minecraft version'),ver,x('Ej: 1.21.4 o 26.1 (opcional)','e.g. 1.21.4 or 26.1 (optional)')), fCat=field(t('fCat'),cat), fLink=field(t('fLink'),link,t('fLinkHint'));
+  var fCover=h('div',{class:'field'},h('label',{},t('fThumb')),prev,grid,h('div',{class:'hint',style:'margin-top:10px'},t('pubImgOr')),coverBtn,coverInp,coverNote);
   var err=h('p',{class:'err',role:'alert'}), go=h('button',{class:'btn btn-green',type:'submit',style:'width:100%'},t('pubBtn'));
   var sh;
   var form=h('form',{novalidate:true,onsubmit:async function(e){
     e.preventDefault(); err.textContent='';
     var n=name.value.trim(), lk=link.value.trim();
     if(!n){ err.textContent=t('errName'); return; }
+    var isSk=type.value==='skin';
+    if(isSk) lk='';
     if(lk&&lk.indexOf('https://')!==0){ err.textContent=t('errLink'); return; }
+    if(isSk&&(!fileObj||!coverImg)){ err.textContent=x('Elegí el archivo PNG de tu skin.','Choose your skin PNG file.'); return; }
     go.disabled=true;
     try{
       var nChunks=fileObj?Math.ceil(fileObj.size/CHUNK):0;
-      var doc={name:n,type:type.value,edition:ed.value,category:cat.value,mcVersion:ver.value.trim().replace(/[^0-9a-zA-Z.\-]/g,'').slice(0,12),desc:desc.value.trim(),link:lk,thumb:thumbKey,author:me(),authorId:S.uid||'',downloads:0,likes:0,createdAt:Date.now()};
+      var doc={name:n,type:type.value,edition:ed.value,category:isSk?'':cat.value,mcVersion:isSk?'':ver.value.trim().replace(/[^0-9a-zA-Z.\-]/g,'').slice(0,12),desc:desc.value.trim(),link:lk,thumb:thumbKey,author:me(),authorId:S.uid||'',downloads:0,likes:0,createdAt:Date.now()};
       if(coverImg) doc.coverImg=coverImg;
-      if(fileObj){ doc.fileName=fileObj.name.slice(0,120); doc.fileSize=fileObj.size; doc.fileChunks=nChunks; doc.fileReady=false; }
+      if(fileObj){ doc.fileName=isSk?((n.replace(/[^0-9A-Za-z _\-]/g,'').trim().replace(/\s+/g,'_').slice(0,40)||'skin')+'.png'):fileObj.name.slice(0,120); doc.fileSize=fileObj.size; doc.fileChunks=nChunks; doc.fileReady=false; }
       var mref=await S.db.collection('mods').add(doc);
       if(fileObj){
         try{
@@ -1879,10 +1959,22 @@ function openPublish(){
       S.db.collection('followers/'+myLo()+'/users').limit(40).get().then(function(q){ q.docs.forEach(function(d){ var hh=(d.data()||{}).handle; if(hh) pushNotif(hh,'newmod',n,{modId:mref.id}); }); }).catch(function(e){ console.error(e); });
     }catch(ex){ console.error(ex); err.textContent=t('errSave')+(ex&&ex.code?' ('+ex.code+')':''); go.disabled=false; go.textContent=t('pubBtn'); }
   }},
-    field(t('fName'),name),field(t('fType'),type),field(t('fEdition'),ed),field(x('Versión de Minecraft','Minecraft version'),ver,x('Ej: 1.21.4 o 26.1 (opcional)','e.g. 1.21.4 or 26.1 (optional)')),h('datalist',{id:'p-vers'},MC_VERS.map(function(v){ return h('option',{value:v[0]}); })),field(t('fCat'),cat),field(t('fDesc'),desc),field(t('fLink'),link,t('fLinkHint')),
-    h('div',{class:'field'},fileBtn,fileInp,h('div',{style:'display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:6px'},fileNote,fileRm),h('div',{class:'hint'},t('pubFileHint'))),
-    h('div',{class:'field'},h('label',{},t('fThumb')),prev,grid,h('div',{class:'hint',style:'margin-top:10px'},t('pubImgOr')),coverBtn,coverInp,coverNote),err,go);
+    field(t('fName'),name),field(t('fType'),type),field(t('fEdition'),ed),fVer,h('datalist',{id:'p-vers'},MC_VERS.map(function(v){ return h('option',{value:v[0]}); })),fCat,field(t('fDesc'),desc),fLink,
+    h('div',{class:'field'},fileBtn,fileInp,h('div',{style:'display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:6px'},fileNote,fileRm),h('div',{class:'hint',id:'p-filehint'},t('pubFileHint')),skPrev),
+    fCover,err,go);
   sh=openSheet(t('pubTitle'),form);
+  var lastSk=type.value==='skin';
+  function syncType(){
+    var sk=type.value==='skin';
+    if(sk!==lastSk){ fileObj=null; coverImg=''; fileNote.textContent=''; fileRm.hidden=true; skPrev.hidden=true; if(!sk) draw(); }
+    lastSk=sk;
+    [fVer,fCat,fLink,fCover].forEach(function(el){ el.hidden=sk; });
+    fileBtn.textContent=sk?x('📁 Elegir el PNG de la skin','📁 Choose the skin PNG'):t('pubFile');
+    fileInp.accept=sk?'image/png':'';
+    var fh=$('#p-filehint'); if(fh) fh.textContent=sk?x('Tiene que ser un PNG de 64×64 (o 64×32). Se arma sola la vista del personaje.','Must be a 64×64 (or 64×32) PNG. The character preview is built automatically.'):t('pubFileHint');
+  }
+  type.addEventListener('change',syncType);
+  syncType();
 }
 /* ---------- anuncio para todos ---------- */
 function annSeen(id){ try{ return localStorage.getItem('mwh-ann')===String(id); }catch(e){ return false; } }
@@ -2069,7 +2161,7 @@ function makeDb(){
 })();
 
 /* ---------- aviso de actualización ---------- */
-var APP_VERSION='2026-12-25-1';
+var APP_VERSION='2026-12-26-1';
 function checkUpdate(){
   if(document.querySelector('.upd')) return;
   fetch('index.html?v='+Date.now(),{cache:'no-store'}).then(function(r){ return r.ok?r.text():''; }).then(function(txt){

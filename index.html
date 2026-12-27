@@ -826,8 +826,8 @@ function closeMenu(){ var m=$('#gearwrap .menu'); if(m) m.remove(); var g=$('#ge
 function outside(e){ var w=$('#gearwrap'); if(w&&!w.contains(e.target)) closeMenu(); }
 function toggleMenu(){
   if($('#gearwrap .menu')) return closeMenu();
-  var items=[['mPass',openPass],['mStyle',openStyle],['mPhoto',openPhoto],['mBanner',openBanner],['mBio',openBio]];
-  $('#gearwrap').append(h('div',{class:'menu',role:'menu'},items.map(function(it){ return h('button',{class:'menu-item',type:'button',role:'menuitem',onclick:function(){ closeMenu(); it[1](); }},t(it[0])); })));
+  var items=[['mPass',openPass],['mStyle',openStyle],['mPhoto',openPhoto],['mBanner',openBanner],['mBio',openBio],['mMusic',openMusic,'🎵 '+x('Música de fondo','Background music')]];
+  $('#gearwrap').append(h('div',{class:'menu',role:'menu'},items.map(function(it){ return h('button',{class:'menu-item',type:'button',role:'menuitem',onclick:function(){ closeMenu(); it[1](); }},it[2]||t(it[0])); })));
   $('#gear').setAttribute('aria-expanded','true'); setTimeout(function(){ document.addEventListener('click',outside); },0);
 }
 function seenTs(){ try{ return Number(localStorage.getItem('mwh-seen'))||0; }catch(e){ return 0; } }
@@ -2074,6 +2074,73 @@ function mailBox(){
 function openMails(){ if(boss()) loadRequests(); S.mailsRepaint=function(){ var b=$('#act-list'); if(b) b.replaceChildren.apply(b,actBox()); }; openSheet(t('mailsTitle'),h('div',{},boss()?h('div',{id:'act-list'},actBox()):null,boss()?h('div',{id:'req-list'},reqBox()):null,h('p',{class:'note'},t('mailsNote')),h('div',{id:'mails-list'},mailBox())),{onClose:function(){ S.mailsRepaint=null; }}); }
 function fillMails(){ var b=$('#mails-list'); if(b) b.replaceChildren.apply(b,mailBox()); }
 
+/* ---------- música de fondo (solo en el teléfono de quien la elige) ---------- */
+var BGM={a:null,url:'',name:'',on:ls.get('mwh-bgm-on')==='1',vol:Math.min(1,Math.max(0,parseFloat(ls.get('mwh-bgm-vol')||'0.5')||0.5)),wait:false};
+function bgmDB(){
+  return new Promise(function(res,rej){
+    if(!window.indexedDB){ rej(new Error('nodb')); return; }
+    var r=indexedDB.open('mwh-music',1);
+    r.onupgradeneeded=function(){ r.result.createObjectStore('f'); };
+    r.onsuccess=function(){ res(r.result); }; r.onerror=function(){ rej(r.error); };
+  });
+}
+function bgmIO(mode,fn){
+  return bgmDB().then(function(db){ return new Promise(function(res,rej){ var tx=db.transaction('f',mode), st=tx.objectStore('f'), q=fn(st); tx.oncomplete=function(){ res(q&&q.result); db.close(); }; tx.onerror=function(){ rej(tx.error); db.close(); }; }); });
+}
+function bgmLoad(blob,name){
+  if(BGM.url){ try{ URL.revokeObjectURL(BGM.url); }catch(e){} }
+  if(!BGM.a){ BGM.a=new Audio(); BGM.a.loop=true; BGM.a.preload='auto'; BGM.a.addEventListener('error',function(){ if(BGM.url) toast(x('No se pudo reproducir ese audio','Could not play that audio')); }); }
+  BGM.url=blob?URL.createObjectURL(blob):''; BGM.name=blob?name:'';
+  if(blob){ BGM.a.src=BGM.url; BGM.a.volume=BGM.vol; } else { BGM.a.pause(); BGM.a.removeAttribute('src'); try{ BGM.a.load(); }catch(e){} }
+}
+function bgmPlay(){
+  if(!BGM.a||!BGM.url||!BGM.on) return;
+  var pr=BGM.a.play(); if(pr&&pr.catch) pr.catch(function(){ bgmWaitTap(); });
+}
+function bgmWaitTap(){
+  if(BGM.wait) return; BGM.wait=true;
+  var go=function(){ document.removeEventListener('pointerdown',go,true); document.removeEventListener('keydown',go,true); BGM.wait=false; bgmPlay(); };
+  document.addEventListener('pointerdown',go,true); document.addEventListener('keydown',go,true);
+}
+function bgmSetOn(v){ BGM.on=!!v; ls.set('mwh-bgm-on',v?'1':'0'); if(v) bgmPlay(); else if(BGM.a) BGM.a.pause(); }
+function musicInit(){
+  bgmIO('readonly',function(st){ return st.get('track'); }).then(function(t){
+    if(t&&t.blob){ bgmLoad(t.blob,t.name||'música'); if(BGM.on) bgmPlay(); }
+  }).catch(function(e){ console.warn('música',e&&e.message); });
+  document.addEventListener('visibilitychange',function(){ if(!BGM.a) return; if(document.hidden) BGM.a.pause(); else if(BGM.on) bgmPlay(); });
+}
+function openMusic(){
+  var sh, nameEl=h('p',{class:'note',style:'font-weight:700'},''), err=h('p',{class:'err',role:'alert'});
+  var fileInp=h('input',{type:'file',accept:'audio/*',style:'display:none',id:'bgm-file'});
+  var playBtn=h('button',{class:'btn btn-green',type:'button',style:'width:100%;margin-top:8px'},''), vol=h('input',{type:'range',min:'0',max:'100',value:String(Math.round(BGM.vol*100)),id:'bgm-vol','aria-label':x('Volumen','Volume'),style:'width:100%'});
+  var rm=h('button',{class:'btn btn-ghost',type:'button',style:'width:100%;margin-top:8px'},'🗑 '+x('Quitar la música','Remove the music'));
+  var pick=h('button',{class:'btn btn-green',type:'button',style:'width:100%',onclick:function(){ fileInp.click(); }},'📁 '+x('Elegir música del teléfono','Choose music from your phone'));
+  var box=h('div',{});
+  function paint(){
+    var has=!!BGM.url;
+    nameEl.textContent=has?('🎶 '+BGM.name):x('Todavía no elegiste música.','You have not chosen music yet.');
+    playBtn.textContent=BGM.on&&BGM.a&&!BGM.a.paused?('⏸ '+x('Pausar','Pause')):('▶️ '+x('Reproducir','Play'));
+    box.hidden=!has; pick.textContent='📁 '+(has?x('Cambiar música','Change music'):x('Elegir música del teléfono','Choose music from your phone'));
+  }
+  playBtn.addEventListener('click',function(){ if(BGM.on&&BGM.a&&!BGM.a.paused){ bgmSetOn(false); } else { bgmSetOn(true); } setTimeout(paint,150); });
+  vol.addEventListener('input',function(){ BGM.vol=vol.value/100; if(BGM.a) BGM.a.volume=BGM.vol; ls.set('mwh-bgm-vol',String(BGM.vol)); });
+  rm.addEventListener('click',function(){
+    bgmSetOn(false); bgmLoad(null); bgmIO('readwrite',function(st){ return st.delete('track'); }).catch(function(){}); paint(); toast(x('Música quitada','Music removed'));
+  });
+  fileInp.addEventListener('change',function(){
+    err.textContent=''; var f=fileInp.files&&fileInp.files[0]; fileInp.value=''; if(!f) return;
+    if(f.type&&f.type.indexOf('audio/')!==0){ err.textContent=x('Elegí un archivo de audio (mp3, m4a, wav, ogg…).','Choose an audio file (mp3, m4a, wav, ogg…).'); return; }
+    if(f.size>40*1024*1024){ err.textContent=x('El audio pesa más de 40 MB. Elegí uno más chico.','The audio is over 40 MB. Choose a smaller one.'); return; }
+    var nm=String(f.name||'música').replace(/[<>]/g,'').slice(0,60);
+    bgmLoad(f,nm); BGM.on=true; ls.set('mwh-bgm-on','1');
+    BGM.a.play().then(function(){ paint(); }).catch(function(){ err.textContent=x('No se pudo reproducir ese archivo. Probá con otro.','That file could not be played. Try another.'); bgmLoad(null); BGM.on=false; ls.set('mwh-bgm-on','0'); paint(); });
+    bgmIO('readwrite',function(st){ return st.put({blob:f,name:nm},'track'); }).then(function(){ toast(x('Música guardada 🎵','Music saved 🎵')); }).catch(function(){ toast(x('Suena ahora, pero no se pudo guardar en el teléfono','Playing now, but it could not be saved on your phone')); });
+  });
+  box.append(playBtn,h('label',{for:'bgm-vol',style:'display:block;margin-top:12px;font-weight:600'},'🔊 '+x('Volumen','Volume')),vol,rm);
+  paint();
+  sh=openSheet('🎵 '+x('Música de fondo','Background music'),h('div',{},h('p',{class:'note'},x('Elegí una canción de tu teléfono y suena de fondo mientras usás la app. La música es solo tuya: queda guardada en tu teléfono y nadie más la escucha ni se sube a ningún lado.','Pick a song from your phone and it plays in the background while you use the app. The music is only yours: it stays on your phone and nobody else hears it or receives it.')),nameEl,pick,fileInp,box,err));
+}
+musicInit();
 /* ---------- settings sheets ---------- */
 function openPass(){
   var cur=pwField('c-cur',t('passCur'),'current-password'), n1=pwField('c-new',t('passNew'),'new-password'), n2=pwField('c-new2',t('passNew2'),'new-password');
@@ -2190,7 +2257,7 @@ function makeDb(){
 })();
 
 /* ---------- aviso de actualización ---------- */
-var APP_VERSION='2026-12-27-1';
+var APP_VERSION='2026-12-27-2';
 function checkUpdate(){
   if(document.querySelector('.upd')) return;
   fetch('index.html?v='+Date.now(),{cache:'no-store'}).then(function(r){ return r.ok?r.text():''; }).then(function(txt){

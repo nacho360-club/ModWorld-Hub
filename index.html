@@ -3,6 +3,7 @@
 <title>ModWorld Hub</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#09100c">
+<meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; form-action 'self'">
 <link rel="icon" href="icon-192.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Pixelify+Sans:wght@500;700&display=swap">
 <style>
@@ -1196,7 +1197,7 @@ async function downloadFile(m){
   finally{ delete fileBusy[m.id]; }
 }
 function dlControl(m){
-  if(m.dataUrl) return h('a',{class:'stat dl',href:m.dataUrl,download:m.fileName||'skin.png','aria-label':t('dlAria')+' '+(m.name||''),onclick:function(){ toast(x('Skin descargada','Skin downloaded')); }},icon('dl',{size:16}),x('Bajar','Get'));
+  if(typeof m.dataUrl==='string'&&m.builtin===true&&m.dataUrl.indexOf('data:image/png;base64,')===0&&/^[A-Za-z0-9+\/=]+$/.test(m.dataUrl.slice(22))) return h('a',{class:'stat dl',href:m.dataUrl,download:m.fileName||'skin.png','aria-label':t('dlAria')+' '+(m.name||''),onclick:function(){ toast(x('Skin descargada','Skin downloaded')); }},icon('dl',{size:16}),x('Bajar','Get'));
   if(hasFile(m)) return h('button',{class:'stat dl'+popCls(m,'dl'),type:'button','aria-label':t('dlAria')+' '+(m.name||''),onclick:function(){ setPop(m,'dl'); this.classList.add('pop'); recordDl(m); downloadFile(m); }},icon('dl',{size:16}),fmt(m.downloads));
   var link=(typeof m.link==='string'&&m.link.indexOf('https://')===0)?m.link:null;
   var kids=[icon('dl',{size:16}),fmt(m.downloads)], label=t('dlAria')+' '+(m.name||'');
@@ -2177,7 +2178,7 @@ function makeDb(){
   try{
     if(!window.firebase||!CONFIG.apiKey||CONFIG.apiKey.indexOf('PEGA')===0) throw new Error('sin configuración');
     firebase.initializeApp(CONFIG);
-    auth=firebase.auth(); fs=firebase.firestore(); try{ fs.settings({experimentalAutoDetectLongPolling:true,merge:true}); }catch(e){ console.error(e); } try{ fs.enablePersistence({synchronizeTabs:true}).catch(function(e){ console.warn('offline cache',e&&e.code); }); }catch(e){ console.error(e); }
+    auth=firebase.auth(); fs=firebase.firestore(); try{ fs.settings({experimentalAutoDetectLongPolling:true,merge:true}); }catch(e){ console.error(e); } try{ if(fs.enablePersistence) fs.enablePersistence({synchronizeTabs:true}).catch(function(e){ console.warn('offline cache',e&&e.code); }); }catch(e){ console.error(e); }
     var u=await new Promise(function(res){ var off=auth.onAuthStateChanged(function(x){ off(); res(x); }); });
     if(u){ S.uid=u.uid; S.isOwner=isOwnerEmail(u.email); S.canWrite=true; }
     S.db=makeDb(); loadAnn();
@@ -2189,7 +2190,7 @@ function makeDb(){
 })();
 
 /* ---------- aviso de actualización ---------- */
-var APP_VERSION='2026-12-26-5';
+var APP_VERSION='2026-12-27-1';
 function checkUpdate(){
   if(document.querySelector('.upd')) return;
   fetch('index.html?v='+Date.now(),{cache:'no-store'}).then(function(r){ return r.ok?r.text():''; }).then(function(txt){

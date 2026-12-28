@@ -284,6 +284,19 @@ body{background-image:radial-gradient(110% 46% at 50% -8%,color-mix(in srgb,var(
 .hero{margin-top:18px}
 .field[hidden],.cvprev[hidden]{display:none!important}
 .offbar{position:fixed;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top,0px) + 8px);z-index:300;background:#3a3320;color:#ffe9a8;border:1px solid #6b5a22;padding:7px 14px;border-radius:999px;font-size:12.5px;font-weight:700;box-shadow:0 6px 18px rgba(0,0,0,.5);max-width:92vw;text-align:center}
+.msg{position:relative}
+.msgrep{background:none;border:0;opacity:.45;font-size:12px;padding:2px 6px;cursor:pointer;color:inherit}
+.msgrep:hover{opacity:1}
+.lvbox{margin:12px 0;padding:12px 14px;border-radius:16px;border:1px solid rgba(80,220,120,.25);background:rgba(20,50,32,.35)}
+.lvtop{display:flex;align-items:center;gap:12px}
+.lvem{font-size:34px;line-height:1}
+.lvtx{display:flex;flex-direction:column;min-width:0}
+.lvtx b{font-size:16px}.lvtx small{opacity:.75;font-size:12.5px}
+.lvbar{height:10px;border-radius:99px;background:rgba(255,255,255,.1);margin:10px 0;overflow:hidden}
+.lvbar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#2fd06a,#8dff9e);transition:width .6s}
+.lvbad{display:flex;flex-wrap:wrap;gap:6px}
+.lvb{font-size:12px;padding:4px 9px;border-radius:99px;background:rgba(255,255,255,.06);opacity:.4;filter:grayscale(1)}
+.lvb.on{opacity:1;filter:none;background:rgba(60,200,110,.18);border:1px solid rgba(80,220,120,.35)}
 .skinbtn{display:flex;align-items:center;gap:12px;width:100%;margin-top:16px;padding:12px 14px;border-radius:18px;border:1px solid rgba(80,220,120,.35);background:linear-gradient(135deg,rgba(40,160,80,.28),rgba(20,60,35,.55));color:inherit;font:inherit;text-align:left;cursor:pointer;transition:transform .15s}
 .skinbtn:active{transform:scale(.98)}
 .skinbtn .sk-ic{font-size:28px;line-height:1}
@@ -826,7 +839,7 @@ function closeMenu(){ var m=$('#gearwrap .menu'); if(m) m.remove(); var g=$('#ge
 function outside(e){ var w=$('#gearwrap'); if(w&&!w.contains(e.target)) closeMenu(); }
 function toggleMenu(){
   if($('#gearwrap .menu')) return closeMenu();
-  var items=[['mPass',openPass],['mStyle',openStyle],['mPhoto',openPhoto],['mBanner',openBanner],['mBio',openBio],['mMusic',openMusic,'🎵 '+x('Música de fondo','Background music')]];
+  var items=[['mPass',openPass],['mStyle',openStyle],['mPhoto',openPhoto],['mBanner',openBanner],['mBio',openBio],['mMusic',openMusic,'🎵 '+x('Música de fondo','Background music')],['mBlocked',openBlocked,'🚫 '+x('Usuarios bloqueados','Blocked users')]];
   $('#gearwrap').append(h('div',{class:'menu',role:'menu'},items.map(function(it){ return h('button',{class:'menu-item',type:'button',role:'menuitem',onclick:function(){ closeMenu(); it[1](); }},it[2]||t(it[0])); })));
   $('#gear').setAttribute('aria-expanded','true'); setTimeout(function(){ document.addEventListener('click',outside); },0);
 }
@@ -858,6 +871,7 @@ function showView(v,keep){
 
 /* ---------- explore / favorites / alerts ---------- */
 function dlMap(){ try{ return JSON.parse(localStorage.getItem('mwh-dls')||'{}')||{}; }catch(e){ return {}; } }
+function updCount(){ var d=dlMap(); return (S.mods||[]).filter(function(m){ return d[m.id]&&Number(m.updatedAt)>d[m.id]; }).length; }
 function recordDl(m){ try{ var d=dlMap(); d[m.id]=Date.now(); localStorage.setItem('mwh-dls',JSON.stringify(d)); }catch(e){} }
 function secList(title,arr){
   if(!arr.length) return null;
@@ -902,7 +916,7 @@ function openSearch(){
   }
   function paint(){
     box.replaceChildren.apply(box,[
-      pillRow(t('type'),[['all',t('all')],['mod','🧩 '+t('mods')],['world','🌍 '+t('worlds')],['skin','👕 Skins']],S.fType,function(v){S.fType=v;}),
+      pillRow(t('type'),[['all',t('all')],['mod','🧩 '+t('mods')],['world','🌍 '+x('Mundos / Mapas','Worlds / Maps')],['addon','🧰 Addons'],['shader','✨ Shaders'],['skin','👕 Skins']],S.fType,function(v){S.fType=v;}),
       pillRow(t('edition'),[['all',t('all')],['java','☕ Java'],['bedrock','🪨 Bedrock']],S.fEd,function(v){S.fEd=v;}),
       pillRow(t('cats'),[['all',t('all')]].concat(CAT_KEYS.map(function(k){return [k,CATS[k][L()]];})),S.fCat,function(v){S.fCat=v;}),
       knownVersions().length?pillRow(x('Versión','Version'),[['all',t('all')]].concat(knownVersions().map(function(v){ return [v,v]; })),S.fVer,function(v){S.fVer=v;}):null].filter(Boolean));
@@ -1172,7 +1186,7 @@ function fillHome(){
   var q=S.q.trim().toLowerCase();
   var list=S.mods.filter(function(m){
     return (S.fType==='all'?m.type!=='skin':m.type===S.fType)&&(S.fEd==='all'||m.edition===S.fEd)&&(S.fCat==='all'||m.category===S.fCat)&&(S.fVer==='all'||m.mcVersion===S.fVer)&&
-      (!q||((m.name||'')+' '+(m.desc||'')+' '+(m.author||'')+' '+(CATS[m.category]?CATS[m.category][L()]:'')+' '+(m.mcVersion||'')+' '+(m.edition||'')+' '+(m.type==='world'?'mundo world':(m.type==='skin'?'skin skins personaje':'mod'))).toLowerCase().indexOf(q)>-1);
+      (!q||((m.name||'')+' '+(m.desc||'')+' '+(m.author||'')+' '+(CATS[m.category]?CATS[m.category][L()]:'')+' '+(m.mcVersion||'')+' '+(m.edition||'')+' '+(m.type==='world'?'mundo world':(m.type==='skin'?'skin skins personaje':(m.type==='addon'?'addon addons':(m.type==='shader'?'shader shaders':'mod'))))).toLowerCase().indexOf(q)>-1);
   }).sort(function(a,b){ return (b.createdAt||0)-(a.createdAt||0); });
   var lh=$('#listhead'); lh.replaceChildren(h('h2',{},t('creations')+' · '+list.length));
   if(S.key==='app') lh.append(h('button',{class:'btn btn-accent',type:'button',onclick:openPublish},t('publish')));
@@ -1220,7 +1234,7 @@ function askDelete(m,parent){
   }},icon('trash',{size:16}),' '+t('mdDel'));
   sh=openSheet(m.name||'—',h('div',{class:'detail'},h('p',{},t('mdAsk')),(needsOk()&&!(m.authorId&&m.authorId===S.uid))?h('p',{class:'note'},'📨 '+x('Como admin, esto le llega al dueño y se borra cuando lo acepte.','As an admin, this goes to the owner and is deleted once they accept.')):null,err,h('div',{class:'dact'},yes,h('button',{class:'btn btn-ghost',type:'button',onclick:function(){ sh.close(); }},t('mdNo')))));
 }
-function typeLabel(m){ return m.type==='world'?t('world'):(m.type==='skin'?'Skin':t('mod')); }
+function typeLabel(m){ return m.type==='world'?t('world'):(m.type==='skin'?'Skin':(m.type==='addon'?'Addon':(m.type==='shader'?'Shader':t('mod')))); }
 function modMeta(m){ return [typeLabel(m),m.edition==='bedrock'?'Bedrock':'Java',(CATS[m.category]?CATS[m.category][L()]:(m.category||'')),m.mcVersion].filter(Boolean).join(' · '); }
 function likeBtn(m,after){
   var liked=isLiked(m);
@@ -1283,6 +1297,7 @@ function startSocial(){
     S.chatList=sn.docs.map(function(d){ return d.data(); }).sort(function(a,b){ return (b.at||0)-(a.at||0); });
     if(S.view==='notifs') fillPage();
   },function(e){ console.error(e); });
+  watchBlocks();
   S.db.collection('followers/'+myLo()+'/users').onSnapshot(function(sn){ S.myFollowers=sn.size; if(S.view==='account') fillAccount(); },function(e){ console.error(e); });
 }
 function unreadNotifs(){ return (S.notifs||[]).filter(function(n){ return !n.read; }).length; }
@@ -1310,12 +1325,49 @@ function cardStats(m){
 
 /* ---- denuncias ---- */
 var REASONS=[['spam','Spam o publicidad','Spam or ads'],['inapropiado','Contenido inapropiado','Inappropriate content'],['virus','Virus, estafa o engaño','Virus, scam or fraud'],['acoso','Acoso o insultos','Harassment or insults'],['copia','Copia de otra persona','Stolen work'],['otro','Otro motivo','Other']];
+/* ---------- bloquear usuarios y freno anti-spam ---------- */
+var RATE={};
+function rateOk(key,minGap,perMin){
+  var now=Date.now(), a=(RATE[key]=(RATE[key]||[]).filter(function(t0){ return now-t0<60000; }));
+  if(a.length&&now-a[a.length-1]<minGap){ toast(x('Más despacio 🙂 esperá un segundo.','Slow down 🙂 wait a second.')); return false; }
+  if(a.length>=perMin){ toast(x('Mandaste muchos en poco tiempo. Esperá un minuto.','You sent many in a short time. Wait a minute.')); return false; }
+  a.push(now); return true;
+}
+function hourOk(key,max){
+  try{ var k='mwh-rt-'+key, now=Date.now(), a=JSON.parse(ls.get(k)||'[]').filter(function(t0){ return now-t0<3600000; }); if(a.length>=max){ return false; } a.push(now); ls.set(k,JSON.stringify(a)); return true; }catch(e){ return true; }
+}
+function isBlockedUid(u){ return !!(u&&S.blocks&&S.blocks[u]); }
+function isBlockedHandle(lo){ lo=String(lo||'').toLowerCase(); return !!(lo&&S.blockedH&&S.blockedH[lo]); }
+function watchBlocks(){
+  if(!S.db||!S.uid) return;
+  S.db.collection('blocks/'+S.uid+'/users').onSnapshot(function(sn){
+    S.blocks={}; S.blockedH={}; sn.docs.forEach(function(d){ var v=d.data()||{}; S.blocks[d.id]=v; if(v.handle) S.blockedH[String(v.handle).toLowerCase()]=1; });
+    onData();
+  },function(e){ console.warn('blocks',e&&e.code); });
+}
+async function blockUser(uid,handle){
+  if(loginFirst()||!uid||uid===S.uid) return false;
+  try{ await S.db.doc('blocks/'+S.uid+'/users/'+uid).set({handle:String(handle||'').slice(0,40),at:Date.now()}); toast(x('Bloqueaste a @'+handle,'You blocked @'+handle)); return true; }catch(e){ console.error(e); toast(errMsg(e)); return false; }
+}
+async function unblockUser(uid){
+  try{ await S.db.doc('blocks/'+S.uid+'/users/'+uid).delete(); toast(x('Desbloqueado','Unblocked')); return true; }catch(e){ console.error(e); toast(errMsg(e)); return false; }
+}
+function openBlocked(){
+  if(loginFirst()) return;
+  var list=h('div',{class:'list'}), sh;
+  function paint(){
+    var ids=Object.keys(S.blocks||{});
+    list.replaceChildren.apply(list,ids.length?ids.map(function(u){ var v=S.blocks[u]; return h('div',{class:'person'},avatarEl(hashKey(String(v.handle||u).toLowerCase()),40),h('div',{class:'pi'},h('div',{class:'pn'},'@'+(v.handle||'?'))),h('button',{class:'btn btn-ghost',type:'button',onclick:function(){ unblockUser(u).then(function(){ setTimeout(paint,300); }); }},x('Desbloquear','Unblock'))); }):[emptyState('🚫',x('No bloqueaste a nadie','You have not blocked anyone'),x('Desde el perfil de una persona podés bloquearla.','You can block someone from their profile.'))]);
+  }
+  paint();
+  sh=openSheet('🚫 '+x('Usuarios bloqueados','Blocked users'),h('div',{},h('p',{class:'note'},x('Las personas bloqueadas no te pueden escribir, no ves sus comentarios y no te llegan sus avisos.','Blocked people cannot message you, you do not see their comments and you get none of their alerts.')),list));
+}
 function openReport(info){
   if(loginFirst()) return;
   var pick='spam', pills=h('div',{class:'pills',style:'flex-wrap:wrap'});
   function paint(){ pills.replaceChildren.apply(pills,REASONS.map(function(r){ return h('button',{type:'button',class:'pill'+(pick===r[0]?' on':''),'aria-pressed':pick===r[0]?'true':'false',onclick:function(){ pick=r[0]; paint(); }},L()==='en'?r[2]:r[1]); })); }
   paint();
-  var det=h('textarea',{id:'rp-det',rows:'3',maxlength:'300',placeholder:x('Contanos qué pasó (opcional)','Tell us what happened (optional)')});
+  var det=h('textarea',{id:'rp-det',rows:'3',maxlength:'300',placeholder:x('Contanos qué pasó (opcional)','Tell us what happened (optional)')}); if(info.prefill) det.value=String(info.prefill).slice(0,300);
   var err=h('p',{class:'err',role:'alert'}), sh, go=h('button',{class:'btn btn-danger',type:'button',style:'width:100%',onclick:async function(){
     go.disabled=true; err.textContent='';
     try{
@@ -1401,7 +1453,7 @@ function commentsBox(m,reg){
   }
   async function send(){
     if(loginFirst()) return;
-    var txt=input.value.trim(); if(!txt) return; sendBtn.disabled=true;
+    var txt=input.value.trim(); if(!txt) return; if(!rateOk('cm',4000,6)) return; sendBtn.disabled=true;
     try{
       var d={uid:S.uid,handle:me(),text:txt,at:Date.now(),parent:replyTo?replyTo.id:''};
       await S.db.collection('mods/'+m.id+'/comments').add(d);
@@ -1413,7 +1465,7 @@ function commentsBox(m,reg){
     sendBtn.disabled=false;
   }
   var u=S.db.collection('mods/'+m.id+'/comments').orderBy('at','asc').limit(200).onSnapshot(function(sn){
-    all=sn.docs.map(function(d){ return Object.assign({id:d.id},d.data()); }); paint();
+    all=sn.docs.map(function(d){ return Object.assign({id:d.id},d.data()); }).filter(function(c){ return !isBlockedUid(c.uid); }); paint();
   },function(e){ console.error(e); });
   reg(u); paint();
   return h('div',{class:'cmwrap'},h('h3',{class:'dh'},'💬 '+x('Comentarios','Comments')),list,replyLbl,S.canWrite?h('div',{class:'cmform'},input,sendBtn):h('p',{class:'note'},x('Iniciá sesión para comentar.','Log in to comment.')));
@@ -1436,6 +1488,7 @@ function openProfile(handle){
       (S.account&&S.canWrite)?h('button',{class:'btn '+(on?'btn-ghost':'btn-accent'),type:'button','aria-pressed':on?'true':'false',onclick:function(){ toggleFollow(fk); if(followers!=null) followers+=on?-1:1; paintFollow(); paint(); }},on?t('following'):t('followBtn')):null,
       (S.account&&S.canWrite)?h('button',{class:'btn btn-ghost',type:'button',onclick:function(){ sh.close(); openChat(handle); }},'✉️ '+x('Mensaje','Message')):null,
       (S.account&&S.canWrite)?h('button',{class:'btn btn-ghost',type:'button',onclick:function(){ openReport({type:'user',targetHandle:handle,label:'@'+handle}); }},'🚩'):null,
+      (S.account&&S.canWrite&&!isMain&&uidOfHandle(lo,pr))?h('button',{class:'btn btn-ghost',type:'button',onclick:async function(){ var u=uidOfHandle(lo,pr); var ok=isBlockedUid(u)?await unblockUser(u):await blockUser(u,handle); if(ok) setTimeout(paintFollow,300); }},isBlockedUid(uidOfHandle(lo,pr))?'✅ '+x('Desbloquear','Unblock'):'🚫 '+x('Bloquear','Block')):null,
       (S.isAdmin&&S.canWrite)?h('button',{class:'btn btn-ghost',type:'button',onclick:function(){ openAlertEditor({type:'user',handle:handle,after:function(){ sh.close(); setTimeout(function(){ openProfile(handle); },60); }}); }},'⚠️ '+(userAlert(handle)?x('Editar alerta','Edit alert'):x('Alerta','Alert'))):null,
       (S.isAdmin&&S.canWrite&&lo!==USER.toLowerCase()&&lo!==myLo()&&uidOfHandle(lo,pr))?(banActive(ban)?h('button',{class:'btn btn-accent',type:'button',onclick:async function(){ try{ if(await unsuspend(uidOfHandle(lo,pr),handle)){ ban=null; banLog=null; toast(x('Suspensión quitada','Suspension removed')); paintFollow(); paint(); } }catch(e){ console.error(e); toast(errMsg(e)); } }},'✅ '+x('Quitar suspensión','Remove suspension')):h('button',{class:'btn btn-ghost',type:'button',onclick:function(){ openSuspendEditor({handle:handle,uid:uidOfHandle(lo,pr),after:loadBan}); }},'🚫 '+x('Suspender cuenta','Suspend account'))):null].filter(Boolean));
   }
@@ -1449,6 +1502,7 @@ function openProfile(handle){
       alertEl(userAlert(handle)),
       (S.isAdmin&&banActive(ban))?banBox(ban,S.isOwner?banLog:null):null,
       pr&&pr.bio?h('p',{class:'bio'},pr.bio):null,
+      levelBox(creatorStats(lo,followers)),
       followSlot,
       h('div',{class:'stats4'},[[mine.length,x('Creaciones','Creations')],[dls,x('Descargas','Downloads')],[views,x('Visitas','Views')],[followers==null?'…':followers,x('Seguidores','Followers')]].map(function(s){ return h('div',{class:'st3'},h('b',{},typeof s[0]==='number'?fmt(s[0]):s[0]),h('span',{},s[1])); })),
       h('h3',{class:'dh'},t('pfCreations')+' · '+fmt(lks)+' ❤️'),
@@ -1478,16 +1532,20 @@ async function openChat(handle){
     await S.db.doc('userChats/'+S.uid+'/items/'+chatId).set({with:other.handle||handle,chatId:chatId,at:Date.now()});
   }catch(e){ console.error(e); toast(errMsg(e)); return; }
   (S.notifs||[]).filter(function(n){ return n.type==='message'&&n.chatId===chatId&&!n.read; }).forEach(function(n){ S.db.doc('notifs/'+myLo()+'/items/'+n.id).update({read:true}).catch(function(){}); });
-  var msgs=h('div',{class:'msgs'}), unsub=null, sh, all=[];
+  var otherUid=other.uid, msgs=h('div',{class:'msgs'}), unsub=null, sh, all=[], lastTxt='', repeats=0;
   var input=h('textarea',{id:'ch-in',rows:'1',maxlength:'1000',placeholder:x('Escribí un mensaje…','Write a message…')});
   function paint(){
     var near=msgs.scrollHeight-msgs.scrollTop-msgs.clientHeight<80;
-    msgs.replaceChildren.apply(msgs,all.length?all.map(function(m){ return h('div',{class:'msg '+(m.uid===S.uid?'me':'they')},h('div',{class:'bub'},m.text),h('span',{class:'mt'},ago(m.at))); }):[emptyState('✉️',x('Todavía no hay mensajes','No messages yet'),x('Saludá 👋','Say hi 👋'))]);
+    var vis=all.filter(function(m){ return m.uid===S.uid||!isBlockedUid(m.uid); });
+    msgs.replaceChildren.apply(msgs,vis.length?vis.map(function(m){ return h('div',{class:'msg '+(m.uid===S.uid?'me':'they')},h('div',{class:'bub'},m.text),h('span',{class:'mt'},ago(m.at)),m.uid!==S.uid?h('button',{class:'msgrep',type:'button','aria-label':x('Reportar mensaje','Report message'),onclick:function(){ openReport({type:'message',targetHandle:other.handle||handle,label:'Mensaje de @'+(other.handle||handle),prefill:String(m.text||'').slice(0,200)}); }},'🚩'):null); }):[emptyState('✉️',x('Todavía no hay mensajes','No messages yet'),x('Saludá 👋','Say hi 👋'))]);
     if(near||all.length<2) msgs.scrollTop=msgs.scrollHeight;
   }
   var sendBtn=h('button',{class:'btn btn-accent',type:'button',onclick:send},x('Enviar','Send'));
   async function send(){
-    var txt=input.value.trim(); if(!txt) return; sendBtn.disabled=true;
+    var txt=input.value.trim(); if(!txt) return;
+    if(isBlockedUid(otherUid)){ toast(x('Bloqueaste a esta persona. Desbloqueala para escribirle.','You blocked this person. Unblock to message them.')); return; }
+    if(txt===lastTxt&&++repeats>=2){ toast(x('Ese mensaje ya lo mandaste.','You already sent that message.')); return; } if(txt!==lastTxt){ lastTxt=txt; repeats=0; }
+    if(!rateOk('chat',1500,15)) return; sendBtn.disabled=true;
     try{
       var now=Date.now();
       await S.db.collection('chats/'+chatId+'/messages').add({uid:S.uid,from:me(),text:txt,at:now});
@@ -1504,7 +1562,45 @@ async function openChat(handle){
 }
 
 /* ---- Descubrir (con ranking), Favoritos y Avisos ---- */
-var RANKS=[['downloads','⬇️',x('Más descargados','Most downloaded'),'downloads'],['likes','❤️',x('Más populares','Most popular'),'likes'],['rating','⭐',x('Mejor valorados','Best rated'),'rating'],['views','👁️',x('Más vistos','Most viewed'),'views']];
+/* ---------- niveles, XP e insignias (se calculan con lo que ya hizo cada persona: no se pueden inventar) ---------- */
+var LEVELS=[[0,'🌱','Principiante','Beginner'],[100,'🧭','Explorador','Explorer'],[300,'🧱','Constructor','Builder'],[700,'⚔️','Experto','Expert'],[1500,'🔮','Maestro','Master'],[3000,'👑','Leyenda','Legend']];
+function creatorStats(handle,followers){
+  var lo=String(handle||'').toLowerCase(), mine=(S.mods||[]).filter(function(m){ return String(m.author||'').toLowerCase()===lo&&!m.hidden; });
+  var d=0,l=0; mine.forEach(function(m){ d+=Number(m.downloads)||0; l+=Number(m.likes)||0; });
+  var f=Number(followers)||0, ver=isVerified(lo);
+  return {pubs:mine.length,dls:d,likes:l,followers:f,ver:ver,xp:mine.length*50+d+l*3+f*5+(ver?100:0)};
+}
+function levelIdx(xp){ var i=0; LEVELS.forEach(function(v,k){ if(xp>=v[0]) i=k; }); return i; }
+function badgeList(st){
+  var xi=levelIdx(st.xp);
+  return [[true,'🌍','Miembro de la comunidad','Community member'],[st.pubs>=1,'🧱','Primer mod publicado','First mod published'],[st.pubs>=5,'📦','5 publicaciones','5 posts'],[st.dls>=100,'⬇️','100 descargas','100 downloads'],[st.likes>=50,'❤️','50 Me gusta','50 likes'],[st.followers>=10,'👥','10 seguidores','10 followers'],[xi>=3,'⭐','Creador destacado','Featured creator'],[st.ver,'✔️','Creador verificado','Verified creator']];
+}
+function levelBox(st){
+  var i=levelIdx(st.xp), cur=LEVELS[i], nx=LEVELS[i+1], pct=nx?Math.max(3,Math.min(100,Math.round((st.xp-cur[0])/(nx[0]-cur[0])*100))):100;
+  var bl=badgeList(st);
+  return h('section',{class:'lvbox','aria-label':x('Nivel','Level')},
+    h('div',{class:'lvtop'},h('span',{class:'lvem','aria-hidden':'true'},cur[1]),h('div',{class:'lvtx'},h('b',{},x('Nivel '+(i+1)+' · '+cur[2],'Level '+(i+1)+' · '+cur[3])),h('small',{},st.xp+' XP'+(nx?' · '+x('faltan '+(nx[0]-st.xp)+' para '+nx[2],(nx[0]-st.xp)+' to '+nx[3]):' · '+x('¡Nivel máximo!','Max level!'))))),
+    h('div',{class:'lvbar',role:'progressbar','aria-valuemin':'0','aria-valuemax':'100','aria-valuenow':String(pct)},h('i',{style:'width:'+pct+'%'})),
+    h('div',{class:'lvbad'},bl.map(function(b){ return h('span',{class:'lvb'+(b[0]?' on':''),title:x(b[2],b[3])},b[1]+' '+x(b[2],b[3])); })));
+}
+function creatorRank(per){
+  var since=per==='week'?Date.now()-7*864e5:(per==='month'?Date.now()-30*864e5:0), by={};
+  (S.mods||[]).forEach(function(m){ if(m.hidden||!m.author) return; if(since&&!(Number(m.createdAt)>=since)) return; var k=String(m.author).toLowerCase(); var o=by[k]||(by[k]={h:m.author,pubs:0,dls:0,likes:0}); o.pubs++; o.dls+=Number(m.downloads)||0; o.likes+=Number(m.likes)||0; });
+  return Object.keys(by).map(function(k){ var o=by[k]; o.score=o.pubs*50+o.dls+o.likes*3; return o; }).sort(function(a,b){ return b.score-a.score; }).slice(0,20);
+}
+function creatorsView(){
+  var per=S.rankPer||'all';
+  var pills=h('div',{class:'pills',style:'margin-bottom:12px'},[['week',x('Semanal','Weekly')],['month',x('Mensual','Monthly')],['all',x('Histórico','All time')]].map(function(it){ return h('button',{type:'button',class:'pill'+(per===it[0]?' on':''),'aria-pressed':per===it[0]?'true':'false',onclick:function(){ S.rankPer=it[0]; fillPage(); }},it[1]); }));
+  var l=creatorRank(per);
+  var rows=l.map(function(o,i){ var lo=o.h.toLowerCase();
+    return h('button',{type:'button',class:'rk'+(i<3?' top'+(i+1):''),onclick:function(){ openProfile(o.h); }},
+      h('span',{class:'rkn'},i===0?'🥇':i===1?'🥈':i===2?'🥉':String(i+1)),
+      h('span',{class:'rkt'},avatarEl(lo===USER.toLowerCase()?'hero':hashKey(lo),44)),
+      h('span',{class:'rki'},h('b',{},'@'+o.h,roleBadges(o.h,14)),h('small',{},o.pubs+' '+(o.pubs===1?x('publicación','post'):x('publicaciones','posts'))+' · ⬇️ '+fmt(o.dls)+' · ❤️ '+fmt(o.likes))),
+      h('span',{class:'rkv'},fmt(o.score)+' '+x('pts','pts'))); });
+  return [pills,h('p',{class:'note'},x('Puntos: 50 por publicación + 1 por descarga + 3 por Me gusta. En Semanal y Mensual cuentan las publicaciones de esos días.','Points: 50 per post + 1 per download + 3 per like. Weekly and Monthly count posts from those days.')),rows.length?h('div',{class:'rklist'},rows):emptyState('👑',x('Todavía no hay creadores en este ranking.','No creators in this ranking yet.'))];
+}
+var RANKS=[['downloads','⬇️',x('Más descargados','Most downloaded'),'downloads'],['likes','❤️',x('Más populares','Most popular'),'likes'],['rating','⭐',x('Mejor valorados','Best rated'),'rating'],['views','👁️',x('Más vistos','Most viewed'),'views'],['creators','👑',x('Creadores','Creators'),'creators']];
 function rankValue(m,k){ if(k==='rating'){ var r=ratingOf(m); return r.n?r.avg:-1; } return Number(m[k])||0; }
 function rankList(k){
   var l=S.mods.filter(function(m){ return k!=='rating'||ratingOf(m).n>0; });
@@ -1514,6 +1610,7 @@ function rankList(k){
 function rankView(){
   var k=S.rankBy||'downloads';
   var pills=h('div',{class:'pills',style:'flex-wrap:wrap;margin-bottom:12px'},RANKS.map(function(r){ return h('button',{type:'button',class:'pill'+(k===r[0]?' on':''),'aria-pressed':k===r[0]?'true':'false',onclick:function(){ S.rankBy=r[0]; fillPage(); }},r[1]+' '+r[2]); }));
+  if(k==='creators') return [pills].concat(creatorsView());
   var l=rankList(k);
   var rows=l.map(function(m,i){
     var v=k==='rating'?ratingOf(m).avg.toFixed(1)+' ★ ('+ratingOf(m).n+')':fmt(rankValue(m,k));
@@ -1556,17 +1653,17 @@ function fillPage(){
     }
   } else if(v==='favs'){
     var ftab=S.favTab||'likes', dm=dlMap();
-    var pills=h('div',{class:'pills',style:'margin-bottom:14px'},[['likes',t('favLikes')],['dls',t('favDls')]].map(function(it){
+    var pills=h('div',{class:'pills',style:'margin-bottom:14px;flex-wrap:wrap'},[['likes',t('favLikes')],['dls',t('favDls')],['upd','🔄 '+x('Actualizaciones','Updates')+(updCount()?' ('+updCount()+')':'')]].map(function(it){
       return h('button',{type:'button',class:'pill'+(ftab===it[0]?' on':''),'aria-pressed':ftab===it[0]?'true':'false',onclick:function(){ S.favTab=it[0]; fillPage(); }},it[1]); }));
-    var fl=ftab==='likes'?S.mods.filter(function(m){return S.liked[m.id];}):S.mods.filter(function(m){return dm[m.id];}).sort(function(a,b){return dm[b.id]-dm[a.id];});
-    kids=[pills,fl.length?h('div',{class:'list two'},fl.map(modCard)):emptyState(ftab==='likes'?'💚':'⬇️',t(ftab==='likes'?'favNone':'dlNone'),ftab==='likes'?x('Tocá el corazón en cualquier mod para guardarlo acá.','Tap the heart on any mod to save it here.'):x('Los mods que descargues aparecen acá.','Mods you download show up here.'))];
+    var fl=ftab==='likes'?S.mods.filter(function(m){return S.liked[m.id];}):(ftab==='upd'?S.mods.filter(function(m){ return dm[m.id]&&Number(m.updatedAt)>dm[m.id]; }):S.mods.filter(function(m){return dm[m.id];}).sort(function(a,b){return dm[b.id]-dm[a.id];}));
+    kids=[pills,fl.length?h('div',{class:'list two'},fl.map(modCard)):(ftab==='upd'?emptyState('✅',x('Todo está al día','Everything is up to date'),x('Acá te avisamos cuando un mod que bajaste tenga una versión nueva.','We tell you here when a mod you downloaded gets a new version.')):emptyState(ftab==='likes'?'💚':'⬇️',t(ftab==='likes'?'favNone':'dlNone'),ftab==='likes'?x('Tocá el corazón en cualquier mod para guardarlo acá.','Tap the heart on any mod to save it here.'):x('Los mods que descargues aparecen acá.','Mods you download show up here.')))];
   } else if(v==='notifs'){
     var nt=S.ntTab||'alerts', unreadMsgs=(S.notifs||[]).filter(function(n){ return n.type==='message'&&!n.read; }).length;
     var tabs2=h('div',{class:'tabs',style:'margin-bottom:14px'},[['alerts','🔔 '+x('Avisos','Alerts')],['msgs','✉️ '+x('Mensajes','Messages')+(unreadMsgs?' ('+unreadMsgs+')':'')]].map(function(it){ return h('button',{type:'button',class:'tab'+(nt===it[0]?' on':''),'aria-pressed':nt===it[0]?'true':'false',onclick:function(){ S.ntTab=it[0]; fillPage(); }},it[1]); }));
     if(nt==='msgs') kids=[notifPermBox(),tabs2].concat(chatsView()).filter(Boolean);
     else{
       var items=[];
-      var mine2=(S.notifs||[]).filter(function(n){ return n.type!=='message'; });
+      var mine2=(S.notifs||[]).filter(function(n){ return n.type!=='message'&&!isBlockedUid(n.fromUid); });
       if(mine2.some(function(n){ return !n.read; })) items.push(h('button',{class:'linkbtn',type:'button',style:'margin:0 0 10px',onclick:function(){ mine2.forEach(function(n){ if(!n.read) S.db.doc('notifs/'+myLo()+'/items/'+n.id).update({read:true}).catch(function(){}); }); }},x('Marcar todo como leído','Mark all as read')));
       mine2.forEach(function(n){ items.push(notifRow(n)); });
       if(S.ann&&S.ann.text) items.push(h('div',{class:'nt'},h('span',{'aria-hidden':'true'},'📣'),h('div',{class:'at'},h('b',{},S.ann.title||t('ntAnn')),h('p',{},S.ann.text))));
@@ -1673,7 +1770,7 @@ function fillAccount(){
     ver?h('div',{class:'verify'},tick(36),h('div',{},h('h3',{},t('verOk')),h('p',{},S.isOwner?t('verTxt'):t('verYes')))):h('div',{class:'verify'},h('div',{},h('h3',{},t('verNo')),h('p',{},t('verNoTxt')))),
     S.isAdmin?[h('h2',{class:'sect'},t('verPeople')),h('p',{class:'note'},t('verNote')),h('div',{class:'list'},cands().map(verifyRow))]:null,boss()?adminBox():null,S.isOwner?ownerBox():null,(S.isAdmin&&!S.isOwner)?proposeBox():null);
   else{
-    var rows=own.filter(function(m){return m.type===S.tab;});
+    var rows=own.filter(function(m){return S.tab==='mod'?(m.type==='mod'||m.type==='addon'||m.type==='shader'):m.type===S.tab;});
     content=h('div',{class:'list'},rows.length?rows.map(modCard):[emptyState(S.tab==='mod'?'🧩':(S.tab==='skin'?'👕':'🌍'),S.tab==='mod'?t('emptyMods'):(S.tab==='skin'?x('Todavía no subiste skins','You have not uploaded skins yet'):t('emptyWorlds')),null,S.key==='app'?[t('publish'),openPublish]:null)]);
   }
   var tabBtn=function(k,l){ return h('button',{type:'button',class:'tab'+(S.tab===k?' on':''),'aria-pressed':S.tab===k?'true':'false',onclick:function(){ S.tab=k; fillAccount(); }},l); };
@@ -1682,6 +1779,7 @@ function fillAccount(){
       h('div',{class:'prof-row'},S.isOwner?withCrown(myAvatar(a,92),92):myAvatar(a,92),h('div',{class:'ident'},h('div',{class:'nameline'},h('h1',{},a.display||me()),boss()?badge('own',26):null,ver?badge('ver',24):null,(S.isAdmin&&!S.isOwner)?badge('adm',24):null),h('div',{class:'handle'},'@'+me()),a.bio?h('p',{class:'bio'},a.bio):null))),
     banActive(S.myBan)?banBox(S.myBan,null):null,
     alertEl(userAlert(me())),
+    levelBox(creatorStats(me(),S.myFollowers||0)),
     h('section',{class:'counts'},[['downloads','cDown'],['likes','cLikes'],['followers','cFol'],['following','cFing']].map(function(p){ return h('div',{class:'count'},h('b',{},fmt(T[p[0]])),h('span',{},t(p[1]))); })),
     h('div',{class:'stack'},S.isOwner?h('button',{class:'btn btn-green mega',type:'button',onclick:openMore},t('more')):null,boss()?h('button',{class:'btn btn-ghost',type:'button',onclick:openAnnounce},t('annBtn')):null,S.isAdmin?h('button',{class:'btn btn-ghost',type:'button',onclick:openAdmin},x('🛠️ Panel de administración','🛠️ Admin panel')+pendBadge()):null,h('button',{class:'btn btn-ghost',type:'button',onclick:openMails},t('mailsBtn')+pendBadge()+((S.isOwner&&S.requests&&S.requests.length)?' 🔔 '+S.requests.length:''))),
     h('div',{class:'tabs'},tabBtn('mod',t('tabMod')),tabBtn('world',t('tabWorld')),tabBtn('skin','👕 Skins'),tabBtn('verify',t('tabVer'))),
@@ -1925,7 +2023,7 @@ function openSkins(){
 }
 function openPublish(preset){
   var name=h('input',{id:'p-name',type:'text',maxlength:'60',autocomplete:'off'});
-  var type=selectEl('p-type',[['mod',t('mod')],['world',t('world')],['skin','Skin']]); if(preset) type.value=preset;
+  var type=selectEl('p-type',[['mod',t('mod')],['world',t('world')+' / '+x('Mapa','Map')],['addon','Addon'],['shader','Shader'],['skin','Skin']]); if(preset) type.value=preset;
   var ed=selectEl('p-ed',[['java','Java'],['bedrock','Bedrock']]);
   var ver=h('input',{id:'p-ver',type:'text',maxlength:'12',list:'p-vers',placeholder:'1.21.4',autocomplete:'off',autocapitalize:'off'});
   var cat=selectEl('p-cat',CAT_KEYS.map(function(k){return [k,CATS[k][L()]];}));
@@ -1959,6 +2057,7 @@ function openPublish(preset){
     var n=name.value.trim(), lk=link.value.trim();
     if(!n){ err.textContent=t('errName'); return; }
     if(navigator.onLine===false){ err.textContent=x('Necesitás internet para publicar.','You need internet to publish.'); return; }
+    if(!S.isAdmin&&!hourOk('pub',6)){ err.textContent=x('Publicaste muchas cosas en poco tiempo. Probá de nuevo en un rato.','You posted a lot in a short time. Try again in a while.'); return; }
     var isSk=type.value==='skin';
     if(isSk) lk='';
     if(lk&&lk.indexOf('https://')!==0){ err.textContent=t('errLink'); return; }
@@ -2257,7 +2356,7 @@ function makeDb(){
 })();
 
 /* ---------- aviso de actualización ---------- */
-var APP_VERSION='2026-12-27-2';
+var APP_VERSION='2026-12-28-1';
 function checkUpdate(){
   if(document.querySelector('.upd')) return;
   fetch('index.html?v='+Date.now(),{cache:'no-store'}).then(function(r){ return r.ok?r.text():''; }).then(function(txt){

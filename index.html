@@ -439,7 +439,7 @@ body{background-image:radial-gradient(110% 46% at 50% -8%,color-mix(in srgb,var(
 (function(){
 'use strict';
 /* ====== PEGÁ ACÁ TUS DATOS DE FIREBASE (paso 3 de la guía) ====== */
-var CONFIG={apiKey:'AIzaSyDloz3aWKVUhwRRpBllYmpoaS1xIoWTkh4',authDomain:'modworld-hub.firebaseapp.com',projectId:'modworld-hub',appId:'1:916882083059:web:5d5497130a06b892cbfb86'};
+var CONFIG={apiKey:'AIzaSyDloz3aWKVUhwRRpBllYmpoaS1xIoWTkh4',authDomain:'modworld-hub.firebaseapp.com',projectId:'modworld-hub',appId:'1:916882083059:web:5d5497130a06b892cbfb86',messagingSenderId:'916882083059'};
 var OWNER_EMAIL='nachoriccardi@gmail.com';   /* el correo con el que vas a crear la cuenta nacho_XD */
 /* ================================================================= */
 var auth=null, fs=null;
@@ -2356,7 +2356,7 @@ function makeDb(){
 })();
 
 /* ---------- aviso de actualización ---------- */
-var APP_VERSION='2026-12-28-1';
+var APP_VERSION='2026-12-29-1';
 function checkUpdate(){
   if(document.querySelector('.upd')) return;
   fetch('index.html?v='+Date.now(),{cache:'no-store'}).then(function(r){ return r.ok?r.text():''; }).then(function(txt){
